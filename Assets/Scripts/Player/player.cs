@@ -268,7 +268,7 @@ public class player : MonoBehaviour
     void die()
     {
         //dying resets the scene
-        //we can implement saving and loading player data later
+        saveSystem.save(); // save first so you respawn with the same stats and items
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
