@@ -8,10 +8,24 @@ public class enemyBase : MonoBehaviour
     public Rigidbody2D rb;
     public Collider2D detection; 
     public int health = 10;
+    public int maxHealth { get; private set; }
+    private EnemyKnockback knockback;
+    protected bool IsKnockedBack => knockback != null && knockback.IsActive;
     public float aggroRange = 10f;
     public float turnSpeed = 1f;
 
     public int xpDrop = 0;
+
+    protected virtual void Awake()
+    {
+        maxHealth = health;
+        knockback = GetComponent<EnemyKnockback>();
+    }
+
+    protected void OnDisable()
+    {
+        if (knockback != null) knockback.Cancel();
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -47,6 +61,7 @@ public class enemyBase : MonoBehaviour
 
     void die()
     {
+        if (knockback != null) knockback.Cancel();
         LevelingSystem.Instance.gainXP(xpDrop);
         Destroy(gameObject);
     }

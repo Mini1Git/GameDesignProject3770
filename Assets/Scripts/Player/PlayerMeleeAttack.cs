@@ -11,6 +11,9 @@ public class PlayerMeleeAttack : MonoBehaviour
     [SerializeField, Min(0.01f)] private float chargeFullPulseDuration = 0.15f;
     [Header("Hit Detection")]
     [SerializeField] private LayerMask enemyLayers = ~0;
+    [Header("Damage Ratio Knockback")]
+    [SerializeField, Min(0f)] private float knockbackMultiplier = 0.2f;
+    [SerializeField, Min(0f)] private float maxKnockbackDistance = 0.15f;
 
     private const string ChargeFullSoundPath = "Audio/SE/chargeFull";
     private static readonly int SwingState = Animator.StringToHash("Base Layer.Swing");
@@ -334,6 +337,12 @@ public class PlayerMeleeAttack : MonoBehaviour
                 staminaRestored = true;
                 attackStamina.Stamina += Mathf.Max(0f, attackWeapon.lightHitStaminaRestore);
             }
+            if (enemy.health <= 0 || enemy.maxHealth <= 0 || !enemy.TryGetComponent(out EnemyKnockback knockback)) continue;
+
+            Vector2 direction = enemy.transform.position - transform.position;
+            if (direction == Vector2.zero) direction = transform.right;
+            float distance = DamageRatioKnockback.CalculateDistance(attackDamage, enemy.maxHealth, knockbackMultiplier, maxKnockbackDistance);
+            knockback.Apply(direction, distance);
         }
     }
 

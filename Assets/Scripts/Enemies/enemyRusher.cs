@@ -30,14 +30,14 @@ public class enemyRusher : enemyBase
                 180f * Time.deltaTime * turnSpeed
             );
 
-            rb.linearVelocity = (Vector2)transform.right * speed;
+            if (!IsKnockedBack) rb.linearVelocity = (Vector2)transform.right * speed;
 
             if (Vector2.Distance(player.transform.position, transform.position) > aggroRange)
             {
                 aggroed = false;
             }
         }
-        else
+        else if (!IsKnockedBack)
         {
             rb.linearVelocity = Vector2.zero;
         }
