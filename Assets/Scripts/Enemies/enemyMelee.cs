@@ -8,8 +8,9 @@ public class enemyMelee : enemyBase
     private UnityEngine.AI.NavMeshAgent navAgent;
     [SerializeField] private float facingAngleOffset;
 
-    void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         navAgent = GetComponent<UnityEngine.AI.NavMeshAgent>();
 
         navAgent.updateRotation = false;
@@ -27,9 +28,12 @@ public class enemyMelee : enemyBase
             return;
         }
         bool inReach = toPlayer.magnitude <= navAgent.stoppingDistance;
-        navAgent.isStopped = inReach;
-        if (!inReach) navAgent.destination = player.transform.position;
-        Vector2 direction = inReach ? toPlayer : (Vector2)navAgent.velocity;
+        if (!IsKnockedBack)
+        {
+            navAgent.isStopped = inReach;
+            if (!inReach) navAgent.destination = player.transform.position;
+        }
+        Vector2 direction = inReach || IsKnockedBack ? toPlayer : (Vector2)navAgent.velocity;
         if (direction.sqrMagnitude < 0.0001f) direction = toPlayer;
         if (direction.sqrMagnitude < 0.0001f) return;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + facingAngleOffset;
