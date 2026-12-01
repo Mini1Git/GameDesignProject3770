@@ -14,15 +14,33 @@ public class player : MonoBehaviour
     float originalSpeed;
     [Header("Player Settings")]
     public float speed = 10;
+    float baseSpeed;
     public bool isSprinting;
     public float sprintMultiplier;
     public float sprintStaminaCost;
     public float health = 10;
     public float maxHealth = 10;
+    
     public float stamina = 10;
     public float maxStamina = 10;
+    
     public float mana = 10;
     public float maxMana = 10;
+    
+
+    [Header("Stat Scaling")]
+    public float baseHealth = 1f;   // Guaranteed value at 0 Vitality
+    public float multHealth = 15f;  // Controls overall scale of gains
+    public float healthGrowthRate = 0.5f; // Higher = faster early-game jump, earlier soft cap
+
+    public float baseMana = 1f;
+    public float multMana = 15f;
+    public float manaGrowthRate = 0.5f;
+
+    public float baseStamina = 1f;
+    public float multStamina = 15f;
+    public float staminaGrowthRate = 0.5f;
+
 
     public GameObject mainHand;
     public GameObject offHand;
@@ -66,6 +84,7 @@ public class player : MonoBehaviour
     private void Awake()
     {
         originalSpeed = speed;
+        baseSpeed = speed;
         caster = GetComponent<SpellCasting>();
         rb = GetComponent<Rigidbody2D>(); // get the rigidbody on the game Object.
         meleeAttack = GetComponent<PlayerMeleeAttack>();
@@ -79,6 +98,9 @@ public class player : MonoBehaviour
     void Start()
     {
         updatePlayerStats();
+        health = maxHealth;
+        stamina = maxStamina;
+        mana = maxMana;
         if (newCamControls)
         {
             Cursor.lockState = CursorLockMode.Locked; // centers and locks the cursor
@@ -153,12 +175,12 @@ public class player : MonoBehaviour
         {
             Stamina_System.Instance.ConsumeStamina(sprintStaminaCost * Time.deltaTime);
 
-            speed = originalSpeed * sprintMultiplier;
+            speed = baseSpeed * sprintMultiplier;
         }
         else
         {
             isSprinting = false;
-            
+            speed = baseSpeed;
         }
 
         if (regenHealth)
@@ -220,19 +242,24 @@ public class player : MonoBehaviour
     {
 
         Debug.Log("UPDATE PLAYER STATS");
-        maxHealth = LevelingSystem.Instance.getPlayerStat(Stats.Vitality) + 1;
-        maxMana = LevelingSystem.Instance.getPlayerStat(Stats.Magic) + 1;
-        maxStamina = LevelingSystem.Instance.getPlayerStat(Stats.Endurance) + 1;
-        //log
-        speed = Math.Clamp((float)Math.Log(originalSpeed + LevelingSystem.Instance.getPlayerStat(Stats.Agility) + speedIncrement), 1, 6);
-        
+        int vit = LevelingSystem.Instance.getPlayerStat(Stats.Vitality);
+        int mag = LevelingSystem.Instance.getPlayerStat(Stats.Magic);
+        int end = LevelingSystem.Instance.getPlayerStat(Stats.Endurance);
+        int agi = LevelingSystem.Instance.getPlayerStat(Stats.Agility);
 
-        // Damage scaling has already been implemented within weaponData.cs
-        //clamp the current 
+        maxHealth = baseHealth + multHealth * Mathf.Log(1f + healthGrowthRate * vit);
+        maxMana = baseMana + multMana * Mathf.Log(1f + manaGrowthRate * mag);
+        maxStamina = baseStamina + multStamina * Mathf.Log(1f + staminaGrowthRate * end);
+
+        // Speed: starts at 1 (at 0 Agility), climbs fast early, soft-caps at 6
+        baseSpeed = Mathf.Clamp(1f + 1.5f * Mathf.Log(1f + 0.4f * agi), 1f, 6f);
+        speed = baseSpeed;
+
+        // Clamp current values
         health = Mathf.Min(health, maxHealth);
         mana = Mathf.Min(mana, maxMana);
         stamina = Mathf.Min(stamina, maxStamina);
-        
+
     }
 
     void mainHandPressed(InputAction.CallbackContext ctx)
