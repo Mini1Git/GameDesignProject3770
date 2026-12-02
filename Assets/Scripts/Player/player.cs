@@ -1,65 +1,85 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
-using System.Linq;
+
 public class player : MonoBehaviour
 {
-    
+    // ───────────────────────── References ─────────────────────────
     public SpellCasting caster;
-    public spell_SO activeSpell; // this is the scriptable object that has all of the data of the currrently active spell.
-    Rigidbody2D rb;
-    float originalSpeed;
-    [Header("Player Settings")]
-    public float speed = 10;
-    float baseSpeed;
-    public bool isSprinting;
-    public float sprintMultiplier;
-    public float sprintStaminaCost;
-    public float health = 10;
-    public float maxHealth = 10;
-    
-    public float stamina = 10;
-    public float maxStamina = 10;
-    
-    public float mana = 10;
-    public float maxMana = 10;
-    
-
-    [Header("Stat Scaling")]
-    public float baseHealth = 1f;   // Guaranteed value at 0 Vitality
-    public float multHealth = 15f;  // Controls overall scale of gains
-    public float healthGrowthRate = 0.5f; // Higher = faster early-game jump, earlier soft cap
-
-    public float baseMana = 1f;
-    public float multMana = 15f;
-    public float manaGrowthRate = 0.5f;
-
-    public float baseStamina = 1f;
-    public float multStamina = 15f;
-    public float staminaGrowthRate = 0.5f;
-
-
+    public spell_SO activeSpell; // scriptable object with all the data of the currently active spell
     public GameObject mainHand;
     public GameObject offHand;
-    public bool canAct = true;
+
+    Rigidbody2D rb;
+    PlayerMeleeAttack meleeAttack;
+
+    // ───────────────────────── Base stats ─────────────────────────
+    // What a brand-new character has (all stats at 1), so keep these LOW.
+    [Header("Base")]
+    public float baseHealth = 1f;
+    public float baseMana = 1f;
+    public float baseStamina = 1f;
+    public float baseSpeed = 1f;    // walking speed at Agility 1; the code never changes it
+
+    // ───────────────────────── Scaling ─────────────────────────
+    // How much each stat point adds on top of the base values.
+    [Header("Stat Scaling")]
+    public float multHealth = 15f;         // controls overall scale of gains
+    public float healthGrowthRate = 0.5f;  // higher = faster early-game jump, earlier soft cap
+    public float multMana = 15f;
+    public float manaGrowthRate = 0.5f;
+    public float multStamina = 15f;
+    public float staminaGrowthRate = 0.5f;
+    public float maxSpeedBonus = 5f;       // cap on the speed Agility can add to baseSpeed
+
+    // ───────────────────────── Current values ─────────────────────────
+    [Header("Current Values")]
+    public float health = 10;
+    public float stamina = 10;
+    public float mana = 10;
+
+    // The max values are calculated from your stats in updatePlayerStats(), so other scripts
+    // can read them but only this script can change them (and they don't show in the Inspector).
+    public float maxHealth { get; private set; } = 10;
+    public float maxStamina { get; private set; } = 10;
+    public float maxMana { get; private set; } = 10;
+
+    // ───────────────────────── Sprint ─────────────────────────
+    [Header("Sprint")]
+    public float sprintMultiplier = 1.5f;
+    public float sprintStaminaCost;
+    public bool isSprinting;
+    public float speedIncrement = 0.1f; // currently unused
+    float walkSpeed; // baseSpeed + Agility bonus, set in updatePlayerStats()
+
+    // ───────────────────────── Dash ─────────────────────────
     [Header("Dash Settings")]
     public float dashDuration = 0.2f;
-    public float dashForce = 25f;
+    public float dashForce = 25f;     // gets overwritten every dash (distance / duration)
     public float dashDistance = 1.4f;
     public float wallPadding = 0.05f;
-
-    private float dashTimer;
-    private Vector2 dashDirection;
-
-    private RaycastHit2D[] dashHits = new RaycastHit2D[5];
-    public bool isDashing = false;
-    public int dashSpeed;
     public int dashStaminaCost = 2;
-    public float speedIncrement = 0.1f;
+    public int dashSpeed;             // currently unused
+    public bool isDashing = false;
 
+    float dashTimer;
+    Vector2 dashDirection;
+    RaycastHit2D[] dashHits = new RaycastHit2D[5];
+
+    [Header("Other Settings")]
+    public bool canAct = true;
+    public bool regenHealth = false;
+    public float healthRegenAmount = 1;
+
+    [Header("Camera Controls")]
+    public bool newCamControls = true;
+    float mouseSensitivity = 0.15f;
+    float mouseDeadzone = 0.5f;
+    Vector2 accumulatedMouseDelta;
+
+    // ───────────────────────── Input ─────────────────────────
     PlayerInput playerInput;
     InputAction move;
     InputAction attackMain;
@@ -67,72 +87,77 @@ public class player : MonoBehaviour
     InputAction dash;
     InputAction sprint;
     Vector2 moveDirection = Vector2.zero;
-    PlayerMeleeAttack meleeAttack;
     bool inputFocused;
     bool inputPaused;
-    [Header("Other Settings")]
 
-    public bool regenHealth = false;
-    public float healthRegenAmount = 1;
+    /// <summary>
+    /// The speed the player moves at right now: walkSpeed (base + Agility bonus), times the
+    /// sprint multiplier while sprinting. Calculated on demand so nothing can get out of sync.
+    /// </summary>
+    float CurrentSpeed => isSprinting ? walkSpeed * sprintMultiplier : walkSpeed;
 
-    [Header("Camera Controls")]
-    public bool newCamControls = true;
-    private float mouseSensitivity = 0.15f; 
-    private float mouseDeadzone = 0.5f;      
-    Vector2 accumulatedMouseDelta;
-
+    // ───────────────────────── Unity lifecycle ─────────────────────────
+    /// <summary>
+    /// Runs once when the object is created. Grabs the components this script needs
+    /// and creates the input object (inputs are enabled later in OnEnable).
+    /// </summary>
     private void Awake()
     {
-        originalSpeed = speed;
-        baseSpeed = speed;
         caster = GetComponent<SpellCasting>();
-        rb = GetComponent<Rigidbody2D>(); // get the rigidbody on the game Object.
+        rb = GetComponent<Rigidbody2D>();
         meleeAttack = GetComponent<PlayerMeleeAttack>();
         inputFocused = Application.isFocused;
         playerInput = new PlayerInput();
-
-
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    /// <summary>
+    /// Runs once before the first frame. Calculates stats from the leveling system,
+    /// fills health/stamina/mana to full, and locks the cursor if the new camera controls are on.
+    /// </summary>
     void Start()
     {
         updatePlayerStats();
         health = maxHealth;
         stamina = maxStamina;
         mana = maxMana;
+
         if (newCamControls)
         {
             Cursor.lockState = CursorLockMode.Locked; // centers and locks the cursor
             Cursor.visible = false;
         }
     }
-    
-    private void OnEnable() // when this script is enabled.
+
+    /// <summary>
+    /// Runs when this script is enabled. Turns on the input actions and subscribes the attack handlers.
+    /// Dash and sprint are only subscribed later, in activateSkills(), once the player unlocks them.
+    /// </summary>
+    private void OnEnable()
     {
         playerInput.Enable();
         move = playerInput.PlayerGame.Movement;
-        
+
         attackMain = playerInput.PlayerGame.Attack_MainHand;
         attackOff = playerInput.PlayerGame.Attack_OffHand;
-
-        //triggers
         attackMain.started += mainHandPressed;
         attackMain.canceled += mainHandReleased;
-        attackOff.performed += offHandAttack; 
+        attackOff.performed += offHandAttack;
 
-        //skills
+        // skills (these get hooked up in activateSkills once unlocked)
         dash = playerInput.PlayerGame.Dash;
         sprint = playerInput.PlayerGame.Sprint;
-
     }
 
-    private void OnDisable() // when this script is disabled.
+    /// <summary>
+    /// Runs when this script is disabled. Unsubscribes every input handler and cancels any
+    /// attack in progress, then turns the input actions off.
+    /// </summary>
+    private void OnDisable()
     {
-        //skills
         dash.performed -= Dash;
         sprint.started -= heldSprint;
         sprint.canceled -= releaseSprint;
+
         // disabling an action also sends canceled, so stop listening before disabling it
         meleeAttack?.CancelAttack();
         attackMain.started -= mainHandPressed;
@@ -141,25 +166,38 @@ public class player : MonoBehaviour
         playerInput.Disable();
     }
 
+    /// <summary>Runs when the object is destroyed. Frees the input object so it doesn't leak.</summary>
     private void OnDestroy()
     {
         playerInput?.Dispose();
     }
 
+    /// <summary>
+    /// Unity calls this when the game window gains or loses focus. Remembers the focus state
+    /// and cancels any attack in progress if focus was lost.
+    /// </summary>
+    /// <param name="focused">True if the game window now has focus.</param>
     private void OnApplicationFocus(bool focused)
     {
         inputFocused = focused;
         if (!focused) meleeAttack?.CancelAttack();
     }
 
+    /// <summary>
+    /// Unity calls this when the application is paused or resumed. Remembers the pause state
+    /// and cancels any attack in progress if the game was paused.
+    /// </summary>
+    /// <param name="paused">True if the application is now paused.</param>
     private void OnApplicationPause(bool paused)
     {
         inputPaused = paused;
         if (paused) meleeAttack?.CancelAttack();
     }
 
-
-    // Update is called once per frame
+    /// <summary>
+    /// Runs every frame. Reads movement input, collects mouse movement for turning,
+    /// drains stamina while sprinting, and applies health regen if unlocked.
+    /// </summary>
     void Update()
     {
         moveDirection = move.ReadValue<Vector2>();
@@ -170,109 +208,155 @@ public class player : MonoBehaviour
             accumulatedMouseDelta += Mouse.current.delta.ReadValue();
         }
 
-        //sprinting logic 
-        if (isSprinting && 0 < Stamina_System.Instance.Stamina)
-        {
-            Stamina_System.Instance.ConsumeStamina(sprintStaminaCost * Time.deltaTime);
-
-            speed = baseSpeed * sprintMultiplier;
-        }
-        else
-        {
-            isSprinting = false;
-            speed = baseSpeed;
-        }
+        HandleSprintStamina();
 
         if (regenHealth)
-        {
             heal(healthRegenAmount * Time.deltaTime);
-        }
     }
 
-    
+    /// <summary>
+    /// Runs every physics step. Turns the player, then either continues an active dash
+    /// or moves the player based on the current movement input and speed.
+    /// </summary>
     void FixedUpdate()
     {
-        //note, this movement code uses new input system
+        HandleRotation();
 
+        if (isDashing)
+        {
+            dashTimer -= Time.fixedDeltaTime;
+            rb.linearVelocity = dashDirection * dashForce;
+
+            if (dashTimer <= 0)
+                isDashing = false;
+
+            return; // no normal movement while dashing
+        }
+
+        // player WASD movement
+        rb.linearVelocity = moveDirection * CurrentSpeed;
+    }
+
+    // ───────────────────────── Movement helpers ─────────────────────────
+
+    /// <summary>
+    /// Drains stamina while sprinting, and stops the sprint when stamina runs out.
+    /// Does nothing if the player isn't sprinting.
+    /// </summary>
+    void HandleSprintStamina()
+    {
+        if (!isSprinting) return;
+
+        if (Stamina_System.Instance.Stamina > 0)
+            Stamina_System.Instance.ConsumeStamina(sprintStaminaCost * Time.deltaTime);
+        else
+            isSprinting = false; // out of stamina, so CurrentSpeed drops back to walkSpeed automatically
+    }
+
+    /// <summary>Turns the player toward the mouse (either camera-style or direct aim).</summary>
+    void HandleRotation()
+    {
+        if (!canAct) return;
 
         if (newCamControls)
         {
             Vector2 delta = accumulatedMouseDelta;
             accumulatedMouseDelta = Vector2.zero;
 
-            if (canAct && delta.magnitude > mouseDeadzone)
+            if (delta.magnitude > mouseDeadzone)
             {
                 float directionAngle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
                 float turnAmount = delta.magnitude * mouseSensitivity; // more movement = bigger turn
-
-                float newAngle = Mathf.MoveTowardsAngle(rb.rotation, directionAngle, turnAmount);
-                rb.MoveRotation(newAngle);
+                rb.MoveRotation(Mathf.MoveTowardsAngle(rb.rotation, directionAngle, turnAmount));
             }
         }
         else
         {
-            //makes the player face the mouse
             Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             Vector2 direction = mousePos - transform.position;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            if (canAct) transform.rotation = Quaternion.Euler(0, 0, angle);
+            transform.rotation = Quaternion.Euler(0, 0, angle);
         }
-
-        if (isDashing)
-        {
-            dashTimer -= Time.fixedDeltaTime;
-
-            rb.linearVelocity = dashDirection * dashForce;
-
-            if (dashTimer <= 0)
-            {
-                isDashing = false;
-            }
-
-            return;
-        }
-
-
-        //player WASD movement
-        rb.linearVelocity = new Vector2(moveDirection.x * speed, moveDirection.y * speed);
     }
 
-
+    // ───────────────────────── Stats ─────────────────────────
+    /// <summary>
+    /// Recalculates max health, mana, stamina and walk speed from the player's stat levels.
+    /// Only points above the starting level of 1 count, so a fresh character gets exactly the
+    /// base values. Call this whenever a stat changes (level up, loading a save).
+    /// Current health/mana/stamina are clamped down if they now exceed the new max.
+    /// </summary>
     public void updatePlayerStats()
     {
-
         Debug.Log("UPDATE PLAYER STATS");
-        int vit = LevelingSystem.Instance.getPlayerStat(Stats.Vitality);
-        int mag = LevelingSystem.Instance.getPlayerStat(Stats.Magic);
-        int end = LevelingSystem.Instance.getPlayerStat(Stats.Endurance);
-        int agi = LevelingSystem.Instance.getPlayerStat(Stats.Agility);
+        // Every stat starts at 1, so only the points added ABOVE 1 count toward scaling.
+        // That way a fresh character gets exactly the base values (baseHealth, baseSpeed, etc).
+        const int StartingStat = 1;
+        int vit = Mathf.Max(0, LevelingSystem.Instance.getPlayerStat(Stats.Vitality) - StartingStat);
+        int mag = Mathf.Max(0, LevelingSystem.Instance.getPlayerStat(Stats.Magic) - StartingStat);
+        int end = Mathf.Max(0, LevelingSystem.Instance.getPlayerStat(Stats.Endurance) - StartingStat);
+        int agi = Mathf.Max(0, LevelingSystem.Instance.getPlayerStat(Stats.Agility) - StartingStat);
 
         maxHealth = baseHealth + multHealth * Mathf.Log(1f + healthGrowthRate * vit);
         maxMana = baseMana + multMana * Mathf.Log(1f + manaGrowthRate * mag);
         maxStamina = baseStamina + multStamina * Mathf.Log(1f + staminaGrowthRate * end);
 
-        // Speed: starts at 1 (at 0 Agility), climbs fast early, soft-caps at 6
-        baseSpeed = Mathf.Clamp(1f + 1.5f * Mathf.Log(1f + 0.4f * agi), 1f, 6f);
-        speed = baseSpeed;
+        // Speed: a fresh character (Agility 1) moves at exactly baseSpeed. Each point added
+        // gives a bonus that climbs fast early then flattens out, hard-capped at maxSpeedBonus.
+        float speedBonus = Mathf.Min(1.5f * Mathf.Log(1f + 0.4f * agi), maxSpeedBonus);
+        walkSpeed = baseSpeed + speedBonus;
 
         // Clamp current values
         health = Mathf.Min(health, maxHealth);
         mana = Mathf.Min(mana, maxMana);
         stamina = Mathf.Min(stamina, maxStamina);
-
     }
 
+    /// <summary>Reduces health by the given amount and kills the player if health reaches 0.</summary>
+    /// <param name="dmg">How much damage to take.</param>
+    public void takeDmg(int dmg)
+    {
+        health -= dmg;
+        if (health <= 0)
+            die();
+    }
+
+    /// <summary>Restores health, never going above maxHealth.</summary>
+    /// <param name="value">How much health to restore.</param>
+    public void heal(float value)
+    {
+        health = Mathf.Min(health + value, maxHealth);
+    }
+
+    /// <summary>Handles player death: saves the game, then reloads the current scene.</summary>
+    void die()
+    {
+        // dying resets the scene
+        saveSystem.save(); // save first so you respawn with the same stats and items
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // ───────────────────────── Attacks ─────────────────────────
+    /// <summary>Input handler for pressing the main-hand attack button. Starts charging the melee attack.</summary>
+    /// <param name="ctx">Input action context.</param>
     void mainHandPressed(InputAction.CallbackContext ctx)
     {
         if (inputFocused && Application.isFocused && !inputPaused && canAct)
             meleeAttack?.BeginCharge();
     }
 
+    /// <summary>
+    /// Input handler for releasing the main-hand attack button. Releases the charged attack only
+    /// if the button was genuinely released (not just reset by focus loss or a disabled device);
+    /// otherwise cancels the attack.
+    /// </summary>
+    /// <param name="ctx">Input action context.</param>
     void mainHandReleased(InputAction.CallbackContext ctx)
     {
-        // only attack when the button is released, not when input is reset
+        // only attack when the button is actually released, not when input is reset
         bool released = ctx.control is ButtonControl button && !button.isPressed
             && button.device.added && button.device.enabled;
+
         if (isActiveAndEnabled && inputFocused && Application.isFocused && !inputPaused
             && canAct && attackMain.enabled && released)
             meleeAttack?.ReleaseCharge();
@@ -280,6 +364,11 @@ public class player : MonoBehaviour
             meleeAttack?.CancelAttack();
     }
 
+    /// <summary>
+    /// Input handler for the off-hand attack. Casts the active spell if one is equipped
+    /// and the player has enough mana, consuming the mana cost.
+    /// </summary>
+    /// <param name="ctx">Input action context.</param>
     void offHandAttack(InputAction.CallbackContext ctx)
     {
         if (activeSpell == null) return; // no spell in the active spell slot
@@ -295,140 +384,98 @@ public class player : MonoBehaviour
         caster.Cast(activeSpell);
     }
 
-    public void takeDmg(int dmg)
-    {
-        health -= dmg;
-        if(health <= 0)
-        {
-            die();
-        }
-    }
+    // ───────────────────────── Skills ─────────────────────────
 
-    public void heal(float value)
+    /// <summary>
+    /// Checks which skills are unlocked and hooks up the matching input/system.
+    /// Safe to call more than once (handlers are removed before being re-added).
+    /// </summary>
+    public void activateSkills()
     {
-        health += value;
-        if(health >= maxHealth)
-        {
-            health = maxHealth;
-        }
-    }
-
-    void die()
-    {
-        //dying resets the scene
-        saveSystem.save(); // save first so you respawn with the same stats and items
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-
-    public void activateSkills() // this function checks if the player has skills unlocked (hard coded), and if they do, can later implement the skills.
-    {
-        // the dictionary is responsible to see what skills are available to the player.
         foreach (KeyValuePair<skill_SO, bool> skill in SkillSystem.Instance.skillsDictionary)
         {
-            if (skill.Value == true)
-            { // check if the player currently has it unlocked.
-                string skillName = skill.Key.name.ToLower();
-                switch (skillName) // using switch case here for easier management
-                {
-                    case "dash":
-                        Debug.Log("DASHING ABILITY");
-                        //assign dashing button to Dash function.
-                        dash.performed += Dash;
-                        break;
-                    case "staminaregen":
-                        Stamina_System.Instance.staminaUnlock = true;
-                        break;
-                    case "manaregen":
-                        Mana_System.Instance.manaUnlock = true;
-                        break;
-                    case "sprint":
-                        sprint.started += heldSprint;
-                        sprint.canceled += releaseSprint;
-                        break;
-                    case "hpregen":
-                        
-                        regenHealth = true;
-                        
-                        break;
-                }
-                
-            }
+            if (!skill.Value) continue; // skill isn't unlocked
 
+            switch (skill.Key.name.ToLower())
+            {
+                case "dash":
+                    dash.performed -= Dash;
+                    dash.performed += Dash;
+                    break;
+                case "staminaregen":
+                    Stamina_System.Instance.staminaUnlock = true;
+                    break;
+                case "manaregen":
+                    Mana_System.Instance.manaUnlock = true;
+                    break;
+                case "sprint":
+                    sprint.started -= heldSprint;
+                    sprint.canceled -= releaseSprint;
+                    sprint.started += heldSprint;
+                    sprint.canceled += releaseSprint;
+                    break;
+                case "hpregen":
+                    regenHealth = true;
+                    break;
+            }
         }
     }
+
+    /// <summary>Input handler for pressing the sprint button. Starts sprinting.</summary>
+    /// <param name="ctx">Input action context.</param>
+    public void heldSprint(InputAction.CallbackContext ctx)
+    {
+        isSprinting = true;
+    }
+
+    /// <summary>Input handler for releasing the sprint button. Stops sprinting.</summary>
+    /// <param name="ctx">Input action context.</param>
+    public void releaseSprint(InputAction.CallbackContext ctx)
+    {
+        isSprinting = false; // CurrentSpeed goes back to walkSpeed on its own
+    }
+
     /// <summary>
-    /// Handles dashing by checking stamina, dash availability, direction, and nearby obstacles.
-    /// Starts the dash if enough space and stamina are available.
+    /// Starts a dash if there's enough stamina and space. Dash distance is shortened
+    /// so the player stops just before a wall instead of clipping into it.
     /// </summary>
     /// <param name="ctx">Input action context.</param>
     public void Dash(InputAction.CallbackContext ctx)
     {
-        if (dashStaminaCost > Stamina_System.Instance.Stamina)
-            return;
-
-        if (isDashing || !canAct)
-            return;
+        if (isDashing || !canAct) return;
+        if (dashStaminaCost > Stamina_System.Instance.Stamina) return;
 
         dashDirection = moveDirection.normalized;
-
         if (dashDirection == Vector2.zero)
-            dashDirection = transform.right;
+            dashDirection = transform.right; // no input = dash forward
 
         float allowedDistance = getAllowedDashDistance(dashDirection);
-
-        if (allowedDistance <= 0.05f)
-            return;
+        if (allowedDistance <= 0.05f) return; // wall right in front of us
 
         dashForce = allowedDistance / dashDuration;
-
-        isDashing = true;
         dashTimer = dashDuration;
+        isDashing = true;
 
         Stamina_System.Instance.ConsumeStamina(dashStaminaCost);
     }
+
     /// <summary>
-    /// Checks for obstacles in the dash direction and calculates the max dash distance without hitting an obstacle.
+    /// Casts the rigidbody in the dash direction and returns how far the player
+    /// can travel before hitting something (minus a small padding).
     /// </summary>
     /// <param name="direction">The direction the player wants to dash.</param>
     /// <returns>The maximum distance the player can dash without hitting an obstacle.</returns>
-    private float getAllowedDashDistance(Vector2 direction)
+    float getAllowedDashDistance(Vector2 direction)
     {
-        // Check if there are any obstacles in the dash direction
         int hitCount = rb.Cast(direction, dashHits, dashDistance);
-
-        // Assume the player can travel the full dash distance
         float allowedDistance = dashDistance;
 
-        // Check every obstacle detected
         for (int i = 0; i < hitCount; i++)
         {
-            // Skip if no collider was detected
-            if (dashHits[i].collider == null)
-                continue;
-
-            // Get the distance to the obstacle
-            float distance = dashHits[i].distance;
-
-            // Stop the dash slightly before hitting the obstacle
-            allowedDistance = Mathf.Min(
-                allowedDistance,
-                distance - wallPadding
-            );
+            if (dashHits[i].collider == null) continue;
+            allowedDistance = Mathf.Min(allowedDistance, dashHits[i].distance - wallPadding);
         }
 
-        // Prevent negative dash distances
         return Mathf.Max(0, allowedDistance);
-    }
-
-    public void heldSprint(InputAction.CallbackContext ctx)
-    {
-        if (ctx.started)
-            isSprinting = true;
-    }
-
-    public void releaseSprint(InputAction.CallbackContext ctx)
-    {
-        isSprinting = false;
-        speed = originalSpeed;
     }
 }
