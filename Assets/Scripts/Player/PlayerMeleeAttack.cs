@@ -75,12 +75,10 @@ public class PlayerMeleeAttack : MonoBehaviour
             weaponScale = weaponAnimator.transform.localScale;
         }
 
-        //the audio is loaded by path temporarily
         chargeFullSound = Resources.Load<AudioClip>(ChargeFullSoundPath);
         if (chargeFullSound == null)
         {
             Debug.LogWarning("Missing charge full sound at Resources/" + ChargeFullSoundPath);
-            return;
         }
         sfx = GetComponent<AudioSource>();
         if (sfx == null)
@@ -157,6 +155,23 @@ public class PlayerMeleeAttack : MonoBehaviour
         }
         // a charged swing carries on from the raised pose 
         if (!normalAttack) lastProgress = state.normalizedTime;
+        PlaySwingSound();
+    }
+
+    private void PlaySwingSound()
+    {
+        string sound;
+        switch (attackWeapon.attackShape)
+        {
+            case AttackShape.Arc: sound = "Sword"; break;
+            case AttackShape.Circle: sound = "Hammer"; break;
+            case AttackShape.Thrust: sound = "Thrust"; break;
+            default: return;
+        }
+
+        string prefix = normalAttack ? "Audio/SE/LightAttack" : "Audio/SE/HeavyAttack";
+        AudioClip clip = Resources.Load<AudioClip>(prefix + sound);
+        if (clip != null) sfx.PlayOneShot(clip);
     }
 
     private void UseWeaponController(bool charged = false)
@@ -221,7 +236,7 @@ public class PlayerMeleeAttack : MonoBehaviour
             chargeFull = true;
             pulsing = true;
             pulseElapsed = 0f;
-            if (sfx != null) sfx.PlayOneShot(chargeFullSound);
+            if (chargeFullSound != null) sfx.PlayOneShot(chargeFullSound);
         }
         // if out of stamina, automatically swing with the charge built so far
         else if (take < want) ReleaseCharge();

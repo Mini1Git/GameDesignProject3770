@@ -10,6 +10,9 @@ public class enemyBase : MonoBehaviour
     public int health = 10;
     public int maxHealth { get; private set; }
     private EnemyKnockback knockback;
+    private AudioClip hitSound;
+    private AudioClip deathSound;
+    private static AudioSource enemySounds;
     protected bool IsKnockedBack => knockback != null && knockback.IsActive;
     public float aggroRange = 10f;
     public float turnSpeed = 1f;
@@ -20,6 +23,8 @@ public class enemyBase : MonoBehaviour
     {
         maxHealth = health;
         knockback = GetComponent<EnemyKnockback>();
+        hitSound = Resources.Load<AudioClip>("Audio/SE/Hit");
+        deathSound = Resources.Load<AudioClip>("Audio/SE/MonsterDie");
     }
 
     protected void OnDisable()
@@ -56,6 +61,10 @@ public class enemyBase : MonoBehaviour
         {
             die();
         }
+        else
+        {
+            PlayEnemySound(hitSound);
+        }
         return true;
     }
 
@@ -63,6 +72,19 @@ public class enemyBase : MonoBehaviour
     {
         if (knockback != null) knockback.Cancel();
         LevelingSystem.Instance.gainXP(xpDrop);
+        PlayEnemySound(deathSound);
         Destroy(gameObject);
+    }
+
+    private static void PlayEnemySound(AudioClip clip)
+    {
+        if (clip == null) return;
+        if (enemySounds == null)
+        {
+            // The scene owns this source so a defeated enemy's sound can finish.
+            enemySounds = new GameObject("Enemy Sounds").AddComponent<AudioSource>();
+            enemySounds.playOnAwake = false;
+        }
+        enemySounds.PlayOneShot(clip);
     }
 }
