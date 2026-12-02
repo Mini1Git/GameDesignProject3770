@@ -3,30 +3,23 @@ using UnityEngine.InputSystem;
 
 public class SpellCasting : MonoBehaviour
 {
-    
-    public void Cast(spell_SO spell) {
-        // mouse dir setup
-        Vector3 mouseScreenPos = Mouse.current.position.ReadValue();
-        mouseScreenPos.z = -Camera.main.transform.position.z;
-
-        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(mouseScreenPos); // gets mouse position.
-        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        Vector2 direction = mousePos - transform.position;
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+    public void Cast(spell_SO spell)
+    {
+        if (spell == null) return;
 
         if (spell.positionType == PositionType.Mouse)
         {
-            
+            // Spawns at the mouse's world position, oriented toward where the player is facing
+            Vector3 mouseScreenPos = Mouse.current.position.ReadValue();
+            mouseScreenPos.z = -Camera.main.transform.position.z;
+            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);
 
-            Instantiate(spell.spellPrefab, mouseWorldPos, Quaternion.Euler(0, 0, angle)); // spawns the spell prefab, at the mouse's position in the world,
-                                                                                          // with current rotation.
+            Instantiate(spell.spellPrefab, mouseWorldPos, transform.rotation);
         }
-        else if (spell.positionType == PositionType.Caster) {
-            Instantiate(spell.spellPrefab, transform.position, Quaternion.Euler(0, 0, angle)); // spawns prefab, at caster's location, default rotation.
+        else if (spell.positionType == PositionType.Caster)
+        {
+            // Spawns at the player's position and fires in the direction the player is facing
+            Instantiate(spell.spellPrefab, transform.position, transform.rotation);
         }
-        
-
     }
-
-
 }

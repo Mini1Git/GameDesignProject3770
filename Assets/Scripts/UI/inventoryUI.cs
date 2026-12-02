@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -70,13 +71,16 @@ public class inventoryUI : MonoBehaviour
 
     public void setOpen(bool open)
     {
+        
         isOpen = open;
         dragSource = null;
         dragIcon.gameObject.SetActive(false);
         panel.SetActive(open);
         playerController.canAct = !open;
-        if (open) playerController.GetComponent<PlayerMeleeAttack>()?.CancelAttack();
-        refresh();
+        if (open) { playerController.GetComponent<PlayerMeleeAttack>()?.CancelAttack();refresh(); if (playerController.newCamControls) { Cursor.lockState = CursorLockMode.None;  Cursor.visible = true; } }
+        else if (!open) { if (playerController.newCamControls) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; } }
+        
+
     }
 
     public void refresh()
