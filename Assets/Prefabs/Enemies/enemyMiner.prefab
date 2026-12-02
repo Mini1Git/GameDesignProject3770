@@ -329,6 +329,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemyAttack
   damage: 1
+  cooldown: 0
+  armMotion: {fileID: 0}
+  swingSpeed: 1
 --- !u!1 &7229428138833805794
 GameObject:
   m_ObjectHideFlags: 0
@@ -553,10 +556,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemyMelee
   rb: {fileID: 1132404722795667537}
   detection: {fileID: 8207412626006552956}
-  health: 10
+  health: 45
   aggroRange: 10
   turnSpeed: 1
   xpDrop: 0
+  facingAngleOffset: 0
+--- !u!114 &8835024689761123901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7229428138833805794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a43e318e30904080a16584b7f46a1cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyKnockback
+  defaultDistance: 0.5
+  defaultDuration: 0.15
 --- !u!195 &5520574070948903555
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -579,17 +597,3 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &8835024689761123901
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7229428138833805794}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a43e318e30904080a16584b7f46a1cf9, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyKnockback
-  defaultDistance: 0.5
-  defaultDuration: 0.15

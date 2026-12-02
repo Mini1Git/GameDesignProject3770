@@ -231,17 +231,38 @@ MonoBehaviour:
   caster: {fileID: 0}
   activeSpell: {fileID: 11400000, guid: 298a91eac23d3bc4bac7bceb8bd080ed, type: 2}
   speed: 1
+  isSprinting: 0
+  sprintMultiplier: 1
+  sprintStaminaCost: 1
   health: 10
   maxHealth: 10
   stamina: 10
   maxStamina: 10
   mana: 10
   maxMana: 10
+  baseHealth: 1
+  multHealth: 15
+  healthGrowthRate: 0.5
+  baseMana: 1
+  multMana: 15
+  manaGrowthRate: 0.5
+  baseStamina: 1
+  multStamina: 15
+  staminaGrowthRate: 0.5
   mainHand: {fileID: 5819282660042242469}
   offHand: {fileID: 9011240803437318363}
   canAct: 1
-  stamina_System: {fileID: 0}
-  mana_System: {fileID: 0}
+  dashDuration: 0.2
+  dashForce: 25
+  dashDistance: 1.4
+  wallPadding: 0.05
+  isDashing: 0
+  dashSpeed: 0
+  dashStaminaCost: 2
+  speedIncrement: 0.1
+  regenHealth: 0
+  healthRegenAmount: 1
+  newCamControls: 1
 --- !u!50 &8902339828357040930
 Rigidbody2D:
   serializedVersion: 5
@@ -363,6 +384,8 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  knockbackMultiplier: 0.2
+  maxKnockbackDistance: 0.15
 --- !u!114 &4346334570686903772
 MonoBehaviour:
   m_ObjectHideFlags: 0

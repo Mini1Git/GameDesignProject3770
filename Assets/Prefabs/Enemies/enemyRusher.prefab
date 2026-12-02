@@ -402,12 +402,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemyRusher
   rb: {fileID: 1132404722795667537}
   detection: {fileID: 0}
-  health: 4
+  health: 30
   aggroRange: 10
   turnSpeed: 0.6
   xpDrop: 0
   speed: 1
   attackArea: {fileID: 0}
+--- !u!114 &8835024689761123901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7229428138833805794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a43e318e30904080a16584b7f46a1cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyKnockback
+  defaultDistance: 0.5
+  defaultDuration: 0.15
 --- !u!1 &8995952131469713240
 GameObject:
   m_ObjectHideFlags: 0
@@ -561,17 +575,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemyAttackArea
   attackObject: {fileID: 2055693271293363686}
---- !u!114 &8835024689761123901
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7229428138833805794}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a43e318e30904080a16584b7f46a1cf9, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyKnockback
-  defaultDistance: 0.5
-  defaultDuration: 0.15
