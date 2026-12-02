@@ -105,7 +105,7 @@ public class LevelingSystem : MonoBehaviour
 
 
         //update UI
-        displayLevel.Instance.updateLevelUI();
+        displayLevel.Instance.updateLevelUI(true);
         
 
         
@@ -162,24 +162,14 @@ public class LevelingSystem : MonoBehaviour
     public void gainXP(int xpGained)
     {
         currentXP += xpGained;
-        if (currentXP >= xpToNextLVL) {
-            int countLevelUps = (int) currentXP/xpToNextLVL;
-            
-            for (int i = 0; i < countLevelUps; i++)
-            {
-                
-                xpToNextLVL = (int)Mathf.Pow((float)currentLevel, 2f); // increase as you level up
-                if (currentXP >= (float)xpToNextLVL) {
-                    levelUp();
-                    currentXP = currentXP - xpToNextLVL;
-                }
-            }
-            
-            
-            //curve xp to next lvl up
+        xpToNextLVL = currentLevel * currentLevel;
 
-            
+        while (currentXP >= xpToNextLVL)
+        {
+            currentXP -= xpToNextLVL;
+            levelUp();
+            xpToNextLVL = currentLevel * currentLevel; // XP needed for the NEW level
         }
     }
-    
+
 }

@@ -22,4 +22,4 @@ MonoBehaviour:
   spellElement: 1
   positionType: 0
   damage: 1
-  manaCost: 0.1
+  manaCost: 1
