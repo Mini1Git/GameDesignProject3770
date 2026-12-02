@@ -14,19 +14,47 @@ public class player : MonoBehaviour
     float originalSpeed;
     [Header("Player Settings")]
     public float speed = 10;
+    float baseSpeed;
     public bool isSprinting;
     public float sprintMultiplier;
     public float sprintStaminaCost;
     public float health = 10;
     public float maxHealth = 10;
+    
     public float stamina = 10;
     public float maxStamina = 10;
+    
     public float mana = 10;
     public float maxMana = 10;
+    
+
+    [Header("Stat Scaling")]
+    public float baseHealth = 1f;   // Guaranteed value at 0 Vitality
+    public float multHealth = 15f;  // Controls overall scale of gains
+    public float healthGrowthRate = 0.5f; // Higher = faster early-game jump, earlier soft cap
+
+    public float baseMana = 1f;
+    public float multMana = 15f;
+    public float manaGrowthRate = 0.5f;
+
+    public float baseStamina = 1f;
+    public float multStamina = 15f;
+    public float staminaGrowthRate = 0.5f;
+
 
     public GameObject mainHand;
     public GameObject offHand;
     public bool canAct = true;
+    [Header("Dash Settings")]
+    public float dashDuration = 0.2f;
+    public float dashForce = 25f;
+    public float dashDistance = 1.4f;
+    public float wallPadding = 0.05f;
+
+    private float dashTimer;
+    private Vector2 dashDirection;
+
+    private RaycastHit2D[] dashHits = new RaycastHit2D[5];
     public bool isDashing = false;
     public int dashSpeed;
     public int dashStaminaCost = 2;
@@ -42,6 +70,7 @@ public class player : MonoBehaviour
     PlayerMeleeAttack meleeAttack;
     bool inputFocused;
     bool inputPaused;
+    [Header("Other Settings")]
 
     public bool regenHealth = false;
     public float healthRegenAmount = 1;
@@ -55,11 +84,13 @@ public class player : MonoBehaviour
     private void Awake()
     {
         originalSpeed = speed;
+        baseSpeed = speed;
         caster = GetComponent<SpellCasting>();
         rb = GetComponent<Rigidbody2D>(); // get the rigidbody on the game Object.
         meleeAttack = GetComponent<PlayerMeleeAttack>();
         inputFocused = Application.isFocused;
         playerInput = new PlayerInput();
+
 
     }
 
@@ -67,6 +98,9 @@ public class player : MonoBehaviour
     void Start()
     {
         updatePlayerStats();
+        health = maxHealth;
+        stamina = maxStamina;
+        mana = maxMana;
         if (newCamControls)
         {
             Cursor.lockState = CursorLockMode.Locked; // centers and locks the cursor
@@ -141,12 +175,12 @@ public class player : MonoBehaviour
         {
             Stamina_System.Instance.ConsumeStamina(sprintStaminaCost * Time.deltaTime);
 
-            speed = originalSpeed * sprintMultiplier;
+            speed = baseSpeed * sprintMultiplier;
         }
         else
         {
             isSprinting = false;
-            speed = originalSpeed;
+            speed = baseSpeed;
         }
 
         if (regenHealth)
@@ -186,10 +220,16 @@ public class player : MonoBehaviour
 
         if (isDashing)
         {
-            Stamina_System.Instance.ConsumeStamina(dashStaminaCost);
-            rb.linearVelocity = new Vector2(moveDirection.x * speed * dashSpeed, moveDirection.y * speed * dashSpeed);
-            isDashing = false;
-            return; // this will prevent wasd movement from overwriting.
+            dashTimer -= Time.fixedDeltaTime;
+
+            rb.linearVelocity = dashDirection * dashForce;
+
+            if (dashTimer <= 0)
+            {
+                isDashing = false;
+            }
+
+            return;
         }
 
 
@@ -202,16 +242,24 @@ public class player : MonoBehaviour
     {
 
         Debug.Log("UPDATE PLAYER STATS");
-        maxHealth = LevelingSystem.Instance.getPlayerStat(Stats.Vitality) + 1;
-        maxMana = LevelingSystem.Instance.getPlayerStat(Stats.Magic) + 1;
-        maxStamina = LevelingSystem.Instance.getPlayerStat(Stats.Endurance) + 1;
-        originalSpeed = speed + LevelingSystem.Instance.getPlayerStat(Stats.Agility) + speedIncrement;
+        int vit = LevelingSystem.Instance.getPlayerStat(Stats.Vitality);
+        int mag = LevelingSystem.Instance.getPlayerStat(Stats.Magic);
+        int end = LevelingSystem.Instance.getPlayerStat(Stats.Endurance);
+        int agi = LevelingSystem.Instance.getPlayerStat(Stats.Agility);
 
-        // Damage scaling has already been implemented within weaponData.cs
-        //clamp the current 
+        maxHealth = baseHealth + multHealth * Mathf.Log(1f + healthGrowthRate * vit);
+        maxMana = baseMana + multMana * Mathf.Log(1f + manaGrowthRate * mag);
+        maxStamina = baseStamina + multStamina * Mathf.Log(1f + staminaGrowthRate * end);
+
+        // Speed: starts at 1 (at 0 Agility), climbs fast early, soft-caps at 6
+        baseSpeed = Mathf.Clamp(1f + 1.5f * Mathf.Log(1f + 0.4f * agi), 1f, 6f);
+        speed = baseSpeed;
+
+        // Clamp current values
         health = Mathf.Min(health, maxHealth);
         mana = Mathf.Min(mana, maxMana);
         stamina = Mathf.Min(stamina, maxStamina);
+
     }
 
     void mainHandPressed(InputAction.CallbackContext ctx)
@@ -308,13 +356,68 @@ public class player : MonoBehaviour
 
         }
     }
+    /// <summary>
+    /// Handles dashing by checking stamina, dash availability, direction, and nearby obstacles.
+    /// Starts the dash if enough space and stamina are available.
+    /// </summary>
+    /// <param name="ctx">Input action context.</param>
     public void Dash(InputAction.CallbackContext ctx)
     {
-        if (dashStaminaCost <= Stamina_System.Instance.Stamina)
+        if (dashStaminaCost > Stamina_System.Instance.Stamina)
+            return;
+
+        if (isDashing || !canAct)
+            return;
+
+        dashDirection = moveDirection.normalized;
+
+        if (dashDirection == Vector2.zero)
+            dashDirection = transform.right;
+
+        float allowedDistance = getAllowedDashDistance(dashDirection);
+
+        if (allowedDistance <= 0.05f)
+            return;
+
+        dashForce = allowedDistance / dashDuration;
+
+        isDashing = true;
+        dashTimer = dashDuration;
+
+        Stamina_System.Instance.ConsumeStamina(dashStaminaCost);
+    }
+    /// <summary>
+    /// Checks for obstacles in the dash direction and calculates the max dash distance without hitting an obstacle.
+    /// </summary>
+    /// <param name="direction">The direction the player wants to dash.</param>
+    /// <returns>The maximum distance the player can dash without hitting an obstacle.</returns>
+    private float getAllowedDashDistance(Vector2 direction)
+    {
+        // Check if there are any obstacles in the dash direction
+        int hitCount = rb.Cast(direction, dashHits, dashDistance);
+
+        // Assume the player can travel the full dash distance
+        float allowedDistance = dashDistance;
+
+        // Check every obstacle detected
+        for (int i = 0; i < hitCount; i++)
         {
-            isDashing = true;
+            // Skip if no collider was detected
+            if (dashHits[i].collider == null)
+                continue;
+
+            // Get the distance to the obstacle
+            float distance = dashHits[i].distance;
+
+            // Stop the dash slightly before hitting the obstacle
+            allowedDistance = Mathf.Min(
+                allowedDistance,
+                distance - wallPadding
+            );
         }
-       
+
+        // Prevent negative dash distances
+        return Mathf.Max(0, allowedDistance);
     }
 
     public void heldSprint(InputAction.CallbackContext ctx)
