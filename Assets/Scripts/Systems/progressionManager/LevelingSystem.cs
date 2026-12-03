@@ -102,12 +102,12 @@ public class LevelingSystem : MonoBehaviour
     public void levelUp()
     {
         currentLevel++;
-        SkillSystem.Instance.availableSkillPoints++;
+        
         if (currentLevel % levelsToOneSkillPoint == 0)
         {
-            availableStatPoints++;
+            SkillSystem.Instance.availableSkillPoints++;
         }
-
+        availableStatPoints++;
 
         //update UI
         displayLevel.Instance.updateLevelUI(true);
