@@ -96,6 +96,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4405309903797078768, guid: e9480536ef104aa5b689cfd7f553c24e, type: 3}
+      propertyPath: damage
+      value: 22
+      objectReference: {fileID: 0}
     - target: {fileID: 4769424237735733250, guid: e9480536ef104aa5b689cfd7f553c24e, type: 3}
       propertyPath: m_Offset.y
       value: -0.005000001
@@ -108,6 +112,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 8385276065192548555, guid: 79e0b473a8f368e45acbd6a39ddc7042, type: 3}
+    - target: {fileID: 9050987283492415190, guid: e9480536ef104aa5b689cfd7f553c24e, type: 3}
+      propertyPath: xpDrop
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 9050987283492415190, guid: e9480536ef104aa5b689cfd7f553c24e, type: 3}
       propertyPath: aggroRange
       value: 10

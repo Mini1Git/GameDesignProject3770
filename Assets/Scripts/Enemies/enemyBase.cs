@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class enemyBase : MonoBehaviour
@@ -19,12 +20,21 @@ public class enemyBase : MonoBehaviour
 
     public int xpDrop = 0;
 
+    [Header("Death Animation")]
+    [SerializeField, Min(1f)] private float deathGrowScale = 1.15f;
+    [SerializeField, Min(0.01f)] private float deathGrowDuration = 0.08f;
+    [SerializeField, Min(0.01f)] private float deathShrinkDuration = 0.25f;
+
+    private SpriteRenderer[] spriteRenderers;
+
     protected virtual void Awake()
     {
         maxHealth = health;
         knockback = GetComponent<EnemyKnockback>();
         hitSound = Resources.Load<AudioClip>("Audio/SE/Hit");
         deathSound = Resources.Load<AudioClip>("Audio/SE/MonsterDie");
+
+        spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
     }
 
     protected void OnDisable()
@@ -57,13 +67,14 @@ public class enemyBase : MonoBehaviour
     {
         if (dmg <= 0 || health <= 0 || !isActiveAndEnabled) return false;
         health -= dmg;
-        if(health <= 0)
+        float volume = GetDamageVolume(dmg);
+        if (health <= 0)
         {
             die();
         }
         else
         {
-            PlayEnemySound(hitSound);
+            PlayEnemySound(hitSound, volume);
         }
         return true;
     }
@@ -72,11 +83,60 @@ public class enemyBase : MonoBehaviour
     {
         if (knockback != null) knockback.Cancel();
         LevelingSystem.Instance.gainXP(xpDrop);
-        PlayEnemySound(deathSound);
+        PlayEnemySound(deathSound, 1f);
+        StartCoroutine(DeathAnimation());
+    }
+
+    private IEnumerator DeathAnimation()
+    {
+        // stop the enemy from moving, attacking, or being hit while it animates
+        if (rb != null)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false; // also turns off its colliders
+        }
+        foreach (Collider2D col in GetComponentsInChildren<Collider2D>()) col.enabled = false;
+        foreach (MonoBehaviour behaviour in GetComponents<MonoBehaviour>())
+            if (behaviour != this) behaviour.enabled = false; // stops subclass AI
+
+        Vector3 startScale = transform.localScale;
+        Color[] startColors = new Color[spriteRenderers.Length];
+        for (int i = 0; i < spriteRenderers.Length; i++) startColors[i] = spriteRenderers[i].color;
+
+        //grow slightly
+        for (float t = 0f; t < deathGrowDuration; t += Time.deltaTime)
+        {
+            transform.localScale = Vector3.Lerp(startScale, startScale * deathGrowScale, t / deathGrowDuration);
+            yield return null;
+        }
+
+        //shrinks and fade out
+        Vector3 peakScale = startScale * deathGrowScale;
+        for (float t = 0f; t < deathShrinkDuration; t += Time.deltaTime)
+        {
+            float k = t / deathShrinkDuration;
+            transform.localScale = Vector3.Lerp(peakScale, Vector3.zero, k);
+            for (int i = 0; i < spriteRenderers.Length; i++)
+            {
+                if (spriteRenderers[i] == null) continue;
+                Color c = startColors[i];
+                c.a = Mathf.Lerp(startColors[i].a, 0f, k);
+                spriteRenderers[i].color = c;
+            }
+            yield return null;
+        }
+
         Destroy(gameObject);
     }
 
-    private static void PlayEnemySound(AudioClip clip)
+    private float GetDamageVolume(int dmg)
+    {
+        if (maxHealth <= 0) return 1f;
+        float ratio = (float)dmg / maxHealth;
+        return Mathf.Clamp(ratio, 0.05f, 1.5f);
+    }
+
+    private static void PlayEnemySound(AudioClip clip, float volume)
     {
         if (clip == null) return;
         if (enemySounds == null)
@@ -85,6 +145,6 @@ public class enemyBase : MonoBehaviour
             enemySounds = new GameObject("Enemy Sounds").AddComponent<AudioSource>();
             enemySounds.playOnAwake = false;
         }
-        enemySounds.PlayOneShot(clip);
+        enemySounds.PlayOneShot(clip, volume);
     }
 }
