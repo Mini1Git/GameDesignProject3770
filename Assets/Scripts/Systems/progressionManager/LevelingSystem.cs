@@ -23,6 +23,8 @@ public class LevelingSystem : MonoBehaviour
     public int currentLevel = 1; // this is the current level of the player
     public int currentXP;
     public int xpToNextLVL;
+    [Header("Levels needed for one skill point")]
+    public int levelsToOneSkillPoint = 1;
 
     // player inputs here
     InputAction openLevelMenuInput;
@@ -101,7 +103,10 @@ public class LevelingSystem : MonoBehaviour
     {
         currentLevel++;
         SkillSystem.Instance.availableSkillPoints++;
-        availableStatPoints++;
+        if (currentLevel % levelsToOneSkillPoint == 0)
+        {
+            availableStatPoints++;
+        }
 
 
         //update UI
