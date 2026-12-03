@@ -175,7 +175,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ad5b2c3b8d83ed4e8be174d7810a131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemyAttack
-  damage: 1
+  damage: 10
   cooldown: 0
   armMotion: {fileID: 0}
   swingSpeed: 1
@@ -405,7 +405,7 @@ MonoBehaviour:
   health: 30
   aggroRange: 10
   turnSpeed: 0.6
-  xpDrop: 0
+  xpDrop: 4
   speed: 1
   attackArea: {fileID: 0}
 --- !u!114 &8835024689761123901

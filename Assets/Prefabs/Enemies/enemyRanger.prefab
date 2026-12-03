@@ -205,8 +205,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.54879767, y: 0.00093682436}
-  m_Size: {x: 1.9461489, y: 1.1087551}
+  m_Offset: {x: 1.1448693, y: -0.01576992}
+  m_Size: {x: 3.138301, y: 1.2003002}
   m_Direction: 1
 --- !u!114 &8211090211942030252
 MonoBehaviour:
@@ -225,7 +225,7 @@ MonoBehaviour:
   health: 10
   aggroRange: 10
   turnSpeed: 1
-  xpDrop: 0
+  xpDrop: 4
   projectilePrefab: {fileID: 113277854544025868, guid: 10619f1217cabef40b2d9ac140ef0705, type: 3}
   cooldown: 1
 --- !u!114 &8835024689761123901
