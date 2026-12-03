@@ -13,6 +13,15 @@ public class displayLevel : MonoBehaviour
     public float punchScale = 0.4f;       // 0.4 = text pops to 140% size, then settles
     public Color flashColor = new Color(1f, 0.85f, 0.2f); // starts this color, fades back to normal
 
+    [Header("Level Up Sound")]
+    public AudioClip levelUpSound;                 // drag your level-up sound file here
+    [Range(0f, 1f)] public float soundVolume = 1f;
+    public float minSoundInterval = 0.15f;         // stops a multi-level gain from stacking into one loud blast
+    [Range(0f, 0.5f)] public float pitchVariation = 0.1f; // 0.1 = each play is randomly 10% lower to 10% higher pitch (0 = always the same)
+
+    AudioSource audioSource;
+    float lastSoundTime = -999f;
+
     // the "resting" look of the text, so we always know what to return to
     RectTransform textRect;
     Vector2 restPosition;
@@ -41,6 +50,12 @@ public class displayLevel : MonoBehaviour
     private void Start()
     {
         levelDisplayText = gameObject.GetComponentInChildren<TextMeshProUGUI>();
+
+        // use an AudioSource already on this object, or add one so you don't have to set it up
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.spatialBlend = 0f; // 2D sound, so it's the same volume no matter where the camera is
 
         textRect = levelDisplayText.rectTransform;
         restPosition = textRect.anchoredPosition;
@@ -77,10 +92,30 @@ public class displayLevel : MonoBehaviour
     {
         if (!isActiveAndEnabled) return;
 
+        PlayLevelUpSound();
+
         // multiple level ups in a row: restart cleanly instead of stacking effects
         if (effectRoutine != null) StopCoroutine(effectRoutine);
         ResetVisuals();
         effectRoutine = StartCoroutine(LevelUpEffect());
+    }
+
+    /// <summary>
+    /// Plays the level-up sound once at a slightly random pitch. Skipped if no clip is assigned,
+    /// or if one just played (within minSoundInterval), so gaining several levels at once
+    /// doesn't stack sounds.
+    /// </summary>
+    void PlayLevelUpSound()
+    {
+        if (levelUpSound == null || audioSource == null) return;
+        if (Time.unscaledTime - lastSoundTime < minSoundInterval) return;
+
+        lastSoundTime = Time.unscaledTime;
+
+        // pitch is set on the AudioSource, so it applies to the sound we're about to play.
+        // 1 = normal pitch; above 1 = higher and faster, below 1 = lower and slower.
+        audioSource.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
+        audioSource.PlayOneShot(levelUpSound, soundVolume);
     }
 
     /// <summary>
