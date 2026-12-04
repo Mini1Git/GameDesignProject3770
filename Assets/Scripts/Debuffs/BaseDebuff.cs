@@ -11,13 +11,11 @@ public abstract class BaseDebuff : MonoBehaviour
     private float tickTimer;
     private bool isActive;
     private spell_SO activeSpell;
-
     private GameObject spawnedEffect;
 
-    /// <summary>
-    /// True once the buildup has crossed the tolerance and the debuff is actually running.
-    /// </summary>
-    public bool IsActive => isActive;
+    private SpriteRenderer[] spriteRenderers;
+    private Color[] originalColors;
+
 
     /// <summary>
     /// Caches the enemy this debuff is attached to.
@@ -25,6 +23,25 @@ public abstract class BaseDebuff : MonoBehaviour
     private void Awake()
     {
         enemy = GetComponent<enemyBase>();
+
+        spriteRenderers = enemy.GetComponentsInChildren<SpriteRenderer>();
+        originalColors = new Color[spriteRenderers.Length];
+
+        for (int i = 0; i < spriteRenderers.Length; i++)
+        {
+            originalColors[i] = spriteRenderers[i].color;
+        }
+    }
+
+    /// <summary>
+    /// Changes the enemy's sprite colour to the debuff colour.
+    /// </summary>
+    private void ApplyDebuffColor(Color color)
+    {
+        foreach (SpriteRenderer sr in spriteRenderers)
+        {
+            sr.color = color;
+        }
     }
 
     /// <summary>
@@ -47,11 +64,14 @@ public abstract class BaseDebuff : MonoBehaviour
         remaining -= Time.deltaTime;
         tickTimer += Time.deltaTime;
 
-        while (tickTimer >= activeSpell.tickInterval)
+        if (activeSpell.tickEffect)
         {
-            tickTimer -= activeSpell.tickInterval;
-            applyDebuff(activeSpell);
-            SpawnTickEffect(activeSpell);
+            while (tickTimer >= activeSpell.tickInterval)
+            {
+                tickTimer -= activeSpell.tickInterval;
+                applyDebuff(activeSpell);
+                SpawnTickEffect(activeSpell);
+            }
         }
 
         if (remaining <= 0f)
@@ -110,7 +130,9 @@ public abstract class BaseDebuff : MonoBehaviour
         remaining = spell.debuffDuration;
         tickTimer = 0f;
 
-        
+        ApplyDebuffColor(spell.debuffTint);
+
+        OnActivated(spell);
     }
 
     /// <summary>
@@ -136,8 +158,17 @@ public abstract class BaseDebuff : MonoBehaviour
     /// </summary>
     private void OnDestroy()
     {
-        
-        
+        if (isActive)
+        {
+            OnExpired();
+
+            // Restore original sprite colours
+            for (int i = 0; i < spriteRenderers.Length; i++)
+            {
+                if (spriteRenderers[i] != null)
+                    spriteRenderers[i].color = originalColors[i];
+            }
+        }
 
         if (spawnedEffect != null)
         {
@@ -169,4 +200,14 @@ public abstract class BaseDebuff : MonoBehaviour
             shape.radius = radius;
         }
     }
+
+    /// <summary>
+    /// Called once when the debuff starts running. Override to apply a lasting effect.
+    /// </summary>
+    protected virtual void OnActivated(spell_SO spell) { }
+
+    /// <summary>
+    /// Called once when a running debuff ends for any reason. Override to undo the effect.
+    /// </summary>
+    protected virtual void OnExpired() { }
 }
