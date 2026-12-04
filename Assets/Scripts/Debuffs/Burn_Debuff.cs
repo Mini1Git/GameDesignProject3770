@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class Burn_Debuff : BaseDebuff
 {
-    protected override void applyDebuff()
-    {
-        Debug.Log("Burns!");
-    }
+    
 
-    public override void resetTimer()
+    /// <summary>
+    /// Deals burn damage once per tick while the debuff is active.
+    /// </summary>
+    protected override void applyDebuff(spell_SO spell)
     {
-        Debug.Log("RESET TIMER");
+        enemy.takeDmg(spell.debuffDamagePerTick); // swap in whatever your damage method is called
     }
 }
