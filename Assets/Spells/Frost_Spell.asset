@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 367b7bb3b6ab98549a9410b19d9f8e1f, type: 3}
-  m_Name: frost
+  m_Name: Frost_Spell
   m_EditorClassIdentifier: Assembly-CSharp::spell_SO
   itemName: FROST SPELL
   type: 2
