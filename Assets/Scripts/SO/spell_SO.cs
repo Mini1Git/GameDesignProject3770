@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 
 
-[CreateAssetMenu(fileName = "spell_SO", menuName = "Scriptable Objects/spell_SO")]
+[CreateAssetMenu(fileName = "spell_SO", menuName = "Spells/spell_SO")]
 public class spell_SO : itemData
 {
     

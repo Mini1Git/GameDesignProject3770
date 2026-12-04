@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -4170889256948776810}
   - component: {fileID: 5907489850939448766}
   m_Layer: 6
-  m_Name: Fireball
+  m_Name: Fireball_Spell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -190,5 +190,5 @@ MonoBehaviour:
   splitCount: 3
   splitAngle: 30
   explosionParticleSystem: {fileID: 5548376738601414852, guid: 70755d032dab1f54e8419ee4fed7555b, type: 3}
-  explosionRadius: 0
+  explosionRadius: 2
   spellData: {fileID: 0}
