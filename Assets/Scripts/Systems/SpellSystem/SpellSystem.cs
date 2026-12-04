@@ -10,7 +10,7 @@ using UnityEngine;
 // keep the definitions of global types in here for easy access.
 public enum ElementType
 {
-    Frost, Fire, Wind, Dark, Poison, Water, Nature, Summon
+    None, Frost, Fire, Wind, Dark, Poison, Water, Nature, Summon
 }
 public enum PositionType
 {
