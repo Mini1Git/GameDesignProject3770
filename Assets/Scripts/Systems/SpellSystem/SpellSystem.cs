@@ -140,8 +140,7 @@ public class SpellSystem : MonoBehaviour
             StopCoroutine(limitCoroutine);
             limitCoroutine = null;
         }
-        if (onImpact)
-        {
+        
             Debug.Log("Hit something!");
 
             switch (end_Type)
@@ -158,12 +157,8 @@ public class SpellSystem : MonoBehaviour
                 case EndType.Split:
                     split();
                     break;
-            }
-
-
-
-
-            GameObject.Destroy(gameObject);
+ 
+            
 
         }
         if (!onImpact) {
@@ -179,7 +174,7 @@ public class SpellSystem : MonoBehaviour
         enemy.takeDmg(damage);
 
         //debuffs, can use percentage % chance of happening on hit.
-        switch (spellData.spellElement)
+        switch (spellData.elementType)
         {
             case ElementType.Fire:
                 applyElement(enemy, typeof(Burn_Debuff));
@@ -187,19 +182,19 @@ public class SpellSystem : MonoBehaviour
 
         }
     }
+    /// <summary>
+    /// Adds buildup of the given debuff type to the enemy, creating the debuff if needed.
+    /// </summary>
     void applyElement(enemyBase enemy, Type debuffToApply)
     {
+        BaseDebuff debuff = enemy.GetComponent(debuffToApply) as BaseDebuff;
 
-        Component existing = enemy.GetComponent(debuffToApply);
+        if (debuff == null)
+        {
+            debuff = (BaseDebuff)enemy.gameObject.AddComponent(debuffToApply);
+        }
 
-        if (existing == null)
-        {
-            enemy.gameObject.AddComponent(debuffToApply);
-        }
-        else if (existing is BaseDebuff debuff)
-        {
-            debuff.resetTimer();
-        }
+        debuff.buildUp(spellData);
     }
 
     void split()
@@ -217,10 +212,12 @@ public class SpellSystem : MonoBehaviour
 
         Destroy(gameObject);
     }
-
+    /// <summary>
+    /// this creates the explosion. if radius is 0, then whatever it hits is gonna get damaged, there won't be an AOE.
+    /// </summary>
     void explode()
     {
-        Debug.Log(explosionRadius);
+        
         Instantiate(explosionParticleSystem, transform.position,transform.rotation);
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
         foreach (Collider2D collider in colliders)
