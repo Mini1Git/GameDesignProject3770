@@ -67,7 +67,7 @@ public abstract class BaseDebuff : MonoBehaviour
     /// and no other debuff is currently active on this enemy.
     /// // basically let the debuff timer run its course if alr active.
     /// </summary>
-    public virtual void buildUp(spell_SO spell)
+    public virtual void activateDebuff(spell_SO spell)
     { 
 
         // Already running: a repeat hit just refreshes the duration.

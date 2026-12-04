@@ -209,7 +209,7 @@ public class SpellSystem : MonoBehaviour
         rb.AddForce(direction.normalized * spellData.knockback, ForceMode2D.Impulse); // basically now can adjust how much knockback depending on mass.
     }
     /// <summary>
-    /// Adds buildup of the given debuff type to the enemy, creating the debuff if needed.
+    /// applies the debuff
     /// </summary>
     void applyElement(enemyBase enemy, Type debuffToApply)
     {
@@ -220,7 +220,7 @@ public class SpellSystem : MonoBehaviour
             debuff = (BaseDebuff)enemy.gameObject.AddComponent(debuffToApply);
         }
 
-        debuff.buildUp(spellData);
+        debuff.activateDebuff(spellData);
     }
 
     void split()
