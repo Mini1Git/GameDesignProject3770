@@ -70,7 +70,7 @@ public abstract class BaseDebuff : MonoBehaviour
     public virtual void activateDebuff(spell_SO spell)
     { 
 
-        // Already running: a repeat hit just refreshes the duration.
+        
         if (isActive)
         {
             return; 

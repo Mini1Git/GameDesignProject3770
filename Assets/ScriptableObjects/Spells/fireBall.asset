@@ -21,9 +21,9 @@ MonoBehaviour:
   positionType: 0
   damage: 1
   manaCost: 1
-  buildUpIncrement: 5
+  knockback: 1
   debuffDamagePerTick: 1
   buildUpDecayPerSecond: 0
   debuffEffectPrefab: {fileID: 8036795692914807069, guid: 70755d032dab1f54e8419ee4fed7555b, type: 3}
-  buildUpParticlePrefab: {fileID: 7125066998907640987, guid: 526e6547757fb274e9aa3be5cac0085b, type: 3}
-  buildUpMaxEmissionRate: 50
+  debuffDuration: 5
+  tickInterval: 2
