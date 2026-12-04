@@ -140,8 +140,7 @@ public class SpellSystem : MonoBehaviour
             StopCoroutine(limitCoroutine);
             limitCoroutine = null;
         }
-        if (onImpact)
-        {
+        
             Debug.Log("Hit something!");
 
             switch (end_Type)
@@ -158,12 +157,8 @@ public class SpellSystem : MonoBehaviour
                 case EndType.Split:
                     split();
                     break;
-            }
-
-
-
-
-            GameObject.Destroy(gameObject);
+ 
+            
 
         }
         if (!onImpact) {
@@ -173,13 +168,17 @@ public class SpellSystem : MonoBehaviour
         }
         
     }
+    /// <summary>
+    /// Deals the spell's damage and knockback to an enemy, then applies its element debuff.
+    /// </summary>
     void doSpellDamage(enemyBase enemy, int damage)
     {
         //first do damage
         enemy.takeDmg(damage);
+        applyKnockback(enemy, damage);
 
         //debuffs, can use percentage % chance of happening on hit.
-        switch (spellData.spellElement)
+        switch (spellData.elementType)
         {
             case ElementType.Fire:
                 applyElement(enemy, typeof(Burn_Debuff));
@@ -187,19 +186,45 @@ public class SpellSystem : MonoBehaviour
 
         }
     }
+
+    /// <summary>
+    /// Pushes the enemy away from the spell by a distance based on how much of its max health
+    /// the hit took off.
+    /// </summary>
+    void applyKnockback(enemyBase enemy, int damage)
+    {
+        EnemyKnockback knockback = enemy.GetComponent<EnemyKnockback>();
+        if (knockback == null) return;
+
+        float distance = DamageRatioKnockback.CalculateDistance(
+                                            damage,
+                                            enemy.maxHealth, // your max health field
+                                            spellData.knockbackMultiplier,
+                                            spellData.knockbackMaxDistance);
+
+        if (distance <= 0f) return;
+
+        Vector2 direction = (Vector2)enemy.transform.position - (Vector2)transform.position;
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = transform.right;
+        }
+
+        knockback.Apply(direction, distance);
+    }
+    /// <summary>
+    /// applies the debuff
+    /// </summary>
     void applyElement(enemyBase enemy, Type debuffToApply)
     {
+        BaseDebuff debuff = enemy.GetComponent(debuffToApply) as BaseDebuff;
 
-        Component existing = enemy.GetComponent(debuffToApply);
+        if (debuff == null)
+        {
+            debuff = (BaseDebuff)enemy.gameObject.AddComponent(debuffToApply);
+        }
 
-        if (existing == null)
-        {
-            enemy.gameObject.AddComponent(debuffToApply);
-        }
-        else if (existing is BaseDebuff debuff)
-        {
-            debuff.resetTimer();
-        }
+        debuff.activateDebuff(spellData);
     }
 
     void split()
@@ -217,10 +242,12 @@ public class SpellSystem : MonoBehaviour
 
         Destroy(gameObject);
     }
-
+    /// <summary>
+    /// this creates the explosion. if radius is 0, then whatever it hits is gonna get damaged, there won't be an AOE.
+    /// </summary>
     void explode()
     {
-        Debug.Log(explosionRadius);
+        
         Instantiate(explosionParticleSystem, transform.position,transform.rotation);
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
         foreach (Collider2D collider in colliders)
@@ -239,7 +266,9 @@ public class SpellSystem : MonoBehaviour
     }
 
 
-    //visual aid
+    /// <summary>
+    /// visual aid for explosion radius
+    /// </summary>
     private void OnDrawGizmosSelected()
     {
         if (end_Type != EndType.Explode)
