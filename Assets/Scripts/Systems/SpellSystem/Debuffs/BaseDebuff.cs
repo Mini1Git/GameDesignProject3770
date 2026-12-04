@@ -4,9 +4,6 @@ public abstract class BaseDebuff : MonoBehaviour
 {
     protected enemyBase enemy;
 
-    [SerializeField] protected float currentBuildUp;
-
-
     protected float remaining;
     private float tickTimer;
     private bool isActive;

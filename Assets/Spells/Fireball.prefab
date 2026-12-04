@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: -4170889256948776810}
   - component: {fileID: 5907489850939448766}
   m_Layer: 6
-  m_Name: Fireball_Spell
+  m_Name: Fireball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
