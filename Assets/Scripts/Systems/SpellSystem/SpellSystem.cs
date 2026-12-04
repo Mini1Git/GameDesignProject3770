@@ -175,7 +175,7 @@ public class SpellSystem : MonoBehaviour
     {
         //first do damage
         enemy.takeDmg(damage);
-        applyKnockback(enemy);
+        applyKnockback(enemy, damage);
 
         //debuffs, can use percentage % chance of happening on hit.
         switch (spellData.elementType)
@@ -188,25 +188,29 @@ public class SpellSystem : MonoBehaviour
     }
 
     /// <summary>
-    /// Pushes the enemy away from the spell's position. For a direct hit that's away from the
-    /// projectile, and for an explosion it's away from the blast center.
+    /// Pushes the enemy away from the spell by a distance based on how much of its max health
+    /// the hit took off.
     /// </summary>
-    void applyKnockback(enemyBase enemy)
+    void applyKnockback(enemyBase enemy, int damage)
     {
-        if (spellData.knockback <= 0f) return;
+        EnemyKnockback knockback = enemy.GetComponent<EnemyKnockback>();
+        if (knockback == null) return;
 
-        Rigidbody2D rb = enemy.GetComponent<Rigidbody2D>();
-        if (rb == null) return;
+        float distance = DamageRatioKnockback.CalculateDistance(
+                                            damage,
+                                            enemy.maxHealth, // your max health field
+                                            spellData.knockbackMultiplier,
+                                            spellData.knockbackMaxDistance);
+
+        if (distance <= 0f) return;
 
         Vector2 direction = (Vector2)enemy.transform.position - (Vector2)transform.position;
-
-        // if the spell is exactly on top of the enemy, fall back to the way the spell is facing
         if (direction.sqrMagnitude < 0.0001f)
         {
             direction = transform.right;
         }
 
-        rb.AddForce(direction.normalized * spellData.knockback, ForceMode2D.Impulse); // basically now can adjust how much knockback depending on mass.
+        knockback.Apply(direction, distance);
     }
     /// <summary>
     /// applies the debuff
@@ -262,7 +266,9 @@ public class SpellSystem : MonoBehaviour
     }
 
 
-    //visual aid
+    /// <summary>
+    /// visual aid for explosion radius
+    /// </summary>
     private void OnDrawGizmosSelected()
     {
         if (end_Type != EndType.Explode)

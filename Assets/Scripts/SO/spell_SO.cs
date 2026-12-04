@@ -17,7 +17,8 @@ public class spell_SO : itemData
     [Header("Spell Settings")]
     public int damage = 1;
     public float manaCost = 1;
-    public float knockback = 1;
+    public float knockbackMultiplier = 10; // distance = (damage / enemy max health) * this
+    public float knockbackMaxDistance = 1;
     [Header("Per Tick Settings")]
     public int debuffDamagePerTick = 1; // put to 0 if it's not a damaging debuff.
     public int buildUpDecayPerSecond = 5;
