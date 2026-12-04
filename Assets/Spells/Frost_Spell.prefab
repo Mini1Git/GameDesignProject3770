@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4581114432853006988}
   - component: {fileID: 8042723250309525789}
   m_Layer: 6
-  m_Name: frost
+  m_Name: Frost_Spell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
