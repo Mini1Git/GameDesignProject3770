@@ -12,7 +12,6 @@ public class enemyBase : MonoBehaviour
     public int health = 10;
     public int maxHealth { get; private set; }
 
-    public float debuffTolerance = 10f;
     private EnemyKnockback knockback;
     private AudioClip hitSound;
     private AudioClip deathSound;

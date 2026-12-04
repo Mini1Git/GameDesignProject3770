@@ -6,18 +6,13 @@ public abstract class BaseDebuff : MonoBehaviour
 
     [SerializeField] protected float currentBuildUp;
 
-    public float duration = 5f;
-    public float tickInterval = 0.5f;
 
     protected float remaining;
     private float tickTimer;
     private bool isActive;
     private spell_SO activeSpell;
-    private spell_SO lastSpell;
 
     private GameObject spawnedEffect;
-    private GameObject buildUpParticleObject;
-    private ParticleSystem buildUpParticles;
 
     /// <summary>
     /// True once the buildup has crossed the tolerance and the debuff is actually running.
@@ -41,11 +36,7 @@ public abstract class BaseDebuff : MonoBehaviour
         {
             RunActive();
         }
-        else
-        {
-            DecayBuildUp();
-            UpdateBuildUpParticles();
-        }
+        
     }
 
     /// <summary>
@@ -56,9 +47,9 @@ public abstract class BaseDebuff : MonoBehaviour
         remaining -= Time.deltaTime;
         tickTimer += Time.deltaTime;
 
-        while (tickTimer >= tickInterval)
+        while (tickTimer >= activeSpell.tickInterval)
         {
-            tickTimer -= tickInterval;
+            tickTimer -= activeSpell.tickInterval;
             applyDebuff(activeSpell);
             SpawnTickEffect(activeSpell);
         }
@@ -69,95 +60,25 @@ public abstract class BaseDebuff : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Drains the hidden buildup over time and removes the component once it's empty.
-    /// </summary>
-    private void DecayBuildUp()
-    {
-        if (lastSpell == null) return;
 
-        currentBuildUp -= lastSpell.buildUpDecayPerSecond * Time.deltaTime;
-
-        if (currentBuildUp <= 0f)
-        {
-            Destroy(this);
-        }
-    }
 
     /// <summary>
-    /// Scales the buildup particle emission with how close the enemy is to proccing.
-    /// </summary>
-    private void UpdateBuildUpParticles()
-    {
-        if (buildUpParticles == null || lastSpell == null) return;
-
-        float fraction = Mathf.Clamp01(currentBuildUp / Mathf.Max(enemy.debuffTolerance, 0.01f));
-
-        ParticleSystem.EmissionModule emission = buildUpParticles.emission;
-        emission.rateOverTime = lastSpell.buildUpMaxEmissionRate * fraction;
-    }
-
-    /// <summary>
-    /// Spawns the buildup particles on the enemy the first time they're needed.
-    /// </summary>
-    private void SpawnBuildUpParticles(spell_SO spell)
-    {
-        if (buildUpParticleObject != null) return;
-
-        if (spell.buildUpParticlePrefab == null)
-        {
-            Debug.LogWarning($"No buildUpParticlePrefab assigned on spell asset '{spell.name}'", spell);
-            return;
-        }
-
-        buildUpParticleObject = Instantiate(
-            spell.buildUpParticlePrefab,
-            enemy.transform.position,
-            Quaternion.identity,
-            enemy.transform);
-
-        buildUpParticles = buildUpParticleObject.GetComponentInChildren<ParticleSystem>();
-        FitParticlesToEnemy(buildUpParticleObject);
-    }
-
-    /// <summary>
-    /// Stops the buildup particles from emitting and lets the leftover ones fade out
-    /// before the object is destroyed.
-    /// </summary>
-    private void StopBuildUpParticles()
-    {
-        if (buildUpParticleObject == null) return;
-
-        if (buildUpParticles != null)
-        {
-            buildUpParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        }
-
-        Destroy(buildUpParticleObject, 2f);
-        buildUpParticleObject = null;
-        buildUpParticles = null;
-
-    }
-
-    /// <summary>
-    /// Adds buildup from a spell hit. Triggers the debuff if the tolerance is reached
+    /// Triggers the debuff
     /// and no other debuff is currently active on this enemy.
+    /// // basically let the debuff timer run its course if alr active.
     /// </summary>
     public virtual void buildUp(spell_SO spell)
-    {
-        lastSpell = spell;
+    { 
 
         // Already running: a repeat hit just refreshes the duration.
         if (isActive)
         {
-            remaining = duration;
-            return;
+            return; 
         }
 
-        currentBuildUp += spell.buildUpIncrement;
-        SpawnBuildUpParticles(spell);
 
-        if (currentBuildUp >= enemy.debuffTolerance && !OtherDebuffActive())
+
+        if (!OtherDebuffActive())
         {
             Activate(spell);
         }
@@ -186,10 +107,10 @@ public abstract class BaseDebuff : MonoBehaviour
     {
         isActive = true;
         activeSpell = spell;
-        remaining = duration;
+        remaining = spell.debuffDuration;
         tickTimer = 0f;
 
-        StopBuildUpParticles();
+        
     }
 
     /// <summary>
@@ -215,7 +136,7 @@ public abstract class BaseDebuff : MonoBehaviour
     /// </summary>
     private void OnDestroy()
     {
-        StopBuildUpParticles();
+        
         
 
         if (spawnedEffect != null)
