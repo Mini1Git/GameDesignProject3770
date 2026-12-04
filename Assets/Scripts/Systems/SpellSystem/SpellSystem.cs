@@ -183,6 +183,9 @@ public class SpellSystem : MonoBehaviour
             case ElementType.Fire:
                 applyElement(enemy, typeof(Burn_Debuff));
                 break;
+            case ElementType.Frost:
+                applyElement(enemy, typeof(Frost_Debuff));
+                break;
 
         }
     }

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4581114432853006988}
   - component: {fileID: 8042723250309525789}
   m_Layer: 6
-  m_Name: smallerSplitFireball
+  m_Name: frost
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  m_Color: {r: 1, g: 0, b: 0.056383252, a: 1}
+  m_Color: {r: 0, g: 1, b: 0.9910491, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -185,10 +185,10 @@ MonoBehaviour:
   limit_Type: 1
   timeIfTimer: 3
   rangeIfRange: 10
-  end_Type: 0
+  end_Type: 1
   splitPrefab: {fileID: 0}
   splitCount: 3
   splitAngle: 30
   explosionParticleSystem: {fileID: 5548376738601414852, guid: 70755d032dab1f54e8419ee4fed7555b, type: 3}
   explosionRadius: 0
-  spellData: {fileID: 0}
+  spellData: {fileID: 11400000, guid: 2e63babe07d81cc4c875ffa72a1a3833, type: 2}
