@@ -15,10 +15,10 @@ MonoBehaviour:
   itemName: Rock
   type: 2
   icon: {fileID: 0}
-  spellPrefab: {fileID: 0}
+  spellPrefab: {fileID: 1517219750532181703, guid: 2c22e1f5baddddc47b31f76a4d41aa6d, type: 3}
   spellDescription: A sad little rock
   positionType: 0
-  elementType: 0
+  elementType: 2
   slowMultiplier: 0.5
   tickEffect: 0
   damage: 1
@@ -27,6 +27,6 @@ MonoBehaviour:
   knockbackMaxDistance: 1
   debuffDamagePerTick: 1
   debuffTint: {r: 0, g: 0, b: 0, a: 0}
-  debuffEffectPrefab: {fileID: 0}
+  debuffEffectPrefab: {fileID: 2965412548694720633, guid: 2d7130c4b68d76e4b969adfe93aba021, type: 3}
   debuffDuration: 5
   tickInterval: 1
