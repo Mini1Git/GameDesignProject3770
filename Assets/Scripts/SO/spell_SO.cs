@@ -16,7 +16,7 @@ public class spell_SO : itemData
     public PositionType positionType;
     public ElementType elementType;
     //debuff settings
-    [Header("Frost Debuff Settings")]
+    [Header("Slow Debuff Settings")]
     [Range(0.05f, 1f)] public float slowMultiplier = 0.5f; // 0.5 = half speed
 
     [Header("Spell Settings")]

@@ -42,7 +42,7 @@ public abstract class BaseDebuff : MonoBehaviour
     }
 
     /// <summary>
-    /// Runs the active debuff, or fades the hidden buildup if it hasn't triggered yet.
+    /// Runs the active debuff
     /// </summary>
     private void Update()
     {
@@ -117,8 +117,7 @@ public abstract class BaseDebuff : MonoBehaviour
     }
 
     /// <summary>
-    /// Switches from buildup mode to active mode, resets timers, and stops the buildup particles.
-    /// The proc effect is now spawned on each tick instead of here.
+    /// Activates the effect once.
     /// </summary>
     private void Activate(spell_SO spell)
     {
