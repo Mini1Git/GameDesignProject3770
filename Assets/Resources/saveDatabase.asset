@@ -24,11 +24,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8f675b6798e94b05c5a5fad0bcc51075, type: 2}
   - {fileID: 11400000, guid: 30706dc43118c3d34cc8a89cc4560277, type: 2}
   - {fileID: 11400000, guid: 298a91eac23d3bc4bac7bceb8bd080ed, type: 2}
+  - {fileID: 11400000, guid: 2e63babe07d81cc4c875ffa72a1a3833, type: 2}
+  - {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
   - {fileID: 11400000, guid: f026cb3ce7ff43499c70853e3fea85ad, type: 2}
   - {fileID: 11400000, guid: 6d492b7ec27340f8959e965a178d9729, type: 2}
   skills:
-  - {fileID: 11400000, guid: 14f9d64bce4852d45bf3a0b67b6abfcf, type: 2}
   - {fileID: 11400000, guid: 9e85e0c071a01b748ab24baa5b86b377, type: 2}
   - {fileID: 11400000, guid: 4d66949002ecddf4988e5f85afe7b55c, type: 2}
   - {fileID: 11400000, guid: 7900ed364268d524e9ec8c9b2020150c, type: 2}
+  - {fileID: 11400000, guid: 14f9d64bce4852d45bf3a0b67b6abfcf, type: 2}
   - {fileID: 11400000, guid: fdd468d3f1bfa244f9d07f9273a5a35c, type: 2}

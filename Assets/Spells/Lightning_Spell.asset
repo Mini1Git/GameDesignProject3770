@@ -18,7 +18,7 @@ MonoBehaviour:
   spellPrefab: {fileID: 8387602701576749524, guid: 0f8dc4caa4df4ad581438375cc2fd5e8, type: 3}
   spellDescription: Fast lightning bolt that splits into smaller bolts when it hits.
   positionType: 0
-  elementType: 9
+  elementType: 8
   slowMultiplier: 0.5
   tickEffect: 0
   damage: 5
