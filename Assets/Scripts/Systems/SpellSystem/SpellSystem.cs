@@ -10,7 +10,13 @@ using UnityEngine;
 // keep the definitions of global types in here for easy access.
 public enum ElementType
 {
-    None, Frost, Fire, Wind, Dark, Poison, Water, Nature, Summon
+    None, 
+    Frost, 
+    Fire, 
+    Dark, 
+    Poison, 
+    Nature, 
+    Summon
 }
 public enum PositionType
 {
@@ -173,18 +179,34 @@ public class SpellSystem : MonoBehaviour
     /// </summary>
     void doSpellDamage(enemyBase enemy, int damage)
     {
-        //first do damage
+        // First do damage
         enemy.takeDmg(damage);
         applyKnockback(enemy, damage);
 
-        //debuffs, can use percentage % chance of happening on hit.
+        // Debuffs
         switch (spellData.elementType)
         {
+            case ElementType.None:
+                break;
+
             case ElementType.Fire:
                 applyElement(enemy, typeof(Burn_Debuff));
                 break;
+
             case ElementType.Frost:
                 applyElement(enemy, typeof(Frost_Debuff));
+                break;
+
+            case ElementType.Dark:
+                applyElement(enemy, typeof(Dark_Debuff));
+                break;
+
+            case ElementType.Poison:
+                applyElement(enemy, typeof(Poison_Debuff));
+                break;
+
+            case ElementType.Nature:
+                applyElement(enemy, typeof(Nature_Debuff));
                 break;
 
         }
