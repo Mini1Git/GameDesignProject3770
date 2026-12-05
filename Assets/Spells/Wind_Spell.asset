@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 367b7bb3b6ab98549a9410b19d9f8e1f, type: 3}
+  m_Name: Wind_Spell
+  m_EditorClassIdentifier: Assembly-CSharp::spell_SO
+  itemName: Wind
+  type: 2
+  icon: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+  spellPrefab: {fileID: 8387602701576749524, guid: 357dd79c0029490c9f9ab84e76108a3b, type: 3}
+  spellDescription: Big gust of wind that barely hurts but blasts enemies back.
+  positionType: 0
+  elementType: 7
+  slowMultiplier: 0.5
+  tickEffect: 0
+  damage: 1
+  manaCost: 1
+  knockbackMultiplier: 120
+  knockbackMaxDistance: 2.5
+  debuffDamagePerTick: 0
+  debuffTint: {r: 0.5, g: 1, b: 0.85, a: 1}
+  debuffEffectPrefab: {fileID: 0}
+  debuffDuration: 5
+  tickInterval: 2

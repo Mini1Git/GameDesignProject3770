@@ -16,7 +16,9 @@ public enum ElementType
     Dark, 
     Poison, 
     Nature, 
-    Summon
+    Summon,
+    Wind,
+    Lightning
 }
 public enum PositionType
 {
