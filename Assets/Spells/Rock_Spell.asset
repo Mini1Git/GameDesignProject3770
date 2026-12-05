@@ -14,19 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::spell_SO
   itemName: Rock
   type: 2
-  icon: {fileID: 0}
+  icon: {fileID: -2182124076254010665, guid: 0bd94a2f74fb4224ea2aecddf1904bdd, type: 3}
   spellPrefab: {fileID: 1517219750532181703, guid: 2c22e1f5baddddc47b31f76a4d41aa6d, type: 3}
   spellDescription: A sad little rock
   positionType: 0
-  elementType: 2
+  elementType: 0
   slowMultiplier: 0.5
   tickEffect: 0
   damage: 1
   manaCost: 1
-  knockbackMultiplier: 10
-  knockbackMaxDistance: 1
+  knockbackMultiplier: 0
+  knockbackMaxDistance: 0
   debuffDamagePerTick: 1
-  debuffTint: {r: 0, g: 0, b: 0, a: 0}
-  debuffEffectPrefab: {fileID: 2965412548694720633, guid: 2d7130c4b68d76e4b969adfe93aba021, type: 3}
+  debuffTint: {r: 1, g: 1, b: 1, a: 1}
+  debuffEffectPrefab: {fileID: 0}
   debuffDuration: 5
   tickInterval: 1

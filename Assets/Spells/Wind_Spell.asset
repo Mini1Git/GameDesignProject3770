@@ -18,7 +18,7 @@ MonoBehaviour:
   spellPrefab: {fileID: 8387602701576749524, guid: 357dd79c0029490c9f9ab84e76108a3b, type: 3}
   spellDescription: Big gust of wind that barely hurts but blasts enemies back.
   positionType: 0
-  elementType: 3
+  elementType: 7
   slowMultiplier: 0.5
   tickEffect: 0
   damage: 1
