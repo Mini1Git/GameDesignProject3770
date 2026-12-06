@@ -184,7 +184,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000006914139}
+  m_AnchoredPosition: {x: 0, y: 0.00038581656}
   m_SizeDelta: {x: 0, y: 249}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6042035381498408551
@@ -686,6 +686,10 @@ MonoBehaviour:
   shakeStrength: 12
   punchScale: 0.4
   flashColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  levelUpSound: {fileID: 0}
+  soundVolume: 1
+  minSoundInterval: 0.15
+  pitchVariation: 0.1
 --- !u!114 &2694479008755472153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2579,7 +2583,7 @@ Transform:
   m_GameObject: {fileID: 8506142796551218115}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.535, y: -0.18700004, z: -10}
+  m_LocalPosition: {x: 4.44623, y: -0.529768, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3082,16 +3086,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: baseStamina
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
-      propertyPath: multStamina
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: mana_System
       value: 
       objectReference: {fileID: 5255928988221959610}
+    - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
+      propertyPath: multStamina
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: dashDistance
       value: 0.5
@@ -3114,7 +3118,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: sprintStaminaCost
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6529358638518001661, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: m_Name

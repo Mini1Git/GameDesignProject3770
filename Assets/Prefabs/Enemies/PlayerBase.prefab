@@ -232,9 +232,9 @@ MonoBehaviour:
   activeSpell: {fileID: 11400000, guid: 298a91eac23d3bc4bac7bceb8bd080ed, type: 2}
   mainHand: {fileID: 5819282660042242469}
   offHand: {fileID: 9011240803437318363}
-  baseHealth: 1
+  baseHealth: 3
   baseMana: 1
-  baseStamina: 1
+  baseStamina: 5
   baseSpeed: 1
   multHealth: 15
   healthGrowthRate: 0.5
@@ -244,8 +244,8 @@ MonoBehaviour:
   staminaGrowthRate: 0.5
   maxSpeedBonus: 5
   health: 10
-  stamina: 10
-  mana: 10
+  stamina: 5
+  mana: 5
   sprintMultiplier: 1
   sprintStaminaCost: 1
   isSprinting: 0
