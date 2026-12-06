@@ -805,4 +805,5 @@ MonoBehaviour:
   nameText: {fileID: 2583539392226093322}
   lineText: {fileID: 6861915901524392249}
   talkPrompt: {fileID: 2534716567773978966}
+  continueHint: {fileID: 4066151428489175299}
   letterDelay: 0.03
