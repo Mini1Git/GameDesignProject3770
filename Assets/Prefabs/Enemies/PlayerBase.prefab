@@ -235,32 +235,32 @@ MonoBehaviour:
   baseHealth: 3
   baseMana: 1
   baseStamina: 5
-  baseSpeed: 1
+  baseSpeed: 0.5
   multHealth: 15
   healthGrowthRate: 0.5
   multMana: 15
   manaGrowthRate: 0.5
-  multStamina: 15
+  multStamina: 6
   staminaGrowthRate: 0.5
   speedGrowth: 0.1
   maxSpeedBonus: 5
   health: 10
   stamina: 5
   mana: 5
-  sprintMultiplier: 1
-  sprintStaminaCost: 1
+  sprintMultiplier: 2
+  sprintStaminaCost: 3
   isSprinting: 0
   speedIncrement: 0.1
   dashDuration: 0.2
   dashForce: 25
-  dashDistance: 1.4
+  dashDistance: 0.5
   wallPadding: 0.05
   dashStaminaCost: 2
-  dashSpeed: 0
+  dashSpeed: 25
   isDashing: 0
   canAct: 1
   regenHealth: 0
-  healthRegenAmount: 1
+  healthRegenAmount: 0.067
   newCamControls: 1
 --- !u!50 &8902339828357040930
 Rigidbody2D:
@@ -339,8 +339,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::inventory
   inventorySlots:
-  - {fileID: 11400000, guid: 97cabc7b6925494b8e544ce4c23a60b9, type: 2}
-  - {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -358,8 +358,6 @@ MonoBehaviour:
   - {fileID: 0}
   spellSlots:
   - {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
-  - {fileID: 11400000, guid: f026cb3ce7ff43499c70853e3fea85ad, type: 2}
-  - {fileID: 11400000, guid: 6d492b7ec27340f8959e965a178d9729, type: 2}
   activeQuickSlot: 0
   activeSpellSlot: 0
   mainHandRenderer: {fileID: 2210874393341423021}
