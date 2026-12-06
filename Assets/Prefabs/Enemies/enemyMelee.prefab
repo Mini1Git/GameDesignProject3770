@@ -328,7 +328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ad5b2c3b8d83ed4e8be174d7810a131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemyAttack
-  damage: 6
+  damage: 4
   cooldown: 0
   armMotion: {fileID: 0}
   swingSpeed: 1
@@ -556,10 +556,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemyMelee
   rb: {fileID: 1132404722795667537}
   detection: {fileID: 8207412626006552956}
-  health: 22
+  health: 10
   aggroRange: 10
   turnSpeed: 1
   xpDrop: 5
+  deathGrowScale: 1.15
+  deathGrowDuration: 0.08
+  deathShrinkDuration: 0.25
   facingAngleOffset: 0
 --- !u!114 &8835024689761123901
 MonoBehaviour:
@@ -585,7 +588,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.1
-  m_Speed: 0.6
+  m_Speed: 0.4
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 0

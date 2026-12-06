@@ -229,7 +229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::player
   caster: {fileID: 0}
-  activeSpell: {fileID: 11400000, guid: 298a91eac23d3bc4bac7bceb8bd080ed, type: 2}
+  activeSpell: {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
   mainHand: {fileID: 5819282660042242469}
   offHand: {fileID: 9011240803437318363}
   baseHealth: 3
@@ -242,6 +242,7 @@ MonoBehaviour:
   manaGrowthRate: 0.5
   multStamina: 15
   staminaGrowthRate: 0.5
+  speedGrowth: 0.1
   maxSpeedBonus: 5
   health: 10
   stamina: 5
@@ -339,7 +340,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::inventory
   inventorySlots:
   - {fileID: 11400000, guid: 97cabc7b6925494b8e544ce4c23a60b9, type: 2}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -356,7 +357,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   spellSlots:
-  - {fileID: 11400000, guid: 298a91eac23d3bc4bac7bceb8bd080ed, type: 2}
+  - {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
   - {fileID: 11400000, guid: f026cb3ce7ff43499c70853e3fea85ad, type: 2}
   - {fileID: 11400000, guid: 6d492b7ec27340f8959e965a178d9729, type: 2}
   activeQuickSlot: 0
