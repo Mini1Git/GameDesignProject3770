@@ -154,6 +154,8 @@ public class player : MonoBehaviour
     /// </summary>
     private void OnDisable()
     {
+        isSprinting = false;
+        isDashing = false;
         dash.performed -= Dash;
         sprint.started -= heldSprint;
         sprint.canceled -= releaseSprint;
@@ -247,10 +249,9 @@ public class player : MonoBehaviour
     {
         if (!isSprinting) return;
 
-        if (Stamina_System.Instance.Stamina > 0)
-            Stamina_System.Instance.ConsumeStamina(sprintStaminaCost * Time.deltaTime);
-        else
-            isSprinting = false; // out of stamina, so CurrentSpeed drops back to walkSpeed automatically
+        Stamina_System staminaSystem = Stamina_System.Instance;
+        staminaSystem.ConsumeStamina(sprintStaminaCost * Time.deltaTime);
+        if (staminaSystem.Stamina <= 0f) isSprinting = false;
     }
 
     /// <summary>Turns the player toward the mouse (either camera-style or direct aim).</summary>
@@ -443,7 +444,6 @@ public class player : MonoBehaviour
     public void Dash(InputAction.CallbackContext ctx)
     {
         if (isDashing || !canAct) return;
-        if (dashStaminaCost > Stamina_System.Instance.Stamina) return;
 
         dashDirection = moveDirection.normalized;
         if (dashDirection == Vector2.zero)
@@ -451,12 +451,12 @@ public class player : MonoBehaviour
 
         float allowedDistance = getAllowedDashDistance(dashDirection);
         if (allowedDistance <= 0.05f) return; // wall right in front of us
+        if (!Stamina_System.Instance.TrySpend(dashStaminaCost)) return;
 
         dashForce = allowedDistance / dashDuration;
         dashTimer = dashDuration;
         isDashing = true;
 
-        Stamina_System.Instance.ConsumeStamina(dashStaminaCost);
     }
 
     /// <summary>
