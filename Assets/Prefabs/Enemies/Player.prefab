@@ -184,7 +184,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.00038581656}
+  m_AnchoredPosition: {x: 0, y: 0.0005467654}
   m_SizeDelta: {x: 0, y: 249}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6042035381498408551
@@ -1054,7 +1054,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 5692394787866825610}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.99999464
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2583,7 +2583,7 @@ Transform:
   m_GameObject: {fileID: 8506142796551218115}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.44623, y: -0.529768, z: -10}
+  m_LocalPosition: {x: 3.535, y: -0.18700004, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3026,7 +3026,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5016919815497583437, guid: b873f94532bc2504dacfff17dac99cfd, type: 3}
       propertyPath: manaRegenRate
-      value: 0.5
+      value: 0.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
