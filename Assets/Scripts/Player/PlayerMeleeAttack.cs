@@ -38,27 +38,27 @@ public class PlayerMeleeAttack : MonoBehaviour
     private bool pulsing;
     private bool swinging;
     private bool normalAttack;
-    private bool staminaRestored;
+    public bool UsingStamina => chargeStarted || swinging;
+    private int strikeDamage;
     private int attackDamage;
     private int lastHitWindow;
     private float heldTime;
     private float raiseStartedAt;
     private float chargeProgress;
-    private float heldStamina;
     private float pulseElapsed;
     private float lastProgress;
     private Vector3 weaponScale;
     private Vector2 attackOffset;
     private Vector2 attackSize;
 
-    private bool CanAct => isActiveAndEnabled && owner != null
+    private bool CanAct => isActiveAndEnabled && Time.timeScale > 0f && owner != null
         && owner.isActiveAndEnabled && owner.canAct && weaponAnimator != null
         && weaponAnimator.isActiveAndEnabled;
 
     private bool HasSameWeapon => attackWeapon != null && items != null
         && items.getActiveQuickItem() == attackWeapon;
 
-    private float ChargedCost => Mathf.Max(0f, attackWeapon.staminaCost);
+    private float AdditionalChargeCost => Mathf.Max(0, attackWeapon.staminaCost - attackWeapon.lightStaminaCost);
 
     private void Awake()
     {
@@ -126,7 +126,7 @@ public class PlayerMeleeAttack : MonoBehaviour
 
         normalAttack = !charged;
         // stamina was drained while charging, so the charge progress sets the damage
-        float damage = attackWeapon.GetDamage(LevelingSystem.Instance);
+        float damage = Mathf.Max(1, Mathf.RoundToInt(attackWeapon.GetDamage(LevelingSystem.Instance)));
         if (!normalAttack)
             damage *= Mathf.Max(1f, attackWeapon.chargedDamageMultiplier)
                 * Mathf.Lerp(1f, Mathf.Max(1f, attackWeapon.fullChargeDamageMultiplier), chargeProgress);
@@ -138,7 +138,6 @@ public class PlayerMeleeAttack : MonoBehaviour
         ClearChargePose();
         weaponAnimator.speed = Mathf.Max(0.1f, attackWeapon.attackSpeed);
         swinging = true;
-        staminaRestored = false;
         lastProgress = 0f;
         lastHitWindow = -1;
         hitEnemies.Clear();
@@ -149,6 +148,11 @@ public class PlayerMeleeAttack : MonoBehaviour
         weaponAnimator.Update(0f);
         AnimatorStateInfo state = weaponAnimator.GetCurrentAnimatorStateInfo(0);
         if (state.fullPathHash != SwingState)
+        {
+            CancelAttack();
+            return;
+        }
+        if (normalAttack && !attackStamina.TrySpend(attackWeapon.lightStaminaCost))
         {
             CancelAttack();
             return;
@@ -204,10 +208,13 @@ public class PlayerMeleeAttack : MonoBehaviour
         if (stamina == null || !stamina.isActiveAndEnabled) return;
         if (!chargeStarted)
         {
-            if (ChargedCost > 0f && stamina.Stamina < attackWeapon.chargedMinStamina) return;
+            if (!stamina.TrySpend(attackWeapon.lightStaminaCost))
+            {
+                CancelAttack();
+                return;
+            }
             UseWeaponController(true);
             chargeStarted = true;
-            heldStamina = stamina.Stamina;
             raiseStartedAt = heldTime;
             // freeze the swing clip so the sword stays in its raised pose
             weaponAnimator.speed = 0f;
@@ -216,21 +223,16 @@ public class PlayerMeleeAttack : MonoBehaviour
             / Mathf.Max(0.01f, attackWeapon.chargeRaiseDuration));
         weaponAnimator.Play(SwingState, 0, raise * attackWeapon.chargePoseTime);
 
-        // stamina stop regenerate while a charge is held, so take back anything gained since last frame
-        float available = Mathf.Min(stamina.Stamina, heldStamina);
-        float regained = stamina.Stamina - available;
+        if (chargeFull) return;
         // Only the part of this frame after the threshold contributes to charge.
         float chargeDelta = heldTime - Mathf.Max(previousHeldTime, attackWeapon.chargedAttackThreshold);
         float gain = Mathf.Min(chargeDelta / Mathf.Max(0.01f,
             attackWeapon.fullChargeDuration - attackWeapon.chargedAttackThreshold), 1f - chargeProgress);
-        float want = gain * ChargedCost;
-        float take = Mathf.Min(want, available);
-        stamina.ConsumeStamina(regained + take);
-        heldStamina = available - take;
-        chargeProgress += ChargedCost > 0f ? take / ChargedCost : gain;
+        float cost = AdditionalChargeCost;
+        float paid = stamina.ConsumeStamina(gain * cost);
+        chargeProgress += cost > 0f ? paid / cost : gain;
 
-        if (chargeFull) return;
-        if (chargeProgress >= 0.999f)
+        if (Mathf.Approximately(chargeProgress, 1f))
         {
             chargeProgress = 1f;
             chargeFull = true;
@@ -239,7 +241,11 @@ public class PlayerMeleeAttack : MonoBehaviour
             if (chargeFullSound != null) sfx.PlayOneShot(chargeFullSound);
         }
         // if out of stamina, automatically swing with the charge built so far
-        else if (take < want) ReleaseCharge();
+        else if (cost > 0f && stamina.Stamina <= 0f)
+        {
+            weaponAnimator.Update(0f);
+            ReleaseCharge();
+        }
     }
 
     private void UpdatePulse()
@@ -302,7 +308,10 @@ public class PlayerMeleeAttack : MonoBehaviour
             // Multi-strike attacks may hit the same target again, once per distinct strike.
             hitEnemies.Clear();
             lastHitWindow = index;
+            int count = normalAttack ? 1 : Mathf.Max(1, attackWeapon.chargedHitWindows?.Length ?? 0);
+            strikeDamage = attackDamage / count + (index < attackDamage % count ? 1 : 0);
         }
+        if (strikeDamage == 0) return;
         SampleHitWindow(progress, start, end);
     }
 
@@ -345,18 +354,13 @@ public class PlayerMeleeAttack : MonoBehaviour
         {
             if (collider.transform.IsChildOf(transform)) continue;
             enemyBase enemy = collider.GetComponentInParent<enemyBase>();
-            if (enemy == null || hitEnemies.Contains(enemy) || !enemy.takeDmg(attackDamage)) continue;
+            if (enemy == null || hitEnemies.Contains(enemy) || !enemy.takeDmg(strikeDamage)) continue;
             hitEnemies.Add(enemy);
-            if (normalAttack && !staminaRestored)
-            {
-                staminaRestored = true;
-                attackStamina.Stamina += Mathf.Max(0f, attackWeapon.lightHitStaminaRestore);
-            }
             if (enemy.health <= 0 || enemy.maxHealth <= 0 || !enemy.TryGetComponent(out EnemyKnockback knockback)) continue;
 
             Vector2 direction = enemy.transform.position - transform.position;
             if (direction == Vector2.zero) direction = transform.right;
-            float distance = DamageRatioKnockback.CalculateDistance(attackDamage, enemy.maxHealth, knockbackMultiplier, maxKnockbackDistance);
+            float distance = DamageRatioKnockback.CalculateDistance(strikeDamage, enemy.maxHealth, knockbackMultiplier, maxKnockbackDistance);
             knockback.Apply(direction, distance);
         }
     }

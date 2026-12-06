@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public enum AttackShape
 {
@@ -33,11 +34,12 @@ public class weaponData : itemData
     public WeaponStatScaling[] statScaling = Array.Empty<WeaponStatScaling>();
 
     [Header("Charge and Stamina")]
-    [Tooltip("Total stamina spent reaching full charge. Light attacks remain free.")]
+    [Tooltip("Total stamina to reach full charge, including the entry cost.")]
     [Min(0)] public int staminaCost = 4;
-    [Min(0)] public int lightHitStaminaRestore = 2;
-    [Min(0)] public int chargedMinStamina = 2;
-    [SerializeField, Min(100)] private int chargedDamagePercent = 200;
+    [FormerlySerializedAs("chargedMinStamina"), Min(1)]
+    [Tooltip("Fixed cost for a light swing or for starting a charge.")]
+    public int lightStaminaCost = 2;
+    [SerializeField, Min(100)] private int chargedDamagePercent = 100;
     public float chargedDamageMultiplier => chargedDamagePercent / 100f;
     [Min(1)] public int fullChargeDamageMultiplier = 2;
     [SerializeField, Min(1)] private int chargeThresholdCentiseconds = 20;
@@ -97,6 +99,8 @@ public class weaponData : itemData
     {
         type = itemType.weapon;
         fullChargeCentiseconds = Mathf.Max(chargeThresholdCentiseconds + 1, fullChargeCentiseconds);
+        lightStaminaCost = Mathf.Max(1, lightStaminaCost);
+        staminaCost = Mathf.Max(lightStaminaCost, staminaCost);
         hitEndPercent = Mathf.Max(hitStartPercent, hitEndPercent);
         chargedHitEndPercent = Mathf.Max(chargedHitStartPercent, chargedHitEndPercent);
         chargePosePercent = Mathf.Min(chargePosePercent, chargedHitStartPercent);
