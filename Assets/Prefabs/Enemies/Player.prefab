@@ -3014,11 +3014,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3884315707955134467, guid: b873f94532bc2504dacfff17dac99cfd, type: 3}
       propertyPath: staminaRegenMult
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3884315707955134467, guid: b873f94532bc2504dacfff17dac99cfd, type: 3}
       propertyPath: staminaRegenRate
-      value: 0.1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5016919815497583437, guid: b873f94532bc2504dacfff17dac99cfd, type: 3}
       propertyPath: manaRegenRate
@@ -3081,6 +3081,14 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
+      propertyPath: baseStamina
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
+      propertyPath: multStamina
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: mana_System
       value: 
       objectReference: {fileID: 5255928988221959610}
@@ -3094,7 +3102,7 @@ PrefabInstance:
       objectReference: {fileID: 4073715744835970804}
     - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: dashStaminaCost
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: sprintMultiplier
@@ -3106,7 +3114,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: sprintStaminaCost
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6529358638518001661, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: m_Name

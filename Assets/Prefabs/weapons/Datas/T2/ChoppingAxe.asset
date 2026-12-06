@@ -18,10 +18,9 @@ MonoBehaviour:
   baseDamage: 6
   attackSpeedPercent: 100
   staminaCost: 6
-  chargedDamagePercent: 200
+  chargedDamagePercent: 100
   fullChargeDamageMultiplier: 2
-  lightHitStaminaRestore: 2
-  chargedMinStamina: 2
+  lightStaminaCost: 3
   chargeThresholdCentiseconds: 20
   fullChargeCentiseconds: 100
   chargeRaiseCentiseconds: 5
