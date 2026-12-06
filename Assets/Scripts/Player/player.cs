@@ -18,9 +18,9 @@ public class player : MonoBehaviour
     // ───────────────────────── Base stats ─────────────────────────
     // What a brand-new character has (all stats at 1), so keep these LOW.
     [Header("Base")]
-    public float baseHealth = 1f;
+    public float baseHealth = 3f;
     public float baseMana = 1f;
-    public float baseStamina = 1f;
+    public float baseStamina = 5f;
     public float baseSpeed = 1f;    // walking speed at Agility 1; the code never changes it
 
     // ───────────────────────── Scaling ─────────────────────────
@@ -32,6 +32,7 @@ public class player : MonoBehaviour
     public float manaGrowthRate = 0.5f;
     public float multStamina = 15f;
     public float staminaGrowthRate = 0.5f;
+    public float speedGrowth = 0.1f;
     public float maxSpeedBonus = 5f;       // cap on the speed Agility can add to baseSpeed
 
     // ───────────────────────── Current values ─────────────────────────
@@ -298,13 +299,16 @@ public class player : MonoBehaviour
         int end = Mathf.Max(0, LevelingSystem.Instance.getPlayerStat(Stats.Endurance) - StartingStat);
         int agi = Mathf.Max(0, LevelingSystem.Instance.getPlayerStat(Stats.Agility) - StartingStat);
 
-        maxHealth = baseHealth + multHealth * Mathf.Log(1f + healthGrowthRate * vit);
-        maxMana = baseMana + multMana * Mathf.Log(1f + manaGrowthRate * mag);
-        maxStamina = baseStamina + multStamina * Mathf.Log(1f + staminaGrowthRate * end);
+        //maxHealth = baseHealth + multHealth * Mathf.Log(1f + healthGrowthRate * vit);
+        maxHealth = baseHealth + healthGrowthRate * vit;
+        //maxMana = baseMana + multMana * Mathf.Log(1f + manaGrowthRate * mag);
+        maxMana = baseMana + manaGrowthRate * mag;
+        //maxStamina = baseStamina + multStamina * Mathf.Log(1f + staminaGrowthRate * end);
+        maxStamina = baseStamina + staminaGrowthRate * end;
 
         // Speed: a fresh character (Agility 1) moves at exactly baseSpeed. Each point added
         // gives a bonus that climbs fast early then flattens out, hard-capped at maxSpeedBonus.
-        float speedBonus = Mathf.Min(1.5f * Mathf.Log(1f + 0.4f * agi), maxSpeedBonus);
+        float speedBonus = Mathf.Min(1.5f * Mathf.Log(1f + speedGrowth * agi), maxSpeedBonus);
         walkSpeed = baseSpeed + speedBonus;
 
         // Clamp current values

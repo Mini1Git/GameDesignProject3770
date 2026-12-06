@@ -15310,7 +15310,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 235934251940992910, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.014019147
+      value: -0.00020358375
       objectReference: {fileID: 0}
     - target: {fileID: 376785307785874456, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchorMax.y
@@ -15362,11 +15362,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 914727749126036925, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_Size
-      value: 0.99999994
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 914727749126036925, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_Value
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1046643520147639957, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_LocalPosition.x
@@ -15407,6 +15407,30 @@ PrefabInstance:
     - target: {fileID: 1046643520147639957, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: baseStamina
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: isSprinting
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: speedGrowth
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: maxSpeedBonus
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: healthGrowthRate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: staminaGrowthRate
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1462405042597832807, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchorMax.y
@@ -15560,6 +15584,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3866113372297858775, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: availableStatPoints
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3881439628848994497, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -15583,6 +15611,10 @@ PrefabInstance:
     - target: {fileID: 3881439628848994497, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4073715744835970804, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: stamina
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4790622670749294543, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchorMax.y
