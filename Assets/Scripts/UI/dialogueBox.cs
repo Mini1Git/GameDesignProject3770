@@ -8,6 +8,7 @@ public class dialogueBox : MonoBehaviour
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI lineText;
     public GameObject talkPrompt;
+    public GameObject continueHint;
     public float letterDelay = 0.03f;
 
     public bool isTyping { get; private set; }
@@ -47,6 +48,12 @@ public class dialogueBox : MonoBehaviour
     public void showPrompt(bool show)
     {
         talkPrompt.SetActive(show);
+    }
+
+    // the [E] hint in the corner, the tutorial hides it since its lines don't use E
+    public void showContinueHint(bool show)
+    {
+        continueHint.SetActive(show);
     }
 
     IEnumerator typeLine()
