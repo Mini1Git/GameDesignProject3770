@@ -39,6 +39,7 @@ public class PlayerMeleeAttack : MonoBehaviour
     private bool swinging;
     private bool normalAttack;
     public bool UsingStamina => chargeStarted || swinging;
+    public bool LastAttackWasHeavy => !normalAttack; // true when the last swing was a charged heavy attack
     private int strikeDamage;
     private int attackDamage;
     private int lastHitWindow;
