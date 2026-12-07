@@ -15310,7 +15310,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 235934251940992910, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.0010869624
+      value: -0.00020779436
       objectReference: {fileID: 0}
     - target: {fileID: 376785307785874456, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchorMax.y
@@ -15409,6 +15409,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: baseSpeed
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: activeSpell
       value: 
       objectReference: {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
@@ -15422,11 +15426,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: speedGrowth
-      value: 0.05
+      value: 0.15
       objectReference: {fileID: 0}
     - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: maxSpeedBonus
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: speedMultiplier
+      value: 0.72
       objectReference: {fileID: 0}
     - target: {fileID: 1236192750520449164, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: healthGrowthRate
