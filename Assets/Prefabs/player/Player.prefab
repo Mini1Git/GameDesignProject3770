@@ -184,7 +184,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.0008560822}
+  m_AnchoredPosition: {x: 0, y: 0.0009555365}
   m_SizeDelta: {x: 0, y: 249}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6042035381498408551
@@ -1188,7 +1188,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 5692394787866825610}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.999991
+  m_Size: 0.9999881
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3321,6 +3321,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1046643520147639957}
     m_Modifications:
+    - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
+      propertyPath: baseHealth
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 900116494497677318, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
+      propertyPath: staminaGrowthRate
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6039578650861342809, guid: 238e2aae55e3e5943b8907a23645ceb7, type: 3}
       propertyPath: quickSlots.Array.size
       value: 4
