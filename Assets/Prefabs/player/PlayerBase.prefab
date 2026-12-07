@@ -237,7 +237,7 @@ MonoBehaviour:
   baseStamina: 5
   baseSpeed: 0.5
   multHealth: 15
-  healthGrowthRate: 1.5
+  healthGrowthRate: 2
   multMana: 15
   manaGrowthRate: 0.5
   multStamina: 6
