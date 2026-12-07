@@ -70,7 +70,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5992820223309154074, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
       propertyPath: damage
-      value: 20
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 7023891184486359731, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
       propertyPath: m_LocalPosition.y
