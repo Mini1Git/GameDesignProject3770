@@ -589,7 +589,7 @@ MonoBehaviour:
   rb: {fileID: 1132404722795667537}
   detection: {fileID: 8207412626006552956}
   health: 5
-  aggroRange: 30
+  aggroRange: 3
   turnSpeed: 1
   xpDrop: 2
   deathGrowScale: 1.15
