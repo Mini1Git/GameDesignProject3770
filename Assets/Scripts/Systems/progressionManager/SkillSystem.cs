@@ -6,11 +6,10 @@ public class SkillSystem : MonoBehaviour
     public static SkillSystem Instance;
     public int availableSkillPoints;
 
-    public skill_SO[] skillsList;
     [SerializeField]
     [DictionaryDisplay(keyLabel = "Skill", valueLabel = "Unlocked")]
     public Dictionary<skill_SO, bool> skillsDictionary = new Dictionary<skill_SO, bool>(); // WOOOOO SERIAZIABLE DICTIONARIES
-    // TO DO, check if need to use list for the UI, then convert to dictionary? if so how. 
+   
     public void Awake()
     {
         // Check if an instance already exists
