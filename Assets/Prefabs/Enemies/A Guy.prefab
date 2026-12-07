@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1410639073385638716, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
       propertyPath: health
-      value: 30
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 1410639073385638716, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
       propertyPath: xpDrop
