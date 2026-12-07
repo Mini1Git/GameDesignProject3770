@@ -98,7 +98,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4405309903797078768, guid: e9480536ef104aa5b689cfd7f553c24e, type: 3}
       propertyPath: damage
-      value: 22
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 4769424237735733250, guid: e9480536ef104aa5b689cfd7f553c24e, type: 3}
       propertyPath: m_Offset.y
