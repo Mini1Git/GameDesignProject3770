@@ -32,7 +32,8 @@ public class player : MonoBehaviour
     public float manaGrowthRate = 0.5f;
     public float multStamina = 15f;
     public float staminaGrowthRate = 0.5f;
-    public float speedGrowth = 0.1f;
+    public float speedGrowth = 0.15f;
+    public float speedMultiplier = 0.72f;
     public float maxSpeedBonus = 5f;       // cap on the speed Agility can add to baseSpeed
 
     // ───────────────────────── Current values ─────────────────────────
@@ -308,7 +309,7 @@ public class player : MonoBehaviour
 
         // Speed: a fresh character (Agility 1) moves at exactly baseSpeed. Each point added
         // gives a bonus that climbs fast early then flattens out, hard-capped at maxSpeedBonus.
-        float speedBonus = Mathf.Min(1.5f * Mathf.Log(1f + speedGrowth * agi), maxSpeedBonus);
+        float speedBonus = Mathf.Min(speedMultiplier * Mathf.Log(1f + speedGrowth * agi), maxSpeedBonus);
         walkSpeed = baseSpeed + speedBonus;
 
         // Clamp current values
