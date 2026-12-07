@@ -405,7 +405,7 @@ MonoBehaviour:
   health: 8
   aggroRange: 10
   turnSpeed: 1
-  xpDrop: 3
+  xpDrop: 4
   deathGrowScale: 1.15
   deathGrowDuration: 0.08
   deathShrinkDuration: 0.25
