@@ -15712,6 +15712,14 @@ PrefabInstance:
       propertyPath: 'spellSlots.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
+    - target: {fileID: 5659592238178609363, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: inventorySlots.Array.size
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5659592238178609363, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: 'inventorySlots.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5675347862385563858, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
