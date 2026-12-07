@@ -80,12 +80,15 @@ public class weaponData : itemData
 
     public float GetDamage(LevelingSystem stats)
     {
+        // edit these two variables for balancing
+        const float referenceStrength = 20f; // strength where the dmg bonus is +100% (2x damage)
+        const float exponent = 0.86f;        // below 1 = diminishing returns, 1 = linear
+
         float damage = Mathf.Max(1, baseDamage);
-        if (stats != null && statScaling != null)
+        if (stats != null)
         {
-            foreach (WeaponStatScaling scaling in statScaling)
-                damage += Mathf.Max(0, stats.getPlayerStat(scaling.stat))
-                    * (Mathf.Max(0, scaling.damagePerEightStatPoints) / 8f);
+            float strength = Mathf.Max(0, stats.getPlayerStat(Stats.Strength));
+            damage *= 1f + Mathf.Pow(strength / referenceStrength, exponent);
         }
         return damage;
     }
