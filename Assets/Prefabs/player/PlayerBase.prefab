@@ -241,7 +241,7 @@ MonoBehaviour:
   multMana: 15
   manaGrowthRate: 0.5
   multStamina: 6
-  staminaGrowthRate: 1.5
+  staminaGrowthRate: 2
   speedGrowth: 0.1
   speedMultiplier: 0.72
   maxSpeedBonus: 5
