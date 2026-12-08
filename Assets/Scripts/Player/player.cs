@@ -75,7 +75,7 @@ public class player : MonoBehaviour
     [Header("Other Settings")]
     public bool canAct = true;
     public bool regenHealth = false;
-    public float healthRegenAmount = 1;
+    public float healthRegenPercent = 3; // percent of max health healed every second
 
     [Header("Getting Hit")]
     public float invincibleTime = 0.5f;
@@ -244,7 +244,7 @@ public class player : MonoBehaviour
             invincibleTimer -= Time.deltaTime;
 
         if (regenHealth)
-            heal(healthRegenAmount * Time.deltaTime);
+            heal(maxHealth * healthRegenPercent / 100f * Time.deltaTime);
     }
 
     /// <summary>
@@ -324,11 +324,12 @@ public class player : MonoBehaviour
     /// Recalculates max health, mana, stamina and walk speed from the player's stat levels.
     /// Only points above the starting level of 1 count, so a fresh character gets exactly the
     /// base values. Call this whenever a stat changes (level up, loading a save).
-    /// Current health/mana/stamina are clamped down if they now exceed the new max.
+    /// Health keeps the same percentage of the new max, mana/stamina are clamped down if they now exceed the new max.
     /// </summary>
     public void updatePlayerStats()
     {
         Debug.Log("UPDATE PLAYER STATS");
+        float oldMaxHealth = maxHealth;
         // Every stat starts at 1, so only the points added ABOVE 1 count toward scaling.
         // That way a fresh character gets exactly the base values (baseHealth, baseSpeed, etc).
         const int StartingStat = 1;
@@ -348,6 +349,9 @@ public class player : MonoBehaviour
         // gives a bonus that climbs fast early then flattens out, hard-capped at maxSpeedBonus.
         float speedBonus = Mathf.Min(speedMultiplier * Mathf.Log(1f + speedGrowth * agi), maxSpeedBonus);
         walkSpeed = baseSpeed + speedBonus;
+
+        // keep the same percentage of health, so 50 out of 100 becomes 100 out of 200
+        if (oldMaxHealth > 0) health = health / oldMaxHealth * maxHealth;
 
         // Clamp current values
         health = Mathf.Min(health, maxHealth);
