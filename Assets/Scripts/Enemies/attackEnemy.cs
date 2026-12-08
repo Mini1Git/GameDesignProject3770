@@ -13,10 +13,12 @@ public class attackEnemy : MonoBehaviour
     private bool hitThisSwing;
     private bool playerInside = false;
     private player playerScript;
+    private enemyBase owner;
 
     void Awake()
     {
         animator = armMotion != null ? armMotion : GetComponent<Animator>();
+        owner = GetComponentInParent<enemyBase>();
         if (armMotion == null) return;
         armMotion.speed = swingSpeed;
         inverseRestRotation = Quaternion.Inverse(armMotion.transform.localRotation);
@@ -25,11 +27,21 @@ public class attackEnemy : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (armMotion == null) return;
-        transform.localRotation = armMotion.transform.localRotation * inverseRestRotation;
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-        strikeCollider.enabled = !hitThisSwing && state.IsName("Swing") &&
-            state.normalizedTime >= 0.4f && state.normalizedTime <= 0.7f;
+        bool swinging = state.IsName("Swing");
+        bool striking = swinging && state.normalizedTime >= 0.4f && state.normalizedTime <= 0.7f;
+
+        if (armMotion == null)
+        {
+            if (striking && playerInside && !hitThisSwing && playerScript != null)
+            {
+                hitThisSwing = true;
+                playerScript.takeDmg(damage, transform);
+            }
+            return;
+        }
+        transform.localRotation = armMotion.transform.localRotation * inverseRestRotation;
+        strikeCollider.enabled = !hitThisSwing && striking;
     }
 
     void Update()
@@ -42,18 +54,22 @@ public class attackEnemy : MonoBehaviour
 
     public void doAttack()
     {
+        if (owner != null && owner.IsStaggered) return;
+
         if (animator.GetCurrentAnimatorStateInfo(0).IsName("Idle") && !animator.IsInTransition(0) && currCooldown <= 0)
         {
             hitThisSwing = false;
             animator.SetTrigger("Swing");
             currCooldown = cooldown;
-
-            //if player is already inside attack range, we deal damage right away
-            if (playerInside)
-            {
-                playerScript.takeDmg(damage);
-            }
         }
+    }
+
+    public void cancelAttack()
+    {
+        animator.ResetTrigger("Swing");
+        if (!animator.GetCurrentAnimatorStateInfo(0).IsName("Swing")) return;
+        animator.Play("Idle", 0, 0f);
+        hitThisSwing = true;
     }
 
     public void OnTriggerEnter2D(Collider2D collision)
@@ -64,7 +80,7 @@ public class attackEnemy : MonoBehaviour
             player target = collision.GetComponentInParent<player>();
             if (target == null) return;
             hitThisSwing = true;
-            target.takeDmg(damage);
+            target.takeDmg(damage, transform);
             return;
         }
         if (collision.CompareTag("Player"))
@@ -73,9 +89,11 @@ public class attackEnemy : MonoBehaviour
             playerInside = true;
             playerScript = collision.GetComponent<player>();
 
-            if (!animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+            // swings only hurt during the strike, the bat hurts on touch
+            AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+            if (!state.IsName("Idle") && !state.IsName("Swing"))
             {
-                playerScript.takeDmg(damage);
+                playerScript.takeDmg(damage, transform);
             }
         }
     }

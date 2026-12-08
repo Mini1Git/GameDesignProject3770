@@ -27,6 +27,6 @@ MonoBehaviour:
   knockbackMaxDistance: 1
   debuffDamagePerTick: 1
   debuffTint: {r: 1, g: 0.69293183, b: 0.015723169, a: 1}
-  debuffEffectPrefab: {fileID: 8036795692914807069, guid: 70755d032dab1f54e8419ee4fed7555b, type: 3}
+  debuffEffectPrefab: {fileID: 7125066998907640987, guid: 526e6547757fb274e9aa3be5cac0085b, type: 3}
   debuffDuration: 5
   tickInterval: 2

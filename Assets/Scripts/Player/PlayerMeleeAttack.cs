@@ -14,6 +14,10 @@ public class PlayerMeleeAttack : MonoBehaviour
     [Header("Damage Ratio Knockback")]
     [SerializeField, Min(0f)] private float knockbackMultiplier = 0.2f;
     [SerializeField, Min(0f)] private float maxKnockbackDistance = 0.15f;
+    public float minHeavyKnockbackDistance = 0.12f;
+    [Header("Click Combo")]
+    public float comboStart = 0.6f;
+    public float comboBlendTime = 0.06f;
 
     private const string ChargeFullSoundPath = "Audio/SE/chargeFull";
     private static readonly int SwingState = Animator.StringToHash("Base Layer.Swing");
@@ -32,6 +36,14 @@ public class PlayerMeleeAttack : MonoBehaviour
     private weaponData attackWeapon;
     private AudioClip chargeFullSound;
     private AudioSource sfx;
+    private TrailRenderer swingTrail;
+    private bool trailOn;
+    private AnimatorOverrideController comboOverride;
+    private bool comboQueued;
+    private bool comboBackswing;
+    private float blendTimer;
+    private Vector3 blendFromPosition;
+    private Quaternion blendFromRotation;
     private bool charging;
     private bool chargeStarted;
     private bool chargeFull;
@@ -89,6 +101,11 @@ public class PlayerMeleeAttack : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        swingTrail = Instantiate(gameFeel.Instance.swingTrail, weaponAnimator.transform);
+    }
+
     private void OnEnable()
     {
         items.onChanged += OnInventoryChanged;
@@ -96,6 +113,12 @@ public class PlayerMeleeAttack : MonoBehaviour
 
     public void BeginCharge()
     {
+        // clicking during a light swing queues the next combo swing
+        if (swinging && normalAttack)
+        {
+            comboQueued = true;
+            return;
+        }
         if (!CanAct || charging || swinging || defaultController == null || defaultSwingClip == null) return;
         attackWeapon = items.getActiveQuickItem() as weaponData;
         if (attackWeapon == null || attackWeapon.type != itemType.weapon) return;
@@ -136,9 +159,18 @@ public class PlayerMeleeAttack : MonoBehaviour
         attackSize = attackWeapon.meleeHitboxSize;
         attackSize = new Vector2(Mathf.Max(0.01f, attackSize.x), Mathf.Max(0.01f, attackSize.y));
 
+        // trail goes on the tip of the weapon, or the head for hammers
+        // a bit further from the camera so it draws under the weapon
+        Vector2 tip = attackOffset;
+        if (attackWeapon.attackShape != AttackShape.Circle) tip.y += attackSize.y * 0.5f;
+        swingTrail.transform.localPosition = new Vector3(tip.x, tip.y, 0.05f);
+        swingTrail.Clear();
+
         ClearChargePose();
         weaponAnimator.speed = Mathf.Max(0.1f, attackWeapon.attackSpeed);
         swinging = true;
+        comboQueued = false;
+        comboBackswing = false;
         lastProgress = 0f;
         lastHitWindow = -1;
         hitEnemies.Clear();
@@ -191,6 +223,62 @@ public class PlayerMeleeAttack : MonoBehaviour
             weaponAnimator.runtimeAnimatorController = swingOverride;
         }
         else weaponAnimator.runtimeAnimatorController = defaultController;
+    }
+
+    // the backswing has its own controller, changing the clip on the one that's playing would restart it
+    private void UseComboController()
+    {
+        if (comboOverride == null) comboOverride = new AnimatorOverrideController(defaultController);
+        comboOverride[defaultSwingClip] = attackWeapon.comboSwingAnimation;
+        attackClip = attackWeapon.comboSwingAnimation;
+        weaponAnimator.runtimeAnimatorController = comboOverride;
+    }
+
+    private bool StartComboSwing()
+    {
+        if (!attackStamina.TrySpend(attackWeapon.lightStaminaCost)) return false;
+
+        Transform hand = weaponAnimator.transform;
+        blendFromPosition = hand.localPosition;
+        blendFromRotation = hand.localRotation;
+
+        // weapons with a combo swing alternate directions and skip the wind up,
+        // since the last swing already ended on that side
+        float start = 0f;
+        if (attackWeapon.comboSwingAnimation != null)
+        {
+            comboBackswing = !comboBackswing;
+            start = attackWeapon.hitStart;
+            if (comboBackswing) UseComboController();
+            else UseWeaponController();
+        }
+        weaponAnimator.speed = Mathf.Max(0.1f, attackWeapon.attackSpeed);
+        weaponAnimator.Play(SwingState, 0, start);
+        weaponAnimator.Update(0f);
+        if (weaponAnimator.GetCurrentAnimatorStateInfo(0).fullPathHash != SwingState)
+        {
+            CancelAttack();
+            return true;
+        }
+
+        hand.localPosition = blendFromPosition;
+        hand.localRotation = blendFromRotation;
+        blendTimer = comboBlendTime;
+        lastProgress = start;
+        lastHitWindow = -1;
+        hitEnemies.Clear();
+        PlaySwingSound();
+        return true;
+    }
+
+    // eases the weapon from where the last swing ended
+    private void SmoothIntoSwing()
+    {
+        blendTimer -= Time.deltaTime;
+        float t = 1f - Mathf.Clamp01(blendTimer / comboBlendTime);
+        Transform hand = weaponAnimator.transform;
+        hand.localPosition = Vector3.Lerp(blendFromPosition, hand.localPosition, t);
+        hand.localRotation = Quaternion.Slerp(blendFromRotation, hand.localRotation, t);
     }
 
     private void Update()
@@ -277,10 +365,12 @@ public class PlayerMeleeAttack : MonoBehaviour
             CancelAttack();
             return;
         }
+        if (blendTimer > 0f) SmoothIntoSwing();
 
         AnimatorStateInfo state = weaponAnimator.GetCurrentAnimatorStateInfo(0);
         // A very slow frame can advance all the way to Idle. Still resolve the crossed window.
         float progress = state.fullPathHash == SwingState ? state.normalizedTime : 1f;
+        trailOn = false;
         ChargedHitWindow[] windows = attackWeapon.chargedHitWindows;
         if (!normalAttack && windows != null && windows.Length > 0)
         {
@@ -291,7 +381,14 @@ public class PlayerMeleeAttack : MonoBehaviour
             ProcessHitWindow(0, progress,
                 normalAttack ? attackWeapon.hitStart : attackWeapon.chargedHitStart,
                 normalAttack ? attackWeapon.hitEnd : attackWeapon.chargedHitEnd);
+        swingTrail.emitting = trailOn;
         lastProgress = progress;
+
+        if (comboQueued && normalAttack && progress >= Mathf.Max(comboStart, attackWeapon.hitEnd))
+        {
+            comboQueued = false;
+            if (StartComboSwing()) return;
+        }
         if (state.fullPathHash != SwingState)
         {
             weaponAnimator.speed = 1f;
@@ -303,6 +400,8 @@ public class PlayerMeleeAttack : MonoBehaviour
     private void ProcessHitWindow(int index, float progress, float start, float end)
     {
         end = Mathf.Max(start, end);
+        // the trail starts when the weapon starts moving forward, not when it can hit
+        if (progress >= Mathf.Min(start, attackWeapon.chargePoseTime) && progress <= end) trailOn = true;
         if (index < lastHitWindow || progress < start || lastProgress > end) return;
         if (index != lastHitWindow)
         {
@@ -357,11 +456,14 @@ public class PlayerMeleeAttack : MonoBehaviour
             enemyBase enemy = collider.GetComponentInParent<enemyBase>();
             if (enemy == null || hitEnemies.Contains(enemy) || !enemy.takeDmg(strikeDamage)) continue;
             hitEnemies.Add(enemy);
-            if (enemy.health <= 0 || enemy.maxHealth <= 0 || !enemy.TryGetComponent(out EnemyKnockback knockback)) continue;
-
             Vector2 direction = enemy.transform.position - transform.position;
             if (direction == Vector2.zero) direction = transform.right;
+            gameFeel.Instance.meleeHit(collider.ClosestPoint(centre), direction, !normalAttack);
+            // only heavy hits knock back so light combo hits don't push the enemy out of reach
+            if (normalAttack || enemy.health <= 0 || enemy.maxHealth <= 0 || !enemy.TryGetComponent(out EnemyKnockback knockback)) continue;
+
             float distance = DamageRatioKnockback.CalculateDistance(strikeDamage, enemy.maxHealth, knockbackMultiplier, maxKnockbackDistance);
+            distance = Mathf.Max(distance, minHeavyKnockbackDistance);
             knockback.Apply(direction, distance);
         }
     }
@@ -383,6 +485,9 @@ public class PlayerMeleeAttack : MonoBehaviour
         ClearChargePose();
         swinging = false;
         hitEnemies.Clear();
+        comboQueued = false;
+        blendTimer = 0f;
+        if (swingTrail != null) swingTrail.emitting = false;
     }
 
     private void ClearChargePose()
@@ -411,6 +516,7 @@ public class PlayerMeleeAttack : MonoBehaviour
             if (weaponAnimator != null) weaponAnimator.runtimeAnimatorController = defaultController;
             Destroy(swingOverride);
         }
+        if (comboOverride != null) Destroy(comboOverride);
     }
 
     private void OnDrawGizmosSelected()

@@ -199,7 +199,7 @@ public class tutorialManager : MonoBehaviour
         if (step == 5) return "Good. Now finish off the dummy.";
         if (step == 6) return "Defeating enemies gives you XP. You leveled up and got a skill point! Press TAB, unlock Sprint in the skills menu, then close it.";
         if (step == 7) return "Hold SHIFT while moving to sprint.";
-        if (step == 8) return "Stand behind the line and right click to cast spells at the targets. (" + targetsHit + "/" + targetsNeeded + ") Press C to switch spells.";
+        if (step == 8) return "Stand behind the marked line. Hold right click to aim, then let go to cast at the targets. (" + targetsHit + "/" + targetsNeeded + ") Press C to switch spells.";
         return "That's all I can teach you. Walk through the door... and good luck.";
     }
 }

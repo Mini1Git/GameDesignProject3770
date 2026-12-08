@@ -14,6 +14,8 @@ public class player : MonoBehaviour
 
     Rigidbody2D rb;
     PlayerMeleeAttack meleeAttack;
+    spellAim aim;
+    bool aimingSpell;
 
     // ───────────────────────── Base stats ─────────────────────────
     // What a brand-new character has (all stats at 1), so keep these LOW.
@@ -75,6 +77,14 @@ public class player : MonoBehaviour
     public bool regenHealth = false;
     public float healthRegenAmount = 1;
 
+    [Header("Getting Hit")]
+    public float invincibleTime = 0.5f;
+    public float pushBackSpeed = 1.5f;
+    public float pushBackTime = 0.08f;
+    float invincibleTimer;
+    float pushBackTimer;
+    Vector2 pushBackDirection;
+
     [Header("Camera Controls")]
     public bool newCamControls = true;
     float mouseSensitivity = 0.15f;
@@ -108,6 +118,7 @@ public class player : MonoBehaviour
         caster = GetComponent<SpellCasting>();
         rb = GetComponent<Rigidbody2D>();
         meleeAttack = GetComponent<PlayerMeleeAttack>();
+        aim = Instantiate(Resources.Load<spellAim>("spellAim"), transform);
         inputFocused = Application.isFocused;
         playerInput = new PlayerInput();
     }
@@ -143,7 +154,8 @@ public class player : MonoBehaviour
         attackOff = playerInput.PlayerGame.Attack_OffHand;
         attackMain.started += mainHandPressed;
         attackMain.canceled += mainHandReleased;
-        attackOff.performed += offHandAttack;
+        attackOff.started += offHandPressed;
+        attackOff.canceled += offHandReleased;
 
         // skills (these get hooked up in activateSkills once unlocked)
         dash = playerInput.PlayerGame.Dash;
@@ -166,7 +178,9 @@ public class player : MonoBehaviour
         meleeAttack?.CancelAttack();
         attackMain.started -= mainHandPressed;
         attackMain.canceled -= mainHandReleased;
-        attackOff.performed -= offHandAttack;
+        attackOff.started -= offHandPressed;
+        attackOff.canceled -= offHandReleased;
+        aimingSpell = false;
         playerInput.Disable();
     }
 
@@ -214,6 +228,15 @@ public class player : MonoBehaviour
 
         HandleSprintStamina();
 
+        if (aimingSpell)
+        {
+            if (activeSpell != null && canAct) aim.show(transform, activeSpell);
+            else aim.hide();
+        }
+
+        if (invincibleTimer > 0)
+            invincibleTimer -= Time.deltaTime;
+
         if (regenHealth)
             heal(healthRegenAmount * Time.deltaTime);
     }
@@ -225,6 +248,14 @@ public class player : MonoBehaviour
     void FixedUpdate()
     {
         HandleRotation();
+
+        // pushed back after getting hit
+        if (pushBackTimer > 0)
+        {
+            pushBackTimer -= Time.fixedDeltaTime;
+            rb.linearVelocity = pushBackDirection * pushBackSpeed;
+            return;
+        }
 
         if (isDashing)
         {
@@ -318,6 +349,21 @@ public class player : MonoBehaviour
         stamina = Mathf.Min(stamina, maxStamina);
     }
 
+    // getting hit by an enemy, the player gets pushed away from it
+    public void takeDmg(int dmg, Transform attacker)
+    {
+        // can't get hurt again right after a hit
+        if (invincibleTimer > 0) return;
+        invincibleTimer = invincibleTime;
+
+        Vector2 direction = (transform.position - attacker.position).normalized;
+        pushBackDirection = direction;
+        pushBackTimer = pushBackTime;
+        gameFeel.Instance.playerHurt(gameObject, direction);
+
+        takeDmg(dmg);
+    }
+
     /// <summary>Reduces health by the given amount and kills the player if health reaches 0.</summary>
     /// <param name="dmg">How much damage to take.</param>
     public void takeDmg(int dmg)
@@ -368,6 +414,21 @@ public class player : MonoBehaviour
             meleeAttack?.ReleaseCharge();
         else
             meleeAttack?.CancelAttack();
+    }
+
+    // hold right click to aim, let go to cast
+    void offHandPressed(InputAction.CallbackContext ctx)
+    {
+        if (activeSpell == null || !canAct) return;
+        aimingSpell = true;
+    }
+
+    void offHandReleased(InputAction.CallbackContext ctx)
+    {
+        if (!aimingSpell) return;
+        aimingSpell = false;
+        aim.hide();
+        offHandAttack(ctx);
     }
 
     /// <summary>
