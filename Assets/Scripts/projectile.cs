@@ -21,7 +21,7 @@ public class projectile : MonoBehaviour
         Debug.Log("Something entered: " + collision);
         if (collision.gameObject.tag == "Player")
         {
-            collision.GetComponent<player>().takeDmg(damage);
+            collision.GetComponent<player>().takeDmg(damage, transform);
         }
         if (collision.gameObject.tag != "Enemy")
         {

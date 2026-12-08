@@ -17,25 +17,28 @@ MonoBehaviour:
   icon: {fileID: -3600752912788709045, guid: 0796de05c773d78469ea925252a7f421, type: 3}
   baseDamage: 2
   attackSpeedPercent: 200
+  statScaling:
+  - stat: 0
+    damagePerEightStatPoints: 2
   staminaCost: 4
+  lightStaminaCost: 1
   chargedDamagePercent: 100
   fullChargeDamageMultiplier: 2
-  lightStaminaCost: 1
   chargeThresholdCentiseconds: 20
   fullChargeCentiseconds: 50
   chargeRaiseCentiseconds: 5
-  chargePosePercent: 40
+  chargePosePercent: 20
   attackShape: 0
-  meleeSwingAnimation: {fileID: 0}
+  meleeSwingAnimation: {fileID: 7400000, guid: b411225ad883450cb67941468f078359, type: 2}
+  chargedSwingAnimation: {fileID: 7400000, guid: f07b262140734945bb8e6abe3015fbfb, type: 2}
+  comboSwingAnimation: {fileID: 7400000, guid: 5eed0c79771a412e805478421a6b3ae0, type: 2}
   hitboxOffsetXCentimeters: 3
   hitboxOffsetYCentimeters: 42
   hitboxWidthCentimeters: 28
   hitboxHeightCentimeters: 101
   areaRadiusCentimeters: 65
-  hitStartPercent: 10
-  hitEndPercent: 55
-  chargedHitStartPercent: 40
-  chargedHitEndPercent: 62
-  statScaling:
-  - stat: 0
-    damagePerEightStatPoints: 2
+  hitStartPercent: 16
+  hitEndPercent: 44
+  chargedHitStartPercent: 22
+  chargedHitEndPercent: 56
+  chargedHitWindows: []
