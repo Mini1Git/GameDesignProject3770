@@ -105,14 +105,14 @@ TextureImporter:
       name: ChoppingAxe_0
       rect:
         serializedVersion: 2
-        x: 52
-        y: 5
+        x: 41
+        y: 4
         width: 30
         height: 82
       alignment: 9
-      pivot: {x: 0.18, y: 0.1}
+      pivot: {x: 0.749669, y: 0.17708534}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
+      customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
@@ -120,17 +120,17 @@ TextureImporter:
       spriteID: 0bf830c05f7d030a878bda01e1a5a8e9
       internalID: 347981250348287413
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: a3578b0e723e6ef48a8ee3521fc13533
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
@@ -138,8 +138,8 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       ChoppingAxe_0: 347981250348287413
-  mipmapLimitGroupName:
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

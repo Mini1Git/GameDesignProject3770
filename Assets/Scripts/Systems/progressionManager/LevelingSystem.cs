@@ -17,6 +17,7 @@ public class LevelingSystem : MonoBehaviour
 {
     
     public static LevelingSystem Instance;
+    public event Action onChanged;
     public player player;
     
     [Header("Level settings")]
@@ -26,14 +27,8 @@ public class LevelingSystem : MonoBehaviour
     [Header("Levels needed for one skill point")]
     public int levelsToOneSkillPoint = 1;
 
-    // player inputs here
-    InputAction openLevelMenuInput;
-    PlayerInput playerInput;
-    bool openLeveling = false;
-
     [Header("Stat points")]
     public int availableStatPoints = 0;
-    [Header("Player Stats")]
     //this dictionary stores the stats that a player can upgrade, and it's corresponding level.
     [SerializeField]
     [DictionaryDisplay(keyLabel = "Stat", valueLabel = "Level")]
@@ -45,7 +40,6 @@ public class LevelingSystem : MonoBehaviour
         {Stats.Endurance, 1 }
     };
 
-    GameObject skillMenu;
     public int getPlayerStat(Stats stat) { // this method is a getter for the current player's specific stat.
         playerStats.TryGetValue(stat, out var value);
         return value;
@@ -65,43 +59,19 @@ public class LevelingSystem : MonoBehaviour
         Instance = this;
         player = GameObject.FindGameObjectWithTag("Player").GetComponent<player>();
 
-        //playerInput initialization, always need to do this.
-        playerInput = new PlayerInput();
-    }
-    private void Start()
-    {
-        
-        //gainXP(320000); //lvl 99
-        skillMenu = GameObject.FindGameObjectWithTag("skillUI"); // this gets and initially sets the skillmenu to inactive.
-        skillMenu.SetActive(false);
 
     }
-    private void OnEnable()
-    {
-        playerInput.Enable();
-        openLevelMenuInput = playerInput.PlayerGame.toggleInventory; // ik it says toggleInventory but still same. "tab"
-        
-        openLevelMenuInput.performed += toggleLevelSystem; 
-    }
+    // Kept for any existing UnityEvent bindings; inventoryUI owns the Tab input.
     public void toggleLevelSystem(InputAction.CallbackContext ctx)
     {
-        
-        skillMenu.SetActive(!openLeveling);
-        openLeveling = !openLeveling; // flips each time u tab, in sync with inventory.
-        if (openLeveling)
-        {
-            displaySkillPoints.Instance.updateSkillUI(); 
-            displayStatPoints.Instance.updateStatUI();
-        }
+        inventoryUI menu = FindAnyObjectByType<inventoryUI>();
+        if (menu != null) menu.setOpen(!menu.isOpen);
     }
 
-    private void OnDisable()
-    {
-        playerInput.Disable();
-    }
     public void levelUp()
     {
         currentLevel++;
+        xpToNextLVL = currentLevel * currentLevel;
         
         if (currentLevel % levelsToOneSkillPoint == 0)
         {
@@ -110,7 +80,8 @@ public class LevelingSystem : MonoBehaviour
         availableStatPoints++;
 
         //update UI
-        displayLevel.Instance.updateLevelUI(true);
+        if (displayLevel.Instance != null) displayLevel.Instance.updateLevelUI(true);
+        onChanged?.Invoke();
         
 
         
@@ -118,51 +89,26 @@ public class LevelingSystem : MonoBehaviour
         
     }
 
-    public void increaseVitality()
+    public bool TryIncreaseStat(Stats stat)
     {
-        if (availableStatPoints == 0)
-        {
-            return;
-        }
-        playerStats[Stats.Vitality] += 1;
+        if (availableStatPoints <= 0 || !playerStats.ContainsKey(stat)) return false;
+        playerStats[stat]++;
         availableStatPoints--;
+        RefreshAfterStatsChange();
+        return true;
     }
-    public void increaseEndurance()
+
+    public void RefreshAfterStatsChange()
     {
-        if (availableStatPoints == 0)
-        {
-            return;
-        }
-        playerStats[Stats.Endurance] += 1;
-        availableStatPoints--;
+        if (player != null) player.updatePlayerStats();
+        onChanged?.Invoke();
     }
-    public void increaseStrength()
-    {
-        if (availableStatPoints == 0)
-        {
-            return;
-        }
-        playerStats[Stats.Strength] += 1;
-        availableStatPoints--;
-    }
-    public void increaseAgility()
-    {
-        if (availableStatPoints == 0)
-        {
-            return;
-        }
-        playerStats[Stats.Agility] += 1;
-        availableStatPoints--;
-    }
-    public void increaseMagic()
-    {
-        if (availableStatPoints == 0)
-        {
-            return;
-        }
-        playerStats[Stats.Magic] += 1;
-        availableStatPoints--;
-    }
+
+    public void increaseVitality() { TryIncreaseStat(Stats.Vitality); }
+    public void increaseEndurance() { TryIncreaseStat(Stats.Endurance); }
+    public void increaseStrength() { TryIncreaseStat(Stats.Strength); }
+    public void increaseAgility() { TryIncreaseStat(Stats.Agility); }
+    public void increaseMagic() { TryIncreaseStat(Stats.Magic); }
 
     public void gainXP(int xpGained)
     {
@@ -173,8 +119,8 @@ public class LevelingSystem : MonoBehaviour
         {
             currentXP -= xpToNextLVL;
             levelUp();
-            xpToNextLVL = currentLevel * currentLevel; // XP needed for the NEW level
         }
+        onChanged?.Invoke();
     }
 
 }

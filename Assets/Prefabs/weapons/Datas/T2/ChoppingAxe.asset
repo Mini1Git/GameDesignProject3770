@@ -42,3 +42,4 @@ MonoBehaviour:
   chargedHitStartPercent: 22
   chargedHitEndPercent: 56
   chargedHitWindows: []
+  tier: 2

@@ -106,7 +106,7 @@ public class player : MonoBehaviour
     /// The speed the player moves at right now: walkSpeed (base + Agility bonus), times the
     /// sprint multiplier while sprinting. Calculated on demand so nothing can get out of sync.
     /// </summary>
-    float CurrentSpeed => isSprinting ? walkSpeed * sprintMultiplier : walkSpeed;
+    public float CurrentSpeed => isSprinting ? walkSpeed * sprintMultiplier : walkSpeed;
 
     // ───────────────────────── Unity lifecycle ─────────────────────────
     /// <summary>
@@ -220,11 +220,11 @@ public class player : MonoBehaviour
     {
         if (pauseMenu.GameIsPaused)
         {
-            accumulatedMouseDelta = Vector2.zero; // don't snap-turn on resume
+            accumulatedMouseDelta = Vector2.zero;
             return;
         }
 
-        moveDirection = move.ReadValue<Vector2>();
+        moveDirection = canAct ? move.ReadValue<Vector2>() : Vector2.zero;
 
         if (newCamControls && Mouse.current != null)
         {
@@ -527,7 +527,7 @@ public class player : MonoBehaviour
     /// <param name="ctx">Input action context.</param>
     public void heldSprint(InputAction.CallbackContext ctx)
     {
-        isSprinting = true;
+        if (canAct) isSprinting = true;
     }
 
     /// <summary>Input handler for releasing the sprint button. Stops sprinting.</summary>
