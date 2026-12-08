@@ -239,7 +239,7 @@ MonoBehaviour:
   multHealth: 15
   healthGrowthRate: 2
   multMana: 15
-  manaGrowthRate: 0.5
+  manaGrowthRate: 1
   multStamina: 6
   staminaGrowthRate: 2
   speedGrowth: 0.1
@@ -262,6 +262,9 @@ MonoBehaviour:
   canAct: 1
   regenHealth: 0
   healthRegenPercent: 3
+  invincibleTime: 0.5
+  pushBackSpeed: 1.5
+  pushBackTime: 0.08
   newCamControls: 1
 --- !u!50 &8902339828357040930
 Rigidbody2D:
@@ -384,6 +387,9 @@ MonoBehaviour:
     m_Bits: 4294967295
   knockbackMultiplier: 0.2
   maxKnockbackDistance: 0.15
+  minHeavyKnockbackDistance: 0.12
+  comboStart: 0.6
+  comboBlendTime: 0.06
 --- !u!114 &4346334570686903772
 MonoBehaviour:
   m_ObjectHideFlags: 0
