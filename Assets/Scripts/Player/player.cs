@@ -75,7 +75,7 @@ public class player : MonoBehaviour
     [Header("Other Settings")]
     public bool canAct = true;
     public bool regenHealth = false;
-    public float healthRegenAmount = 1;
+    public float healthRegenPercent = 3; // percent of max health healed every second
 
     [Header("Getting Hit")]
     public float invincibleTime = 0.5f;
@@ -244,7 +244,7 @@ public class player : MonoBehaviour
             invincibleTimer -= Time.deltaTime;
 
         if (regenHealth)
-            heal(healthRegenAmount * Time.deltaTime);
+            heal(maxHealth * healthRegenPercent / 100f * Time.deltaTime);
     }
 
     /// <summary>
