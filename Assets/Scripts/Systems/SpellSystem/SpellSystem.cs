@@ -101,7 +101,9 @@ public class SpellSystem : MonoBehaviour
             }
             
         }
-       
+
+        // explode right where it touched
+        transform.position = collision.GetContact(0).point;
         endSpell(true);
         
     }
@@ -142,6 +144,10 @@ public class SpellSystem : MonoBehaviour
         if (hasEnded) return;
 
         hasEnded = true;
+
+        // leave the trail and hit effect behind
+        spellVisuals visuals = GetComponent<spellVisuals>();
+        if (visuals != null) visuals.finish();
 
         if (limitCoroutine != null)
         {

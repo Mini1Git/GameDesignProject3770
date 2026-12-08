@@ -59,6 +59,7 @@ public class weaponData : itemData
     public AnimationClip meleeSwingAnimation;
     [Tooltip("Optional heavy-attack animation. Leave empty to reuse the light attack.")]
     public AnimationClip chargedSwingAnimation;
+    public AnimationClip comboSwingAnimation;
     [SerializeField] private int hitboxOffsetXCentimeters;
     [SerializeField] private int hitboxOffsetYCentimeters = 25;
     [SerializeField, Min(1)] private int hitboxWidthCentimeters = 25;
