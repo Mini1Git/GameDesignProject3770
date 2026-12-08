@@ -66,6 +66,7 @@ public class inventoryUI : MonoBehaviour
 
     void onToggleInventory(InputAction.CallbackContext ctx)
     {
+        if (pauseMenu.GameIsPaused) return; // no inventory while paused
         setOpen(!isOpen);
     }
 
