@@ -6,6 +6,11 @@ using UnityEngine.SceneManagement;
 // saves the player's progress to save.json before changing scenes and loads it in the next scene
 public static class saveSystem
 {
+    // checkpoints and bosses
+    public static string checkpointScene = "";
+    public static List<int> eatenCheckpoints = new List<int>();
+    public static List<string> defeatedBosses = new List<string>();
+
     static string getSavePath()
     {
         return Path.Combine(Application.persistentDataPath, "save.json");
@@ -17,6 +22,9 @@ public static class saveSystem
     {
         // every new run starts fresh
         deleteSave();
+        checkpointScene = "";
+        eatenCheckpoints.Clear();
+        defeatedBosses.Clear();
 
         // load the save every time a scene is loaded
         SceneManager.sceneLoaded -= onSceneLoaded;
@@ -66,6 +74,10 @@ public static class saveSystem
             if (skill.Value) data.unlockedSkills.Add(skill.Key.name);
         }
 
+        data.checkpointScene = checkpointScene;
+        data.eatenCheckpoints = eatenCheckpoints;
+        data.defeatedBosses = defeatedBosses;
+
         File.WriteAllText(getSavePath(), JsonUtility.ToJson(data, true));
         Debug.Log("saved game to " + getSavePath());
     }
@@ -108,6 +120,10 @@ public static class saveSystem
             if (skill != null) SkillSystem.Instance.skillsDictionary[skill] = true;
         }
 
+        checkpointScene = data.checkpointScene;
+        eatenCheckpoints = data.eatenCheckpoints;
+        defeatedBosses = data.defeatedBosses;
+
         // so the skill buttons show the loaded skills as unlocked
         foreach (skillButton button in Object.FindObjectsByType<skillButton>(FindObjectsInactive.Include))
         {
@@ -121,6 +137,34 @@ public static class saveSystem
         playerScript.health = playerScript.maxHealth;
         playerScript.mana = playerScript.maxMana;
         playerScript.stamina = playerScript.maxStamina;
+    }
+
+    public static void eatCheckpoint(int order)
+    {
+        // new level, new list
+        string scene = SceneManager.GetActiveScene().name;
+        if (checkpointScene != scene)
+        {
+            checkpointScene = scene;
+            eatenCheckpoints.Clear();
+        }
+        if (!eatenCheckpoints.Contains(order)) eatenCheckpoints.Add(order);
+    }
+
+    public static bool isCheckpointEaten(int order)
+    {
+        return checkpointScene == SceneManager.GetActiveScene().name && eatenCheckpoints.Contains(order);
+    }
+
+    // the newest checkpoint is the one with the biggest number
+    public static bool isLatestCheckpoint(int order)
+    {
+        if (!isCheckpointEaten(order)) return false;
+        foreach (int other in eatenCheckpoints)
+        {
+            if (other > order) return false;
+        }
+        return true;
     }
 
     static string[] getItemNames(itemData[] slots)
