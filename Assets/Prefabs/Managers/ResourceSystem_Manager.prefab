@@ -67,7 +67,7 @@ MonoBehaviour:
   stamina: 0
   staminaRegenRate: 3.5
   staminaRegenMult: 1.5
-  regenDelay: 1
+  regenDelay: 0
   staminaUnlock: 0
 --- !u!114 &2882997447708708009
 MonoBehaviour:
