@@ -11,6 +11,9 @@ GameObject:
   - component: {fileID: 602940717304762939}
   - component: {fileID: 5016919815497583437}
   - component: {fileID: 3884315707955134467}
+  - component: {fileID: 2882997447708708009}
+  - component: {fileID: 729170576321793867}
+  - component: {fileID: 2414048387741312711}
   m_Layer: 0
   m_Name: ResourceSystem_Manager
   m_TagString: ResourceSystem
@@ -45,8 +48,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ca8a9d768d630946bdd2dcaaf375564, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mana_System
+  manaUnlock: 0
   mana: 0
   manaRegenRate: 3.5
+  manaRegenMult: 2
 --- !u!114 &3884315707955134467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -61,3 +66,99 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stamina_System
   stamina: 0
   staminaRegenRate: 3.5
+  staminaRegenMult: 1.5
+  regenDelay: 1
+  staminaUnlock: 0
+--- !u!114 &2882997447708708009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851795571155071856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0216efca71bc414d8b4513b9e7b9e80f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::gameFeel
+  hitSpark: {fileID: 2944576868418590882, guid: 73e33acd9f7e4d38945f067b09617f14, type: 3}
+  deathBurst: {fileID: 2946082938298783712, guid: 137c3b955668413fb1e9d4b88230395b, type: 3}
+  swingTrail: {fileID: 3253318964903360687, guid: 8cd30d1e4e0f49e7a74b32b73cfaab30, type: 3}
+  whiteFlash: {fileID: 2100000, guid: bfc4b6448f5a41f0862fb2b9a09b17de, type: 2}
+  redFlash: {fileID: 2100000, guid: b2b0e9aaf42a4beca58b9b439d2730a5, type: 2}
+  hurtSound: {fileID: 8300000, guid: 97c6b10eb4b34553a8514c6fbcd11aa3, type: 3}
+  flashTime: 0.08
+  lightHitStop: 0.04
+  heavyHitStop: 0.09
+  hurtHitStop: 0.06
+  lightShake: 0.025
+  heavyShake: 0.06
+  killShake: 0.04
+  hurtShake: 0.05
+--- !u!114 &729170576321793867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851795571155071856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseSource
+  ImpulseDefinition:
+    ImpulseChannel: 1
+    ImpulseShape: 2
+    CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ImpulseDuration: 0.15
+    ImpulseType: 0
+    DissipationRate: 0.25
+    RawSignal: {fileID: 0}
+    AmplitudeGain: 1
+    FrequencyGain: 1
+    RepeatMode: 0
+    Randomize: 1
+    TimeEnvelope:
+      AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      AttackTime: 0
+      SustainTime: 0.2
+      DecayTime: 0.7
+      ScaleWithImpact: 1
+      HoldForever: 0
+    ImpactRadius: 100
+    DirectionMode: 0
+    DissipationMode: 2
+    DissipationDistance: 100
+    PropagationSpeed: 343
+  DefaultVelocity: {x: 0, y: -1, z: 0}
+--- !u!114 &2414048387741312711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1851795571155071856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0617420a4f734430949c831b21664414, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::debugCheats
+  maxLevel: 99
+  maxStat: 99
