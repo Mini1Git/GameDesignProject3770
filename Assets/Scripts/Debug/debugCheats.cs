@@ -33,12 +33,12 @@ public class debugCheats : MonoBehaviour
         for (int q = 0; q < playerInventory.quickSlots.Length; q++)
         {
             if (playerInventory.quickSlots[q] != null) continue;
-            for (int i = 0; i < playerInventory.inventorySlots.Length; i++)
+            for (int i = 0; i < playerInventory.weaponSlots.Length; i++)
             {
-                itemData item = playerInventory.inventorySlots[i];
+                itemData item = playerInventory.weaponSlots[i];
                 if (item != null && item.type == itemType.weapon)
                 {
-                    playerInventory.moveItem(slotGroup.inventory, i, slotGroup.quick, q);
+                    playerInventory.moveItem(slotGroup.weapon, i, slotGroup.quick, q);
                     break;
                 }
             }
@@ -62,19 +62,24 @@ public class debugCheats : MonoBehaviour
             button.applyColoursInEditor();
         }
 
-        playerScript.updatePlayerStats();
+        leveling.RefreshAfterStatsChange();
         playerScript.activateSkills();
         playerScript.health = playerScript.maxHealth;
         Mana_System.Instance.Mana = playerScript.maxMana;
         Stamina_System.Instance.Stamina = playerScript.maxStamina;
 
-        displayLevel.Instance.updateLevelUI(true);
-        displayStatPoints.Instance.updateStatUI();
-        displaySkillPoints.Instance.updateSkillUI();
+        playerInventory.NotifyChanged();
+        displayLevel.Instance?.updateLevelUI(true);
+        displayStatPoints.Instance?.updateStatUI();
+        displaySkillPoints.Instance?.updateSkillUI();
     }
 
     bool hasItem(inventory playerInventory, itemData item)
     {
+        foreach (itemData slot in playerInventory.weaponSlots)
+        {
+            if (slot == item) return true;
+        }
         foreach (itemData slot in playerInventory.inventorySlots)
         {
             if (slot == item) return true;

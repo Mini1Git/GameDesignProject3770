@@ -44,6 +44,8 @@ public class tutorialManager : MonoBehaviour
         {
             playerInventory.quickSlots[i] = null;
         }
+        System.Array.Clear(playerInventory.weaponSlots, 0, playerInventory.weaponSlots.Length);
+        System.Array.Clear(playerInventory.inventoryQuantities, 0, playerInventory.inventoryQuantities.Length);
     }
 
     void Start()
@@ -150,6 +152,10 @@ public class tutorialManager : MonoBehaviour
 
     bool hasAnyItem()
     {
+        foreach (itemData item in playerInventory.weaponSlots)
+        {
+            if (item != null) return true;
+        }
         foreach (itemData item in playerInventory.inventorySlots)
         {
             if (item != null) return true;
