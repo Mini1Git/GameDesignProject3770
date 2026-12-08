@@ -8,7 +8,7 @@ public class Stamina_System : MonoBehaviour
     [SerializeField] private float stamina; // this is the actual value
     public float staminaRegenRate = 3f;
     public float staminaRegenMult = 1.5f;
-    [Min(0f)] public float regenDelay = 1f;
+    [Min(0f)] public float regenDelay = 0f;
     public float LastInsufficientTime { get; private set; } = float.NegativeInfinity;
     private float regenStartsAt;
     private bool wasUsingStamina;
