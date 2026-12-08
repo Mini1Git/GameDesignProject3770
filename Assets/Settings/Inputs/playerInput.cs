@@ -171,6 +171,16 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""UseQuickItem"",
+                    ""type"": ""Button"",
+                    ""id"": ""651e4f8d-a879-475d-b4f9-6020dddc528d"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -305,6 +315,17 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""Sprint"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f003495a-b031-4c8c-9fd7-eac69d02b617"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""UseQuickItem"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -321,6 +342,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_PlayerGame_toggleInventory = m_PlayerGame.FindAction("toggleInventory", throwIfNotFound: true);
         m_PlayerGame_Dash = m_PlayerGame.FindAction("Dash", throwIfNotFound: true);
         m_PlayerGame_Sprint = m_PlayerGame.FindAction("Sprint", throwIfNotFound: true);
+        m_PlayerGame_UseQuickItem = m_PlayerGame.FindAction("UseQuickItem", throwIfNotFound: true);
     }
 
     ~@PlayerInput()
@@ -409,6 +431,7 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerGame_toggleInventory;
     private readonly InputAction m_PlayerGame_Dash;
     private readonly InputAction m_PlayerGame_Sprint;
+    private readonly InputAction m_PlayerGame_UseQuickItem;
     /// <summary>
     /// Provides access to input actions defined in input action map "PlayerGame".
     /// </summary>
@@ -452,6 +475,10 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "PlayerGame/Sprint".
         /// </summary>
         public InputAction @Sprint => m_Wrapper.m_PlayerGame_Sprint;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerGame/UseQuickItem".
+        /// </summary>
+        public InputAction @UseQuickItem => m_Wrapper.m_PlayerGame_UseQuickItem;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -502,6 +529,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Sprint.started += instance.OnSprint;
             @Sprint.performed += instance.OnSprint;
             @Sprint.canceled += instance.OnSprint;
+            @UseQuickItem.started += instance.OnUseQuickItem;
+            @UseQuickItem.performed += instance.OnUseQuickItem;
+            @UseQuickItem.canceled += instance.OnUseQuickItem;
         }
 
         /// <summary>
@@ -537,6 +567,9 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Sprint.started -= instance.OnSprint;
             @Sprint.performed -= instance.OnSprint;
             @Sprint.canceled -= instance.OnSprint;
+            @UseQuickItem.started -= instance.OnUseQuickItem;
+            @UseQuickItem.performed -= instance.OnUseQuickItem;
+            @UseQuickItem.canceled -= instance.OnUseQuickItem;
         }
 
         /// <summary>
@@ -633,5 +666,12 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSprint(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "UseQuickItem" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnUseQuickItem(InputAction.CallbackContext context);
     }
 }

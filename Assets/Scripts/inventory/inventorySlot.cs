@@ -1,13 +1,17 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using TMPro;
 
-public class inventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerEnterHandler, IPointerExitHandler
+public class inventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     public slotGroup group;
     public int index;
     public Image background;
     public Image icon;
+    public TMP_Text quantityText;
+    public TMP_Text tierText;
+    public TMP_Text nameText;
 
     inventoryUI ui;
     Color baseColor;
@@ -40,8 +44,15 @@ public class inventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         baseColor = color;
         applyHover();
         icon.sprite = item == null ? null : item.icon;
-        icon.enabled = item != null && !beingDragged;
+        icon.enabled = item != null && item.icon != null && !beingDragged;
         icon.rectTransform.localRotation = iconRotation;
+        if (quantityText != null)
+        {
+            int quantity = ui.playerInventory.GetQuantity(group, index);
+            quantityText.text = item != null && item.MaxStack > 1 ? quantity.ToString() : "";
+        }
+        if (tierText != null) tierText.text = item is weaponData weapon ? "T" + weapon.tier : "";
+        if (nameText != null) nameText.text = item == null ? "" : item.itemName;
     }
 
     void applyHover()
@@ -80,5 +91,10 @@ public class inventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
     public void OnDrop(PointerEventData eventData)
     {
         ui.drop(this);
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Left && !eventData.dragging) ui.selectItem(this);
     }
 }

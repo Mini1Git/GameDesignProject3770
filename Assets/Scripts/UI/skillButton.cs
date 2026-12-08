@@ -1,4 +1,3 @@
-using NUnit.Framework.Constraints;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -13,14 +12,21 @@ public class skillButton : MonoBehaviour
     private Button thisButton;
 
     private TextMeshProUGUI skillReqText;
+    private inventoryUI inventoryMenu;
 
     public void Start()
     {
         thisButton = GetComponent<Button>();
-        thisButton.onClick.AddListener(skillCheck);
+        inventoryMenu = GetComponentInParent<inventoryUI>(true);
+        if (inventoryMenu != null) thisButton.onClick.AddListener(() => inventoryMenu.selectSkill(this));
+        else thisButton.onClick.AddListener(skillCheck);
         buttonColours = GetComponentInParent<skillButton_Settings>();
-        skillReqText = GameObject.FindGameObjectWithTag("displayReqs").GetComponent<TextMeshProUGUI>();
-        skillReqText.text = null;
+        if (inventoryMenu == null)
+        {
+            GameObject text = GameObject.FindGameObjectWithTag("displayReqs");
+            if (text != null) skillReqText = text.GetComponent<TextMeshProUGUI>();
+            if (skillReqText != null) skillReqText.text = null;
+        }
     }
 
     [ContextMenu("Preview Unlocked Colours")]
@@ -75,6 +81,13 @@ public class skillButton : MonoBehaviour
 
     public void skillCheck()
     {
+        if (inventoryMenu != null)
+        {
+            bool learned = SkillSystem.Instance.skillUnlock(associatedSkill);
+            inventoryMenu.ShowStatus(learned ? "Skill learned." : "Skill points or requirements not met.");
+            inventoryMenu.refresh();
+            return;
+        }
 
         if (associatedSkill == null)
         {

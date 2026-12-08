@@ -3,6 +3,7 @@ using UnityEngine;
 public class itemPickup : MonoBehaviour
 {
     public itemData item;
+    [Min(1)] public int quantity = 1;
     public SpriteRenderer spriteRenderer;
     public float bobHeight = 0.1f;
     public float bobSpeed = 2f;
@@ -41,7 +42,7 @@ public class itemPickup : MonoBehaviour
         inventory playerInventory = collision.GetComponent<inventory>();
         if (playerInventory == null) return;
 
-        if (playerInventory.addItem(item))
+        if (playerInventory.addItem(item, quantity))
         {
             Destroy(gameObject);
         }

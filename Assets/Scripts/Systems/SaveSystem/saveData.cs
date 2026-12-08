@@ -7,10 +7,13 @@ public class saveData
 {
     // items are saved by their asset name, empty slots are ""
     public string[] inventorySlots;
+    public string[] weaponSlots;
+    public int[] inventoryQuantities;
     public string[] quickSlots;
     public string[] spellSlots;
     public int activeQuickSlot;
     public int activeSpellSlot;
+    public string quickUseItem;
 
     public int level;
     public int xp;

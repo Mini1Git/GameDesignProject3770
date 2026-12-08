@@ -50,10 +50,13 @@ public static class saveSystem
 
         inventory playerInventory = playerObject.GetComponent<inventory>();
         data.inventorySlots = getItemNames(playerInventory.inventorySlots);
+        data.weaponSlots = getItemNames(playerInventory.weaponSlots);
+        data.inventoryQuantities = (int[])playerInventory.inventoryQuantities.Clone();
         data.quickSlots = getItemNames(playerInventory.quickSlots);
         data.spellSlots = getItemNames(playerInventory.spellSlots);
         data.activeQuickSlot = playerInventory.activeQuickSlot;
         data.activeSpellSlot = playerInventory.activeSpellSlot;
+        data.quickUseItem = playerInventory.quickUseItem == null ? "" : playerInventory.quickUseItem.name;
 
         LevelingSystem leveling = LevelingSystem.Instance;
         data.level = leveling.currentLevel;
@@ -95,10 +98,15 @@ public static class saveSystem
 
         inventory playerInventory = playerObject.GetComponent<inventory>();
         loadItems(data.inventorySlots, playerInventory.inventorySlots, database);
+        System.Array.Resize(ref playerInventory.weaponSlots, Mathf.Max(playerInventory.weaponSlots.Length, data.weaponSlots?.Length ?? 0));
+        loadItems(data.weaponSlots, playerInventory.weaponSlots, database);
+        playerInventory.inventoryQuantities = data.inventoryQuantities ?? new int[playerInventory.inventorySlots.Length];
         loadItems(data.quickSlots, playerInventory.quickSlots, database);
         loadItems(data.spellSlots, playerInventory.spellSlots, database);
         playerInventory.activeQuickSlot = data.activeQuickSlot;
         playerInventory.activeSpellSlot = data.activeSpellSlot;
+        playerInventory.quickUseItem = string.IsNullOrEmpty(data.quickUseItem) ? null : database.findItem(data.quickUseItem) as consumableData;
+        playerInventory.NormalizeStorage();
 
         LevelingSystem leveling = LevelingSystem.Instance;
         leveling.currentLevel = data.level;
@@ -137,6 +145,7 @@ public static class saveSystem
         playerScript.health = playerScript.maxHealth;
         playerScript.mana = playerScript.maxMana;
         playerScript.stamina = playerScript.maxStamina;
+        playerInventory.NotifyChanged();
     }
 
     public static void eatCheckpoint(int order)
@@ -179,6 +188,8 @@ public static class saveSystem
 
     static void loadItems(string[] names, itemData[] slots, saveDatabase database)
     {
+        System.Array.Clear(slots, 0, slots.Length);
+        if (names == null) return;
         for (int i = 0; i < slots.Length && i < names.Length; i++)
         {
             if (names[i] == "")
