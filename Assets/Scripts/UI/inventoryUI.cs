@@ -386,7 +386,7 @@ public class inventoryUI : MonoBehaviour
             case "sprint":
                 return $"Run faster.\n\nKey: Shift\nSpeed: {playerController.sprintMultiplier:0.##}x\nStamina: {playerController.sprintStaminaCost:0.##}/s";
             case "hpregen":
-                return $"Restore health over time.\n\nHP Regen: {playerController.healthRegenAmount:0.###}/s";
+                return $"Restore health over time.\n\nHP Regen: {playerController.healthRegenPercent:0.###}% max HP/s";
             case "manaregen":
                 Mana_System mana = Mana_System.Instance;
                 return mana == null ? "Recover mana faster." : $"Recover mana faster.\n\nBase Regen: {mana.manaRegenRate:0.###}/s\nSkill Regen: {mana.manaRegenRate * mana.manaRegenMult:0.###}/s";
