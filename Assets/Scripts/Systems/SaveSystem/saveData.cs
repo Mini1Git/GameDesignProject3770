@@ -20,6 +20,10 @@ public class saveData
 
     public int skillPoints;
     public List<string> unlockedSkills = new List<string>();
+
+    public string checkpointScene = "";
+    public List<int> eatenCheckpoints = new List<int>();
+    public List<string> defeatedBosses = new List<string>();
 }
 
 [Serializable]
