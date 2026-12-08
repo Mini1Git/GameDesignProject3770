@@ -137,7 +137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 16.063
+      value: 10.563
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -194,7 +194,7 @@ Transform:
   m_GameObject: {fileID: 615254513}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalPosition: {x: 2.4126203, y: 0, z: 0}
   m_LocalScale: {x: 0.12, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -209,7 +209,7 @@ Transform:
   m_GameObject: {fileID: 1065626409}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10, y: 0, z: 0}
+  m_LocalPosition: {x: 7.2749996, y: 0.0000010982621, z: 0}
   m_LocalScale: {x: 0.12, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -316,7 +316,7 @@ Transform:
   m_GameObject: {fileID: 1539851399}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -1, w: 0.0000009536742}
-  m_LocalPosition: {x: 8.648, y: 0.276, z: 0}
+  m_LocalPosition: {x: 6.0229993, y: 0.275995, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -416,7 +416,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 16.488
+      value: 10.988001
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -566,11 +566,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3955646952659390648, guid: 480bd764ac9b456a99551fa4771e7297, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.5
+      value: 3.4
       objectReference: {fileID: 0}
     - target: {fileID: 3955646952659390648, guid: 480bd764ac9b456a99551fa4771e7297, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.075
       objectReference: {fileID: 0}
     - target: {fileID: 3955646952659390648, guid: 480bd764ac9b456a99551fa4771e7297, type: 3}
       propertyPath: m_LocalPosition.z
@@ -627,11 +627,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.145
+      value: 3.4699998
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.671
+      value: -0.67099893
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -775,7 +775,7 @@ Transform:
   m_GameObject: {fileID: 337804922}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6, y: 0, z: 0}
+  m_LocalPosition: {x: 4.325, y: 0.0000010982621, z: 0}
   m_LocalScale: {x: 0.12, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -804,11 +804,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.702
+      value: 6.5269995
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.678
+      value: 0.67800105
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1256,11 +1256,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.089
+      value: 5.414
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.671
+      value: -0.67099893
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1325,10 +1325,10 @@ MonoBehaviour:
   - {fileID: 1571408688}
   dummy: {fileID: 1022149941}
   sprintSkill: {fileID: 11400000, guid: 14f9d64bce4852d45bf3a0b67b6abfcf, type: 2}
-  moveDistanceNeeded: 1
-  lightHitsNeeded: 3
-  dummyBreakHealth: 6
-  sprintTimeNeeded: 1
+  moveDistanceNeeded: 0.1
+  lightHitsNeeded: 2
+  dummyBreakHealth: 3
+  sprintTimeNeeded: 0.1
   targetsNeeded: 2
 --- !u!114 &963460907
 MonoBehaviour:
@@ -1424,7 +1424,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 235934251940992910, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.000087482105
+      value: 0.0003530254
       objectReference: {fileID: 0}
     - target: {fileID: 376785307785874456, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2357,7 +2357,7 @@ Transform:
   m_GameObject: {fileID: 405828638}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.2, y: 0, z: 0}
+  m_LocalPosition: {x: 7.924999, y: 0.0000010982621, z: 0}
   m_LocalScale: {x: 0.03, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2372,7 +2372,7 @@ Transform:
   m_GameObject: {fileID: 1571408688}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15, y: 0, z: 0}
+  m_LocalPosition: {x: 10.175, y: 0.0000010982621, z: 0}
   m_LocalScale: {x: 0.12, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2518,11 +2518,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.781
+      value: 8.481
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.678
+      value: 0.67800105
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3078,7 +3078,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -3229,7 +3229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -3430,7 +3430,7 @@ Transform:
   m_GameObject: {fileID: 1817561718}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.12, y: 0, z: 0}
+  m_LocalPosition: {x: 12.620001, y: 0, z: 0}
   m_LocalScale: {x: 0.16, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3600,7 +3600,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -3741,7 +3741,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 18.1213
+      value: 12.6213
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4079,11 +4079,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.195997
+      value: 8.420997
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.67099345
+      value: -0.6709921
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4196,8 +4196,8 @@ Transform:
   m_GameObject: {fileID: 1712815966}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.3, y: 0, z: 0}
-  m_LocalScale: {x: 0.2, y: 1.9, z: 1}
+  m_LocalPosition: {x: 15.787499, y: 0, z: 0}
+  m_LocalScale: {x: 6.17498, y: 1.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 786087736}
@@ -4215,7 +4215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -4366,7 +4366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -4562,7 +4562,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 18.1213
+      value: 12.6213
       objectReference: {fileID: 0}
     - target: {fileID: 2577900544313840344, guid: ff026a6673fd4e34fa652c3c29a7c09a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4743,7 +4743,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -4925,7 +4925,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -5057,7 +5057,7 @@ Transform:
   m_GameObject: {fileID: 591617564}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.255, y: 0.4, z: 0}
+  m_LocalPosition: {x: 8.98, y: 0.4000011, z: 0}
   m_LocalScale: {x: 0.28, y: 0.28, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5517,7 +5517,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 1
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -5709,7 +5709,7 @@ Transform:
   m_GameObject: {fileID: 1634427130}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.255, y: -0.4, z: 0}
+  m_LocalPosition: {x: 8.98, y: -0.3999989, z: 0}
   m_LocalScale: {x: 0.28, y: 0.28, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
