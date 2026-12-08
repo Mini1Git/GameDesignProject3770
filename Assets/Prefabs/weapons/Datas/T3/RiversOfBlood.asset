@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7d403a1257b4c968e5b27d6b5064f31, type: 3}
+  m_Name: RiversOfBlood
+  m_EditorClassIdentifier: Assembly-CSharp::weaponData
+  itemName: Rivers of Blood
+  type: 0
+  icon: {fileID: 862793066112800956, guid: 31bf675c36f6422192df236472d5316b, type: 3}
+  description: A cursed crimson blade that bleeds with every swing.
+  baseDamage: 12
+  attackSpeedPercent: 160
+  statScaling:
+  - stat: 2
+    damagePerEightStatPoints: 8
+  staminaCost: 6
+  lightStaminaCost: 2
+  chargedDamagePercent: 100
+  fullChargeDamageMultiplier: 2
+  chargeThresholdCentiseconds: 20
+  fullChargeCentiseconds: 65
+  chargeRaiseCentiseconds: 5
+  chargePosePercent: 20
+  attackShape: 0
+  meleeSwingAnimation: {fileID: 7400000, guid: b411225ad883450cb67941468f078359, type: 2}
+  chargedSwingAnimation: {fileID: 7400000, guid: f07b262140734945bb8e6abe3015fbfb, type: 2}
+  comboSwingAnimation: {fileID: 7400000, guid: 5eed0c79771a412e805478421a6b3ae0, type: 2}
+  hitboxOffsetXCentimeters: 4
+  hitboxOffsetYCentimeters: 45
+  hitboxWidthCentimeters: 38
+  hitboxHeightCentimeters: 108
+  areaRadiusCentimeters: 65
+  hitStartPercent: 16
+  hitEndPercent: 44
+  chargedHitStartPercent: 22
+  chargedHitEndPercent: 56
+  chargedHitWindows: []
+  tier: 3
+  trailColor: {r: 0.8, g: 0.03, b: 0.06, a: 0.8}
+  trailWidth: 0.1
+  hitEffect: {fileID: 7824873828548351874, guid: 01ab5474843f465bb813472159338b70, type: 3}
+  flipOnBackswing: 1

@@ -80,6 +80,14 @@ public class weaponData : itemData
     [Tooltip("Optional ordered heavy-attack hit windows (start, end). Each window can hit a target once. Empty uses the single charged window above.")]
     public ChargedHitWindow[] chargedHitWindows = Array.Empty<ChargedHitWindow>();
 
+    [Header("Effects")]
+    public Color trailColor = new Color(1f, 1f, 1f, 0.3f);
+    public float trailWidth = 0.07f;
+    // leave empty to only use the normal hit sparks
+    public GameObject hitEffect;
+    // curved blades turn around when the combo swings back the other way
+    public bool flipOnBackswing;
+
     public float GetDamage(LevelingSystem stats)
     {
         // edit these two variables for balancing

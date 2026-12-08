@@ -37,6 +37,7 @@ public class PlayerMeleeAttack : MonoBehaviour
     private AudioClip chargeFullSound;
     private AudioSource sfx;
     private TrailRenderer swingTrail;
+    private SpriteRenderer weaponRenderer;
     private bool trailOn;
     private AnimatorOverrideController comboOverride;
     private bool comboQueued;
@@ -86,6 +87,7 @@ public class PlayerMeleeAttack : MonoBehaviour
             if (defaultController != null && defaultController.animationClips.Length > 0)
                 defaultSwingClip = defaultController.animationClips[0];
             weaponScale = weaponAnimator.transform.localScale;
+            weaponRenderer = weaponAnimator.GetComponent<SpriteRenderer>();
         }
 
         chargeFullSound = Resources.Load<AudioClip>(ChargeFullSoundPath);
@@ -164,7 +166,12 @@ public class PlayerMeleeAttack : MonoBehaviour
         Vector2 tip = attackOffset;
         if (attackWeapon.attackShape != AttackShape.Circle) tip.y += attackSize.y * 0.5f;
         swingTrail.transform.localPosition = new Vector3(tip.x, tip.y, 0.05f);
+        Color trailColor = attackWeapon.trailColor;
+        swingTrail.startColor = trailColor;
+        swingTrail.endColor = new Color(trailColor.r, trailColor.g, trailColor.b, 0f);
+        swingTrail.widthMultiplier = attackWeapon.trailWidth;
         swingTrail.Clear();
+        FlipWeapon(false);
 
         ClearChargePose();
         weaponAnimator.speed = Mathf.Max(0.1f, attackWeapon.attackSpeed);
@@ -252,6 +259,7 @@ public class PlayerMeleeAttack : MonoBehaviour
             if (comboBackswing) UseComboController();
             else UseWeaponController();
         }
+        FlipWeapon(comboBackswing && attackWeapon.flipOnBackswing);
         weaponAnimator.speed = Mathf.Max(0.1f, attackWeapon.attackSpeed);
         weaponAnimator.Play(SwingState, 0, start);
         weaponAnimator.Update(0f);
@@ -393,8 +401,19 @@ public class PlayerMeleeAttack : MonoBehaviour
         {
             weaponAnimator.speed = 1f;
             swinging = false;
+            if (weaponRenderer != null) weaponRenderer.flipX = false;
             return;
         }
+    }
+
+    // mirrors the weapon around the hand so a curved blade faces the way it swings
+    private void FlipWeapon(bool flip)
+    {
+        if (weaponRenderer != null) weaponRenderer.flipX = flip;
+        attackOffset.x = flip ? -attackWeapon.meleeHitboxOffset.x : attackWeapon.meleeHitboxOffset.x;
+        Vector3 trailPosition = swingTrail.transform.localPosition;
+        trailPosition.x = attackOffset.x;
+        swingTrail.transform.localPosition = trailPosition;
     }
 
     private void ProcessHitWindow(int index, float progress, float start, float end)
@@ -459,6 +478,7 @@ public class PlayerMeleeAttack : MonoBehaviour
             Vector2 direction = enemy.transform.position - transform.position;
             if (direction == Vector2.zero) direction = transform.right;
             gameFeel.Instance.meleeHit(collider.ClosestPoint(centre), direction, !normalAttack);
+            gameFeel.Instance.spawn(attackWeapon.hitEffect, collider.ClosestPoint(centre), direction);
             // only heavy hits knock back so light combo hits don't push the enemy out of reach
             if (normalAttack || enemy.health <= 0 || enemy.maxHealth <= 0 || !enemy.TryGetComponent(out EnemyKnockback knockback)) continue;
 
@@ -488,6 +508,7 @@ public class PlayerMeleeAttack : MonoBehaviour
         comboQueued = false;
         blendTimer = 0f;
         if (swingTrail != null) swingTrail.emitting = false;
+        if (weaponRenderer != null) weaponRenderer.flipX = false;
     }
 
     private void ClearChargePose()
