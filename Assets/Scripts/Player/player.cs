@@ -106,7 +106,7 @@ public class player : MonoBehaviour
     /// The speed the player moves at right now: walkSpeed (base + Agility bonus), times the
     /// sprint multiplier while sprinting. Calculated on demand so nothing can get out of sync.
     /// </summary>
-    float CurrentSpeed => isSprinting ? walkSpeed * sprintMultiplier : walkSpeed;
+    public float CurrentSpeed => isSprinting ? walkSpeed * sprintMultiplier : walkSpeed;
 
     // ───────────────────────── Unity lifecycle ─────────────────────────
     /// <summary>

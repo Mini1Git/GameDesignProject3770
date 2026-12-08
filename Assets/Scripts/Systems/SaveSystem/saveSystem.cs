@@ -48,6 +48,7 @@ public static class saveSystem
         data.spellSlots = getItemNames(playerInventory.spellSlots);
         data.activeQuickSlot = playerInventory.activeQuickSlot;
         data.activeSpellSlot = playerInventory.activeSpellSlot;
+        data.quickUseItem = playerInventory.quickUseItem == null ? "" : playerInventory.quickUseItem.name;
 
         LevelingSystem leveling = LevelingSystem.Instance;
         data.level = leveling.currentLevel;
@@ -92,6 +93,7 @@ public static class saveSystem
         loadItems(data.spellSlots, playerInventory.spellSlots, database);
         playerInventory.activeQuickSlot = data.activeQuickSlot;
         playerInventory.activeSpellSlot = data.activeSpellSlot;
+        playerInventory.quickUseItem = string.IsNullOrEmpty(data.quickUseItem) ? null : database.findItem(data.quickUseItem) as consumableData;
         playerInventory.NormalizeStorage();
 
         LevelingSystem leveling = LevelingSystem.Instance;

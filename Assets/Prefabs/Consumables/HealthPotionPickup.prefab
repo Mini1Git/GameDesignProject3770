@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2694138031645481783}
   - component: {fileID: 7877872195256472589}
   m_Layer: 0
-  m_Name: ManaPotionPickup
+  m_Name: HealthPotionPickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69,7 +69,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 2
+  m_Radius: 1
 --- !u!114 &7877872195256472589
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80,9 +80,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d6948ed21164b0b89dbe459f348fa97, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::itemPickup
-  item: {fileID: 11400000, guid: 17f80937a2054d969a8f6c3d3b8fa553, type: 2}
+  item: {fileID: 11400000, guid: d5963a3dc26d4934a87e9d1eec28a608, type: 2}
   quantity: 1
   spriteRenderer: {fileID: 1793238601781892367}
   bobHeight: 0.1
@@ -169,7 +169,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2174827668884051896, guid: 838c9f7df2da7dd4e86c87589e1afcf2, type: 3}
+  m_Sprite: {fileID: -728488644960612398, guid: ffb43e96812dd704da686c7f458afebd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -14,6 +14,7 @@ public class inventory : MonoBehaviour
     public itemData[] spellSlots = new itemData[3];
     public int activeQuickSlot;
     public int activeSpellSlot;
+    public consumableData quickUseItem;
     public SpriteRenderer mainHandRenderer;
     public itemPickup pickupPrefab;
     public float dropDistance = 0.6f;
@@ -31,12 +32,14 @@ public class inventory : MonoBehaviour
     {
         playerInput.PlayerGame.cycleQuickSlot.performed += onCycleQuickSlot;
         playerInput.PlayerGame.cycleSpell.performed += onCycleSpell;
+        playerInput.PlayerGame.UseQuickItem.performed += onUseQuickItem;
         playerInput.Enable();
     }
     void OnDisable()
     {
         playerInput.PlayerGame.cycleQuickSlot.performed -= onCycleQuickSlot;
         playerInput.PlayerGame.cycleSpell.performed -= onCycleSpell;
+        playerInput.PlayerGame.UseQuickItem.performed -= onUseQuickItem;
         playerInput.Disable();
     }
     void OnDestroy() { playerInput?.Dispose(); }
@@ -142,6 +145,27 @@ public class inventory : MonoBehaviour
         NotifyChanged();
         return true;
     }
+    public bool SetQuickItem(itemData item)
+    {
+        if (item != null && !(item is consumableData)) return false;
+        quickUseItem = item as consumableData;
+        NotifyChanged();
+        return true;
+    }
+    public int GetQuickItemQuantity()
+    {
+        if (quickUseItem == null) return 0;
+        int quantity = 0;
+        for (int i = 0; i < inventorySlots.Length; i++)
+            if (inventorySlots[i] == quickUseItem) quantity += inventoryQuantities[i];
+        return quantity;
+    }
+    public bool UseQuickItem()
+    {
+        if (quickUseItem == null || pauseMenu.GameIsPaused || Time.timeScale <= 0) return false;
+        int index = Array.IndexOf(inventorySlots, quickUseItem);
+        return index >= 0 && UseItem(slotGroup.inventory, index);
+    }
     public void dropItem(slotGroup group, int index)
     {
         itemData item = getItem(group, index);
@@ -198,6 +222,10 @@ public class inventory : MonoBehaviour
         if (scroll != 0) cycleQuickSlots(scroll < 0 ? 1 : -1);
     }
     void onCycleSpell(InputAction.CallbackContext ctx) { if (playerScript != null && playerScript.canAct) cycleSpellSlots(1); }
+    void onUseQuickItem(InputAction.CallbackContext ctx)
+    {
+        if (playerScript != null && playerScript.isActiveAndEnabled && playerScript.canAct) UseQuickItem();
+    }
     int nextFilledSlot(itemData[] slots, int current, int direction)
     {
         for (int i = 1; i <= slots.Length; i++)
