@@ -9,7 +9,7 @@ public class debugCheats : MonoBehaviour
 
     void Update()
     {
-        if (Application.isEditor && Keyboard.current.f1Key.wasPressedThisFrame)
+        if (Application.isEditor && Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
         {
             maxOut();
         }
