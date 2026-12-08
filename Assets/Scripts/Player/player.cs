@@ -218,6 +218,12 @@ public class player : MonoBehaviour
     /// </summary>
     void Update()
     {
+        if (pauseMenu.GameIsPaused)
+        {
+            accumulatedMouseDelta = Vector2.zero; // don't snap-turn on resume
+            return;
+        }
+
         moveDirection = move.ReadValue<Vector2>();
 
         if (newCamControls && Mouse.current != null)
@@ -368,6 +374,7 @@ public class player : MonoBehaviour
     /// <param name="dmg">How much damage to take.</param>
     public void takeDmg(int dmg)
     {
+        if (isDead) return; // already dying, the scene is about to reload
         health -= dmg;
         if (health <= 0)
             die();
@@ -380,9 +387,32 @@ public class player : MonoBehaviour
         health = Mathf.Min(health + value, maxHealth);
     }
 
-    /// <summary>Handles player death: saves the game, then reloads the current scene.</summary>
+    const string DeathSoundPath = "Audio/SE/PlayerDeath"; // Assets/Resources/Audio/SE/PlayerDeath.mp3
+    const float DeathSoundVolume = 0.5f; // 50% volume
+    bool isDead;
+
+    /// <summary>
+    /// Plays the death sound on its own object that survives the scene reload,
+    /// so the sound isn't cut off when the level restarts. The object removes itself afterwards.
+    /// </summary>
+    void PlayDeathSound()
+    {
+        AudioClip clip = Resources.Load<AudioClip>(DeathSoundPath);
+        if (clip == null) return;
+
+        GameObject soundObject = new GameObject("Player Death Sound");
+        DontDestroyOnLoad(soundObject);
+        AudioSource source = soundObject.AddComponent<AudioSource>();
+        source.ignoreListenerPause = true;
+        source.PlayOneShot(clip, DeathSoundVolume);
+        Destroy(soundObject, clip.length + 0.1f);
+    }
+
+    /// <summary>Handles player death: plays the death sound, saves the game, then reloads the current scene.</summary>
     void die()
     {
+        isDead = true;
+        PlayDeathSound();
         // dying resets the scene
         saveSystem.save(); // save first so you respawn with the same stats and items
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -393,7 +423,7 @@ public class player : MonoBehaviour
     /// <param name="ctx">Input action context.</param>
     void mainHandPressed(InputAction.CallbackContext ctx)
     {
-        if (inputFocused && Application.isFocused && !inputPaused && canAct)
+        if (inputFocused && Application.isFocused && !inputPaused && canAct && !pauseMenu.GameIsPaused)
             meleeAttack?.BeginCharge();
     }
 
@@ -438,7 +468,7 @@ public class player : MonoBehaviour
     /// <param name="ctx">Input action context.</param>
     void offHandAttack(InputAction.CallbackContext ctx)
     {
-        if (activeSpell == null) return; // no spell in the active spell slot
+        if (activeSpell == null || pauseMenu.GameIsPaused) return; // no spell equipped, or game paused
 
         if (!canAct || Mana_System.Instance.Mana < activeSpell.manaCost)
         {
@@ -509,7 +539,7 @@ public class player : MonoBehaviour
     /// <param name="ctx">Input action context.</param>
     public void Dash(InputAction.CallbackContext ctx)
     {
-        if (isDashing || !canAct) return;
+        if (isDashing || !canAct || pauseMenu.GameIsPaused) return;
 
         dashDirection = moveDirection.normalized;
         if (dashDirection == Vector2.zero)
