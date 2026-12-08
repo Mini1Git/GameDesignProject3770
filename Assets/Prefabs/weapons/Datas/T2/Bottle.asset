@@ -15,12 +15,17 @@ MonoBehaviour:
   itemName: Bottle
   type: 0
   icon: {fileID: -2174827668884051896, guid: 838c9f7df2da7dd4e86c87589e1afcf2, type: 3}
+  description: 
+  tier: 2
   baseDamage: 3
   attackSpeedPercent: 200
+  statScaling:
+  - stat: 2
+    damagePerEightStatPoints: 3
   staminaCost: 4
+  lightStaminaCost: 1
   chargedDamagePercent: 100
   fullChargeDamageMultiplier: 2
-  lightStaminaCost: 1
   chargeThresholdCentiseconds: 20
   fullChargeCentiseconds: 40
   chargeRaiseCentiseconds: 5
@@ -28,6 +33,7 @@ MonoBehaviour:
   attackShape: 2
   meleeSwingAnimation: {fileID: 7400000, guid: e0375d990ac3453fa02e95c9824da3f5, type: 2}
   chargedSwingAnimation: {fileID: 7400000, guid: 2c9565ed24c841b8b7e10920a9b3de75, type: 2}
+  comboSwingAnimation: {fileID: 0}
   hitboxOffsetXCentimeters: 0
   hitboxOffsetYCentimeters: 20
   hitboxWidthCentimeters: 16
@@ -38,9 +44,11 @@ MonoBehaviour:
   chargedHitStartPercent: 42
   chargedHitEndPercent: 60
   chargedHitWindows:
-  - {startPercent: 40, endPercent: 46}
-  - {startPercent: 50, endPercent: 56}
-  statScaling:
-  - stat: 2
-    damagePerEightStatPoints: 3
-  tier: 2
+  - startPercent: 40
+    endPercent: 46
+  - startPercent: 50
+    endPercent: 56
+  trailColor: {r: 1, g: 1, b: 1, a: 0.3}
+  trailWidth: 0.07
+  hitEffect: {fileID: 7824873828548351874, guid: 01ab5474843f465bb813472159338b70, type: 3}
+  flipOnBackswing: 0
