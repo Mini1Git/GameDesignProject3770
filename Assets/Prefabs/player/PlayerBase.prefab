@@ -261,7 +261,7 @@ MonoBehaviour:
   isDashing: 0
   canAct: 1
   regenHealth: 0
-  healthRegenAmount: 0.067
+  healthRegenPercent: 3
   newCamControls: 1
 --- !u!50 &8902339828357040930
 Rigidbody2D:
