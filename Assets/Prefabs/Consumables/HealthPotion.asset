@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: def683335ad147b0a35aa916e1a76283, type: 3}
-  m_Name: ManaPotion
+  m_Name: HealthPotion
   m_EditorClassIdentifier: Assembly-CSharp::consumableData
-  itemName: Mana Potion
+  itemName: Health Potion
   type: 1
-  icon: {fileID: -2174827668884051896, guid: 838c9f7df2da7dd4e86c87589e1afcf2, type: 3}
-  description: A restorative draught for recovering spent mana.
-  resource: 1
+  icon: {fileID: -728488644960612398, guid: ffb43e96812dd704da686c7f458afebd, type: 3}
+  description: A healing draught for tending wounds after a fight.
+  resource: 0
   maxStack: 5
   restoreAmount: 0
-  restoreMaxFraction: 0.4
+  restoreMaxFraction: 0.35

@@ -21,11 +21,13 @@ public class inventoryUI : MonoBehaviour
     public inventory playerInventory;
     public GameObject panel;
     public Image dragIcon;
+    public GameObject quickItemHUD;
     [Header("Inventory skin")]
     public Sprite windowSprite;
     public Sprite buttonSprite;
     public Sprite slotSprite;
     public Sprite selectionSprite;
+    public Sprite quickItemSprite;
     [SerializeField, HideInInspector] Image informationFrame;
     [SerializeField, HideInInspector] Image selectionFrame;
     [Header("Shared information area")]
@@ -61,7 +63,7 @@ public class inventoryUI : MonoBehaviour
     inventorySlot selectedSlot;
     skillButton selectedSkill;
     Stats selectedStat;
-    enum Selection { None, Item, Stat, Skill }
+    enum Selection { None, Item, Stat, Skill, QuickItem }
     Selection selection;
     player playerController;
     LevelingSystem leveling;
@@ -89,6 +91,8 @@ public class inventoryUI : MonoBehaviour
         foreach (inventorySlot slot in GetComponentsInChildren<inventorySlot>(true))
             if (slot.background != null) assign(slot.background, slotSprite);
         if (selectionFrame != null) assign(selectionFrame, selectionSprite);
+        foreach (quickItemSlot slot in GetComponentsInChildren<quickItemSlot>(true))
+            if (slot.frame != null) assign(slot.frame, slot.allowBinding ? slotSprite : quickItemSprite);
     }
     void OnEnable()
     {
@@ -138,6 +142,7 @@ public class inventoryUI : MonoBehaviour
         dragSource = null;
         if (dragIcon != null) dragIcon.gameObject.SetActive(false);
         panel.SetActive(open);
+        if (quickItemHUD != null) quickItemHUD.SetActive(!open);
         playerController.canAct = !open;
         if (open)
         {
@@ -199,6 +204,17 @@ public class inventoryUI : MonoBehaviour
     }
     public void selectStat(Stats stat) { selectedStat = stat; Inspect(Selection.Stat); }
     public void selectSkill(skillButton skill) { selectedSkill = skill; Inspect(Selection.Skill); }
+    public void selectQuickItem() { Inspect(Selection.QuickItem); }
+    public void bindQuickItem()
+    {
+        if (!isOpen || dragSource == null) return;
+        if (playerInventory.SetQuickItem(playerInventory.getItem(dragSource.group, dragSource.index)))
+        {
+            selectQuickItem();
+            ShowStatus("Quick item equipped. Press Q to use.");
+        }
+        else ShowStatus("Only consumables can be assigned here.");
+    }
     void Inspect(Selection target)
     {
         selection = target;
@@ -237,6 +253,19 @@ public class inventoryUI : MonoBehaviour
             else if (item is weaponData) SetAction(selectedSlot.group == slotGroup.quick ? "Select carried weapon" : "Equip in active weapon slot", selectedSlot.group != slotGroup.quick || selectedSlot.index != playerInventory.activeQuickSlot);
             else if (item is spell_SO) SetAction(selectedSlot.group == slotGroup.spell ? "Select equipped spell" : "Equip in active spell slot", selectedSlot.group != slotGroup.spell || selectedSlot.index != playerInventory.activeSpellSlot);
         }
+        else if (selection == Selection.QuickItem)
+        {
+            consumableData item = playerInventory.quickUseItem;
+            informationTitle.text = item == null ? "Quick Item" : item.itemName;
+            if (item == null)
+            {
+                informationBody.text = "Drag a consumable here. Press Q during gameplay to use one.";
+                return;
+            }
+            if (informationIcon != null) { informationIcon.sprite = item.icon; informationIcon.enabled = item.icon != null; }
+            informationBody.text = DescribeItem(item);
+            SetAction("Use one", playerInventory.GetQuickItemQuantity() > 0);
+        }
         else if (selection == Selection.Stat && leveling != null)
         {
             informationTitle.text = selectedStat.ToString();
@@ -257,7 +286,7 @@ public class inventoryUI : MonoBehaviour
                 if (actual < requirement.Value) meets = false;
             }
             if (skill.requiredStats.Count == 0) text.AppendLine("None");
-            text.Append(learned ? "\nAlready learned." : "\nCost: 1 skill point.");
+            text.Append(learned ? "\nStatus: Learned" : "\nCost: 1 SP");
             informationBody.text = text.ToString();
             SetAction(learned ? "Learned" : "Learn skill", !learned && meets && skillSystem.availableSkillPoints > 0);
         }
@@ -275,19 +304,22 @@ public class inventoryUI : MonoBehaviour
         if (item is weaponData weapon)
         {
             float basis = Mathf.Max(1, weapon.baseDamage), bonus = weapon.GetDamage(leveling) - basis;
-            text.AppendLine($"T{weapon.tier}  |  {weapon.attackShape}");
-            string attackDescription = weapon.attackShape switch
+            int light = weapon.GetLightDamage(leveling);
+            int charged = Mathf.Max(1, Mathf.RoundToInt(light * Mathf.Max(1f, weapon.chargedDamageMultiplier) * Mathf.Max(1, weapon.fullChargeDamageMultiplier)));
+            int hits = Mathf.Max(1, weapon.chargedHitWindows?.Length ?? 0);
+            string chargedPerHit = (charged / hits).ToString();
+            if (charged % hits != 0)
             {
-                AttackShape.Circle => "Strikes targets within a circle around the impact point.",
-                AttackShape.Thrust => "Strikes forward along the path of the weapon.",
-                _ => "Hits targets along the arc of the swing."
-            };
-            text.AppendLine(string.IsNullOrWhiteSpace(item.description) ? attackDescription : item.description);
-            text.AppendLine($"\nLIGHT DAMAGE\nBase: {basis:0.##}\nCharacter bonus: +{bonus:0.##}\nFinal: {weapon.GetLightDamage(leveling)}");
-            text.AppendLine("Final damage uses the same rounding as combat.");
-            int charged = Mathf.Max(1, Mathf.RoundToInt(weapon.GetLightDamage(leveling) * Mathf.Max(1f, weapon.chargedDamageMultiplier) * Mathf.Max(1, weapon.fullChargeDamageMultiplier)));
-            text.AppendLine($"\nFull-charge damage per hit: {charged}\nAttack speed multiplier: {weapon.attackSpeed:0.##}x\nLight stamina cost: {weapon.lightStaminaCost}\nFull-charge total stamina: {weapon.staminaCost}\nFull-charge time: {weapon.fullChargeDuration:0.##} s");
-            if (weapon.chargedHitWindows != null && weapon.chargedHitWindows.Length > 1) text.AppendLine($"Heavy attack hit windows: {weapon.chargedHitWindows.Length}");
+                var hitDamage = new string[hits];
+                for (int i = 0; i < hits; i++)
+                    hitDamage[i] = (charged / hits + (i < charged % hits ? 1 : 0)).ToString();
+                chargedPerHit = string.Join(" / ", hitDamage);
+            }
+            text.AppendLine($"T{weapon.tier} · {weapon.attackShape}");
+            text.AppendLine($"\nDMG: {basis:0.##}\nBonus: +{bonus:0.##}\nFinal DMG: {light}");
+            text.AppendLine($"\nCharged DMG: {chargedPerHit}");
+            if (hits > 1) text.AppendLine($"Hits: {hits}");
+            text.AppendLine($"ATK Speed: {weapon.attackSpeed:0.##}x\nStamina: {weapon.lightStaminaCost}\nCharge Stamina: {weapon.staminaCost}\nCharge Time: {weapon.fullChargeDuration:0.##}s");
         }
         else if (item is spell_SO spell)
         {
@@ -299,7 +331,10 @@ public class inventoryUI : MonoBehaviour
         {
             text.AppendLine("Consumable");
             text.AppendLine(item.description);
-            text.AppendLine($"\nRestores {consumable.restoreAmount:0.##} + {consumable.restoreMaxFraction * 100:0.##}% of maximum {consumable.resource}.\nQuantity: {playerInventory.GetQuantity(selectedSlot.group, selectedSlot.index)} / {consumable.MaxStack}\nUsed immediately. Not consumed when the resource is full.");
+            string quantity = selection == Selection.QuickItem
+                ? playerInventory.GetQuickItemQuantity().ToString()
+                : $"{playerInventory.GetQuantity(selectedSlot.group, selectedSlot.index)} / {consumable.MaxStack}";
+            text.AppendLine($"\nRestores {consumable.restoreAmount:0.##} + {consumable.restoreMaxFraction * 100:0.##}% of maximum {consumable.resource}.\nQuantity: {quantity}\nUsed immediately. Not consumed when the resource is full.");
         }
         else text.Append(item.description);
         return text.ToString();
@@ -309,23 +344,55 @@ public class inventoryUI : MonoBehaviour
         string effect;
         switch (stat)
         {
-            case Stats.Strength: effect = "Increases melee weapon damage with diminishing returns. Weapon details separate base damage, character bonus and final damage."; break;
-            case Stats.Vitality: effect = $"Increases maximum health.\nCurrent maximum: {playerController.maxHealth:0.##}\nHealth per added point: {playerController.healthGrowthRate:0.##}"; break;
-            case Stats.Agility: effect = "Increases movement speed with diminishing returns up to the movement bonus cap. It does not increase the current weapon attack speed multiplier."; break;
-            case Stats.Magic: effect = $"Increases maximum mana.\nCurrent maximum: {playerController.maxMana:0.##}\nMana per added point: {playerController.manaGrowthRate:0.##}\nIt does not directly increase current spell damage."; break;
-            default: effect = $"Increases maximum stamina, allowing more attacks, sprinting and dashes before resting.\nCurrent maximum: {playerController.maxStamina:0.##}\nStamina per added point: {playerController.staminaGrowthRate:0.##}\nStamina recovery speed is controlled separately."; break;
+            case Stats.Strength: effect = "More melee damage."; break;
+            case Stats.Vitality: effect = "More max health."; break;
+            case Stats.Agility: effect = "Move faster."; break;
+            case Stats.Magic: effect = "More max mana."; break;
+            default: effect = "More max stamina."; break;
         }
-        return $"Current value: {leveling.getPlayerStat(stat)}\n\n{effect}\n\nSome skills also require this attribute. Selecting an attribute spends no points; use its + button to increase it.";
+        var text = new StringBuilder(effect);
+        text.Append($"\n\nValue: {leveling.getPlayerStat(stat)}");
+        switch (stat)
+        {
+            case Stats.Strength:
+                if (playerInventory.getActiveQuickItem() is weaponData weapon)
+                {
+                    float bonus = weapon.GetDamage(leveling) - Mathf.Max(1, weapon.baseDamage);
+                    text.Append($"\nWeapon: {weapon.itemName}\nBonus DMG: +{bonus:0.##}\nMelee DMG: {weapon.GetLightDamage(leveling)}");
+                }
+                else text.Append("\nWeapon: None");
+                break;
+            case Stats.Vitality:
+                text.Append($"\nMax HP: {playerController.maxHealth:0.##}\nHP / Point: +{playerController.healthGrowthRate:0.##}");
+                break;
+            case Stats.Agility:
+                text.Append($"\nMove Speed: {playerController.CurrentSpeed:0.##} u/s");
+                break;
+            case Stats.Magic:
+                text.Append($"\nMax Mana: {playerController.maxMana:0.##}\nMana / Point: +{playerController.manaGrowthRate:0.##}");
+                break;
+            case Stats.Endurance:
+                text.Append($"\nMax Stamina: {playerController.maxStamina:0.##}\nStamina / Point: +{playerController.staminaGrowthRate:0.##}");
+                break;
+        }
+        return text.ToString();
     }
     string SkillDescription(skill_SO skill)
     {
         switch (skill.name.ToLowerInvariant())
         {
-            case "dash": return "Unlocks the existing dash action (Space). Dashing consumes stamina.";
-            case "sprint": return "Unlocks the existing sprint action (Shift). Sprinting consumes stamina.";
-            case "hpregen": return $"Enables passive health regeneration at {playerController.healthRegenAmount:0.###} health per second.";
-            case "manaregen": return "Improves the existing passive mana regeneration rate.";
-            case "staminaregen": return "Improves stamina regeneration. Existing recovery delays and attack restrictions still apply.";
+            case "dash":
+                return $"Dash forward.\n\nKey: Space\nDistance: {playerController.dashDistance:0.##} u\nDuration: {playerController.dashDuration:0.##}s\nStamina: {playerController.dashStaminaCost}";
+            case "sprint":
+                return $"Run faster.\n\nKey: Shift\nSpeed: {playerController.sprintMultiplier:0.##}x\nStamina: {playerController.sprintStaminaCost:0.##}/s";
+            case "hpregen":
+                return $"Restore health over time.\n\nHP Regen: {playerController.healthRegenAmount:0.###}/s";
+            case "manaregen":
+                Mana_System mana = Mana_System.Instance;
+                return mana == null ? "Recover mana faster." : $"Recover mana faster.\n\nBase Regen: {mana.manaRegenRate:0.###}/s\nSkill Regen: {mana.manaRegenRate * mana.manaRegenMult:0.###}/s";
+            case "staminaregen":
+                Stamina_System stamina = Stamina_System.Instance;
+                return stamina == null ? "Recover stamina faster." : $"Recover stamina faster.\n\nBase Regen: {stamina.staminaRegenRate:0.###}/s\nSkill Regen: {stamina.staminaRegenRate * stamina.staminaRegenMult:0.###}/s\nRegen Delay: {stamina.regenDelay:0.##}s";
             default: return skill.skillName;
         }
     }
@@ -333,6 +400,12 @@ public class inventoryUI : MonoBehaviour
     {
         if (!isOpen) return;
         if (selection == Selection.Skill && selectedSkill != null) { selectedSkill.skillCheck(); return; }
+        if (selection == Selection.QuickItem)
+        {
+            bool used = playerInventory.UseQuickItem();
+            ShowStatus(used ? "Consumed one item." : "No resource restored; item was not consumed.");
+            return;
+        }
         if (selection != Selection.Item || selectedSlot == null) return;
         itemData item = playerInventory.getItem(selectedSlot.group, selectedSlot.index);
         if (item is consumableData)

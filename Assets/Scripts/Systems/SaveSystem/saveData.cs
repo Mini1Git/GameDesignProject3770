@@ -13,6 +13,7 @@ public class saveData
     public string[] spellSlots;
     public int activeQuickSlot;
     public int activeSpellSlot;
+    public string quickUseItem;
 
     public int level;
     public int xp;
