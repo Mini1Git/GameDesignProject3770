@@ -1,17 +1,15 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public enum slotGroup
-{
-    inventory,
-    quick,
-    spell
-}
+// Append new groups to preserve existing prefab group indices.
+public enum slotGroup { inventory, quick, spell, weapon }
 
 public class inventory : MonoBehaviour
 {
     public itemData[] inventorySlots = new itemData[12];
+    public int[] inventoryQuantities = new int[12];
+    public itemData[] weaponSlots = new itemData[12];
     public itemData[] quickSlots = new itemData[4];
     public itemData[] spellSlots = new itemData[3];
     public int activeQuickSlot;
@@ -19,165 +17,187 @@ public class inventory : MonoBehaviour
     public SpriteRenderer mainHandRenderer;
     public itemPickup pickupPrefab;
     public float dropDistance = 0.6f;
-
     public event Action onChanged;
-
     PlayerInput playerInput;
-    InputAction cycleQuickSlot;
-    InputAction cycleSpell;
     player playerScript;
 
-    private void Awake()
+    void Awake()
     {
         playerInput = new PlayerInput();
         playerScript = GetComponent<player>();
+        NormalizeStorage();
     }
-
-    private void OnEnable()
+    void OnEnable()
     {
+        playerInput.PlayerGame.cycleQuickSlot.performed += onCycleQuickSlot;
+        playerInput.PlayerGame.cycleSpell.performed += onCycleSpell;
         playerInput.Enable();
-        cycleQuickSlot = playerInput.PlayerGame.cycleQuickSlot;
-        cycleSpell = playerInput.PlayerGame.cycleSpell;
-
-        cycleQuickSlot.performed += onCycleQuickSlot;
-        cycleSpell.performed += onCycleSpell;
     }
-
-    private void OnDisable()
+    void OnDisable()
     {
-        cycleQuickSlot.performed -= onCycleQuickSlot;
-        cycleSpell.performed -= onCycleSpell;
+        playerInput.PlayerGame.cycleQuickSlot.performed -= onCycleQuickSlot;
+        playerInput.PlayerGame.cycleSpell.performed -= onCycleSpell;
         playerInput.Disable();
     }
-
-    void Start()
-    {
-        updateMainHand();
-        updateActiveSpell();
-    }
+    void OnDestroy() { playerInput?.Dispose(); }
+    void Start() { NotifyChanged(); }
 
     public itemData[] getSlots(slotGroup group)
     {
-        if (group == slotGroup.quick) return quickSlots;
-        if (group == slotGroup.spell) return spellSlots;
-        return inventorySlots;
+        switch (group)
+        {
+            case slotGroup.quick: return quickSlots;
+            case slotGroup.spell: return spellSlots;
+            case slotGroup.weapon: return weaponSlots;
+            default: return inventorySlots;
+        }
     }
-
     public itemData getItem(slotGroup group, int index)
     {
-        return getSlots(group)[index];
+        itemData[] slots = getSlots(group);
+        return index >= 0 && index < slots.Length ? slots[index] : null;
     }
-
-    public itemData getActiveQuickItem()
+    public int GetQuantity(slotGroup group, int index)
     {
-        return quickSlots[activeQuickSlot];
+        if (getItem(group, index) == null) return 0;
+        return group == slotGroup.inventory ? inventoryQuantities[index] : 1;
     }
-
-    public itemData getActiveSpell()
-    {
-        return spellSlots[activeSpellSlot];
-    }
-
+    public itemData getActiveQuickItem() { return getItem(slotGroup.quick, activeQuickSlot); }
+    public itemData getActiveSpell() { return getItem(slotGroup.spell, activeSpellSlot); }
     public bool canPlace(slotGroup group, itemData item)
     {
-        if (item == null || group == slotGroup.inventory) return true;
-        return (group == slotGroup.spell) == (item.type == itemType.spell);
+        if (item == null) return true;
+        if (group == slotGroup.quick || group == slotGroup.weapon) return item is weaponData;
+        if (group == slotGroup.spell) return item is spell_SO;
+        return !(item is weaponData);
     }
-
+    bool ValidIndex(slotGroup group, int index) { return index >= 0 && index < getSlots(group).Length; }
     public bool canMove(slotGroup fromGroup, int fromIndex, slotGroup toGroup, int toIndex)
     {
-        return canPlace(toGroup, getItem(fromGroup, fromIndex)) && canPlace(fromGroup, getItem(toGroup, toIndex));
+        return ValidIndex(fromGroup, fromIndex) && ValidIndex(toGroup, toIndex)
+            && canPlace(toGroup, getItem(fromGroup, fromIndex)) && canPlace(fromGroup, getItem(toGroup, toIndex));
     }
 
-    public bool addItem(itemData item)
+    // Atomic pickup: the world pickup remains if the full amount cannot fit.
+    public bool addItem(itemData item, int amount = 1)
     {
-        // spells go in a free spell slot first so you can cast them right away
-        if (item != null && item.type == itemType.spell)
+        if (item == null || amount <= 0) return false;
+        slotGroup group = item is weaponData ? slotGroup.weapon : slotGroup.inventory;
+        itemData[] slots = getSlots(group);
+        long capacity = 0;
+        for (int i = 0; i < slots.Length; i++)
+            if (slots[i] == null) capacity += item.MaxStack;
+            else if (slots[i] == item) capacity += item.MaxStack - GetQuantity(group, i);
+        if (item is spell_SO) foreach (itemData spell in spellSlots) if (spell == null) capacity++;
+        if (capacity < amount) return false;
+        if (item is spell_SO)
+            for (int i = 0; i < spellSlots.Length && amount > 0; i++)
+                if (spellSlots[i] == null) { spellSlots[i] = item; amount--; }
+        for (int i = 0; i < slots.Length && amount > 0; i++)
         {
-            for (int i = 0; i < spellSlots.Length; i++)
-            {
-                if (spellSlots[i] == null)
-                {
-                    spellSlots[i] = item;
-                    updateActiveSpell();
-                    onChanged?.Invoke();
-                    return true;
-                }
-            }
+            if (slots[i] != item || item.MaxStack == 1) continue;
+            int added = Mathf.Min(amount, item.MaxStack - GetQuantity(group, i));
+            inventoryQuantities[i] += added;
+            amount -= added;
         }
-
-        for (int i = 0; i < inventorySlots.Length; i++)
+        for (int i = 0; i < slots.Length && amount > 0; i++)
         {
-            if (inventorySlots[i] == null)
-            {
-                inventorySlots[i] = item;
-                onChanged?.Invoke();
-                return true;
-            }
+            if (slots[i] != null) continue;
+            int added = Mathf.Min(amount, item.MaxStack);
+            slots[i] = item;
+            if (group == slotGroup.inventory) inventoryQuantities[i] = added;
+            amount -= added;
         }
-        return false;
+        NotifyChanged();
+        return true;
     }
-
     public void moveItem(slotGroup fromGroup, int fromIndex, slotGroup toGroup, int toIndex)
     {
-        if (fromGroup == toGroup && fromIndex == toIndex) return;
-        if (!canMove(fromGroup, fromIndex, toGroup, toIndex)) return;
-
-        itemData[] from = getSlots(fromGroup);
-        itemData[] to = getSlots(toGroup);
+        if (fromGroup == toGroup && fromIndex == toIndex || !canMove(fromGroup, fromIndex, toGroup, toIndex)) return;
+        itemData[] from = getSlots(fromGroup), to = getSlots(toGroup);
         itemData moving = from[fromIndex];
-        from[fromIndex] = to[toIndex];
-        to[toIndex] = moving;
-
-        updateMainHand();
-        updateActiveSpell();
-        onChanged?.Invoke();
+        if (moving == null) return;
+        if (fromGroup == slotGroup.inventory && toGroup == slotGroup.inventory && moving == to[toIndex] && moving.MaxStack > 1)
+        {
+            int transfer = Mathf.Min(inventoryQuantities[fromIndex], moving.MaxStack - inventoryQuantities[toIndex]);
+            inventoryQuantities[fromIndex] -= transfer;
+            inventoryQuantities[toIndex] += transfer;
+            if (inventoryQuantities[fromIndex] == 0) from[fromIndex] = null;
+        }
+        else
+        {
+            int fromCount = GetQuantity(fromGroup, fromIndex), toCount = GetQuantity(toGroup, toIndex);
+            from[fromIndex] = to[toIndex];
+            to[toIndex] = moving;
+            if (fromGroup == slotGroup.inventory) inventoryQuantities[fromIndex] = toCount;
+            if (toGroup == slotGroup.inventory) inventoryQuantities[toIndex] = fromCount;
+        }
+        NotifyChanged();
     }
-
+    public bool UseItem(slotGroup group, int index)
+    {
+        consumableData item = getItem(group, index) as consumableData;
+        if (group != slotGroup.inventory || item == null || !item.TryUse(playerScript)) return false;
+        if (--inventoryQuantities[index] <= 0) { inventorySlots[index] = null; inventoryQuantities[index] = 0; }
+        NotifyChanged();
+        return true;
+    }
     public void dropItem(slotGroup group, int index)
     {
-        itemData[] slots = getSlots(group);
-        itemData item = slots[index];
-        if (item == null) return;
-
-        slots[index] = null;
-
-        Vector3 dropPosition = transform.position + transform.right * dropDistance;
-        itemPickup pickup = Instantiate(pickupPrefab, dropPosition, Quaternion.identity);
+        itemData item = getItem(group, index);
+        if (item == null || pickupPrefab == null) return;
+        itemPickup pickup = Instantiate(pickupPrefab, transform.position + transform.right * dropDistance, Quaternion.identity);
         pickup.item = item;
+        pickup.quantity = GetQuantity(group, index);
         pickup.pickupDelay = 1;
-
-        updateMainHand();
-        updateActiveSpell();
-        onChanged?.Invoke();
+        getSlots(group)[index] = null;
+        if (group == slotGroup.inventory) inventoryQuantities[index] = 0;
+        NotifyChanged();
     }
 
-    public void cycleQuickSlots(int direction)
+    // Migrate legacy mixed inventories without discarding a weapon.
+    public void NormalizeStorage()
     {
-        activeQuickSlot = nextFilledSlot(quickSlots, activeQuickSlot, direction);
-        updateMainHand();
-        onChanged?.Invoke();
+        if (inventoryQuantities == null) inventoryQuantities = new int[inventorySlots.Length];
+        Array.Resize(ref inventoryQuantities, inventorySlots.Length);
+        int legacyWeapons = 0, emptyWeapons = 0;
+        foreach (itemData item in inventorySlots) if (item is weaponData) legacyWeapons++;
+        foreach (itemData item in weaponSlots) if (item == null) emptyWeapons++;
+        if (legacyWeapons > emptyWeapons) Array.Resize(ref weaponSlots, weaponSlots.Length + legacyWeapons - emptyWeapons);
+        for (int i = 0; i < inventorySlots.Length; i++)
+        {
+            itemData item = inventorySlots[i];
+            if (item is weaponData)
+            {
+                weaponSlots[Array.IndexOf(weaponSlots, null)] = item;
+                inventorySlots[i] = null;
+            }
+            inventoryQuantities[i] = inventorySlots[i] == null ? 0 : Mathf.Clamp(inventoryQuantities[i], 1, item.MaxStack);
+        }
+        activeQuickSlot = Mathf.Clamp(activeQuickSlot, 0, quickSlots.Length - 1);
+        activeSpellSlot = Mathf.Clamp(activeSpellSlot, 0, spellSlots.Length - 1);
     }
-
-    public void cycleSpellSlots(int direction)
+    public void NotifyChanged()
     {
-        activeSpellSlot = nextFilledSlot(spellSlots, activeSpellSlot, direction);
-        updateActiveSpell();
+        itemData item = getActiveQuickItem();
+        if (mainHandRenderer != null)
+        {
+            mainHandRenderer.enabled = item != null;
+            if (item != null) mainHandRenderer.sprite = item.icon;
+        }
+        if (getActiveSpell() == null) activeSpellSlot = nextFilledSlot(spellSlots, activeSpellSlot, 1);
+        if (playerScript != null) playerScript.activeSpell = getActiveSpell() as spell_SO;
         onChanged?.Invoke();
     }
-
+    public void cycleQuickSlots(int direction) { activeQuickSlot = nextFilledSlot(quickSlots, activeQuickSlot, direction); NotifyChanged(); }
+    public void cycleSpellSlots(int direction) { activeSpellSlot = nextFilledSlot(spellSlots, activeSpellSlot, direction); NotifyChanged(); }
     void onCycleQuickSlot(InputAction.CallbackContext ctx)
     {
+        if (playerScript == null || !playerScript.canAct) return;
         float scroll = ctx.ReadValue<float>();
-        if (scroll == 0) return;
-        cycleQuickSlots(scroll < 0 ? 1 : -1);
+        if (scroll != 0) cycleQuickSlots(scroll < 0 ? 1 : -1);
     }
-
-    void onCycleSpell(InputAction.CallbackContext ctx)
-    {
-        cycleSpellSlots(1);
-    }
-
+    void onCycleSpell(InputAction.CallbackContext ctx) { if (playerScript != null && playerScript.canAct) cycleSpellSlots(1); }
     int nextFilledSlot(itemData[] slots, int current, int direction)
     {
         for (int i = 1; i <= slots.Length; i++)
@@ -186,24 +206,5 @@ public class inventory : MonoBehaviour
             if (slots[index] != null) return index;
         }
         return current;
-    }
-
-    void updateMainHand()
-    {
-        itemData item = getActiveQuickItem();
-        mainHandRenderer.enabled = item != null;
-        if (item != null) mainHandRenderer.sprite = item.icon;
-    }
-
-    void updateActiveSpell()
-    {
-        // if the active spell slot is empty, jump to one that has a spell
-        if (spellSlots[activeSpellSlot] == null)
-        {
-            activeSpellSlot = nextFilledSlot(spellSlots, activeSpellSlot, 1);
-        }
-
-        // this is the spell the player casts with right click
-        playerScript.activeSpell = spellSlots[activeSpellSlot] as spell_SO;
     }
 }

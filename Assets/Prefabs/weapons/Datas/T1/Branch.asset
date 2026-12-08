@@ -41,3 +41,4 @@ MonoBehaviour:
   statScaling:
   - stat: 2
     damagePerEightStatPoints: 1
+  tier: 1

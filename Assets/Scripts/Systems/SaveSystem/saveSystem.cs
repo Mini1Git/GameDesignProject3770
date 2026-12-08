@@ -42,6 +42,8 @@ public static class saveSystem
 
         inventory playerInventory = playerObject.GetComponent<inventory>();
         data.inventorySlots = getItemNames(playerInventory.inventorySlots);
+        data.weaponSlots = getItemNames(playerInventory.weaponSlots);
+        data.inventoryQuantities = (int[])playerInventory.inventoryQuantities.Clone();
         data.quickSlots = getItemNames(playerInventory.quickSlots);
         data.spellSlots = getItemNames(playerInventory.spellSlots);
         data.activeQuickSlot = playerInventory.activeQuickSlot;
@@ -83,10 +85,14 @@ public static class saveSystem
 
         inventory playerInventory = playerObject.GetComponent<inventory>();
         loadItems(data.inventorySlots, playerInventory.inventorySlots, database);
+        System.Array.Resize(ref playerInventory.weaponSlots, Mathf.Max(playerInventory.weaponSlots.Length, data.weaponSlots?.Length ?? 0));
+        loadItems(data.weaponSlots, playerInventory.weaponSlots, database);
+        playerInventory.inventoryQuantities = data.inventoryQuantities ?? new int[playerInventory.inventorySlots.Length];
         loadItems(data.quickSlots, playerInventory.quickSlots, database);
         loadItems(data.spellSlots, playerInventory.spellSlots, database);
         playerInventory.activeQuickSlot = data.activeQuickSlot;
         playerInventory.activeSpellSlot = data.activeSpellSlot;
+        playerInventory.NormalizeStorage();
 
         LevelingSystem leveling = LevelingSystem.Instance;
         leveling.currentLevel = data.level;
@@ -121,6 +127,7 @@ public static class saveSystem
         playerScript.health = playerScript.maxHealth;
         playerScript.mana = playerScript.maxMana;
         playerScript.stamina = playerScript.maxStamina;
+        playerInventory.NotifyChanged();
     }
 
     static string[] getItemNames(itemData[] slots)
@@ -135,6 +142,8 @@ public static class saveSystem
 
     static void loadItems(string[] names, itemData[] slots, saveDatabase database)
     {
+        System.Array.Clear(slots, 0, slots.Length);
+        if (names == null) return;
         for (int i = 0; i < slots.Length && i < names.Length; i++)
         {
             if (names[i] == "")
