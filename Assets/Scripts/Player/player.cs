@@ -378,6 +378,7 @@ public class player : MonoBehaviour
     /// <param name="dmg">How much damage to take.</param>
     public void takeDmg(int dmg)
     {
+        Debug.Log(dmg);
         if (isDead) return; // already dying, the scene is about to reload
         health -= dmg;
         if (health <= 0)
