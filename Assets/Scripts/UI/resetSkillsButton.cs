@@ -26,7 +26,7 @@ public class resetSkillsButton : MonoBehaviour
             leveling.availableStatPoints += leveling.playerStats[stat] - 1;
             leveling.playerStats[stat] = 1;
         }
-        displayStatPoints.Instance.updateStatUI();
+        leveling.RefreshAfterStatsChange();
     }
 
 }

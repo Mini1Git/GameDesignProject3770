@@ -204,7 +204,7 @@ public class player : MonoBehaviour
     /// </summary>
     void Update()
     {
-        moveDirection = move.ReadValue<Vector2>();
+        moveDirection = canAct ? move.ReadValue<Vector2>() : Vector2.zero;
 
         if (newCamControls && Mouse.current != null)
         {
@@ -431,7 +431,7 @@ public class player : MonoBehaviour
     /// <param name="ctx">Input action context.</param>
     public void heldSprint(InputAction.CallbackContext ctx)
     {
-        isSprinting = true;
+        if (canAct) isSprinting = true;
     }
 
     /// <summary>Input handler for releasing the sprint button. Stops sprinting.</summary>

@@ -127,7 +127,7 @@ public class PlayerMeleeAttack : MonoBehaviour
 
         normalAttack = !charged;
         // stamina was drained while charging, so the charge progress sets the damage
-        float damage = Mathf.Max(1, Mathf.RoundToInt(attackWeapon.GetDamage(LevelingSystem.Instance)));
+        float damage = attackWeapon.GetLightDamage(LevelingSystem.Instance);
         if (!normalAttack)
             damage *= Mathf.Max(1f, attackWeapon.chargedDamageMultiplier)
                 * Mathf.Lerp(1f, Mathf.Max(1f, attackWeapon.fullChargeDamageMultiplier), chargeProgress);

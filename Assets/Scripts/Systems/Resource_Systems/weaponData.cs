@@ -26,6 +26,7 @@ public struct ChargedHitWindow
 [CreateAssetMenu(fileName = "newWeapon", menuName = "Inventory/Weapon")]
 public class weaponData : itemData
 {
+    [Min(1)] public int tier = 1;
     [Header("Damage and Speed")]
     [Min(1)] public int baseDamage = 2;
     [Tooltip("Animation playback multiplier for both light and charged attacks.")]
@@ -92,6 +93,12 @@ public class weaponData : itemData
             damage += strengthScale * (Mathf.Pow(strength, exponent) - 1f);
         }
         return damage;
+    }
+
+    // Both combat and the inventory use the same rounding rule.
+    public int GetLightDamage(LevelingSystem stats)
+    {
+        return Mathf.Max(1, Mathf.RoundToInt(GetDamage(stats)));
     }
 
     private void OnEnable()

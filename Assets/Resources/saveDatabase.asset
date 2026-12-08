@@ -28,6 +28,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d822875a38af1244ab7cbcae488bece1, type: 2}
   - {fileID: 11400000, guid: f026cb3ce7ff43499c70853e3fea85ad, type: 2}
   - {fileID: 11400000, guid: 6d492b7ec27340f8959e965a178d9729, type: 2}
+  - {fileID: 11400000, guid: d5963a3dc26d4934a87e9d1eec28a608, type: 2}
+  - {fileID: 11400000, guid: 17f80937a2054d969a8f6c3d3b8fa553, type: 2}
   skills:
   - {fileID: 11400000, guid: 9e85e0c071a01b748ab24baa5b86b377, type: 2}
   - {fileID: 11400000, guid: 4d66949002ecddf4988e5f85afe7b55c, type: 2}

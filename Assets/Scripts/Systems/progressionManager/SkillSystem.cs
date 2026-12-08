@@ -4,6 +4,7 @@ using UnityEngine;
 public class SkillSystem : MonoBehaviour
 {
     public static SkillSystem Instance;
+    public event System.Action onChanged;
     public int availableSkillPoints;
 
     [SerializeField]
@@ -29,6 +30,7 @@ public class SkillSystem : MonoBehaviour
     
     public void gainSkillPoint() {
         availableSkillPoints++;
+        onChanged?.Invoke();
     }
     private void Start()
     {
@@ -40,6 +42,7 @@ public class SkillSystem : MonoBehaviour
                                             // stats are higher than the stat reqs, if ALL the stat reqs for the skill is smaller or equal to player stats,
                                             // then unlock the skill.
 
+        if (skill == null) return false;
         if (skillsDictionary.TryGetValue(skill, out var unlock))
         {
             if (unlock)
@@ -48,6 +51,7 @@ public class SkillSystem : MonoBehaviour
             }
         }
         
+        if (availableSkillPoints <= 0) return false;
         foreach (KeyValuePair<Stats, int> requiredStat in skill.requiredStats)
         {
             if (LevelingSystem.Instance.getPlayerStat(requiredStat.Key) >= requiredStat.Value)
@@ -62,6 +66,9 @@ public class SkillSystem : MonoBehaviour
         }
         Debug.Log(availableSkillPoints);
         availableSkillPoints--;
+        skillsDictionary[skill] = true;
+        LevelingSystem.Instance.player.activateSkills();
+        onChanged?.Invoke();
         return true; // means it met all reqs
     }
 }
