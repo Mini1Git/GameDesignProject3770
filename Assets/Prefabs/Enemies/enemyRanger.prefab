@@ -229,8 +229,10 @@ MonoBehaviour:
   deathGrowScale: 1.15
   deathGrowDuration: 0.08
   deathShrinkDuration: 0.25
+  staggerTime: 0.35
+  staggerCooldown: 1
   projectilePrefab: {fileID: 113277854544025868, guid: 10619f1217cabef40b2d9ac140ef0705, type: 3}
-  cooldown: 1
+  cooldown: 2.5
 --- !u!114 &8835024689761123901
 MonoBehaviour:
   m_ObjectHideFlags: 0
