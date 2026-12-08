@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class enemyBase : MonoBehaviour
 {
@@ -15,8 +16,7 @@ public class enemyBase : MonoBehaviour
     private EnemyKnockback knockback;
     private AudioClip hitSound;
     private AudioClip deathSound;
-    private static AudioSource enemySounds;
-    protected bool IsKnockedBack => knockback != null && knockback.IsActive;
+    protected bool IsKnockedBack => (knockback != null && knockback.IsActive) || IsStaggered;
     public float aggroRange = 10f;
     public float turnSpeed = 1f;
 
@@ -27,12 +27,23 @@ public class enemyBase : MonoBehaviour
     [SerializeField, Min(0.01f)] private float deathGrowDuration = 0.08f;
     [SerializeField, Min(0.01f)] private float deathShrinkDuration = 0.25f;
 
+    [Header("Stagger")]
+    public float staggerTime = 0.35f;
+    public float staggerCooldown = 1f;
+    public bool IsStaggered => Time.time < staggerUntil;
+    private float staggerUntil;
+    private float canStaggerAt;
+    private attackEnemy attack;
+    private NavMeshAgent agent;
+
     private SpriteRenderer[] spriteRenderers;
 
     protected virtual void Awake()
     {
         maxHealth = health;
         knockback = GetComponent<EnemyKnockback>();
+        attack = GetComponentInChildren<attackEnemy>();
+        agent = GetComponent<NavMeshAgent>();
         hitSound = Resources.Load<AudioClip>("Audio/SE/Hit");
         deathSound = Resources.Load<AudioClip>("Audio/SE/MonsterDie");
 
@@ -69,6 +80,7 @@ public class enemyBase : MonoBehaviour
     {
         if (dmg <= 0 || health <= 0 || !isActiveAndEnabled) return false;
         health -= dmg;
+        gameFeel.Instance.enemyHurt(gameObject);
         float volume = GetDamageVolume(dmg);
         if (health <= 0)
         {
@@ -77,8 +89,25 @@ public class enemyBase : MonoBehaviour
         else
         {
             PlayEnemySound(hitSound, volume);
+            stagger();
         }
         return true;
+    }
+
+    // stops the enemy and its attack for a moment, the cooldown stops it from being stunned forever
+    void stagger()
+    {
+        if (staggerTime <= 0f || Time.time < canStaggerAt) return;
+        staggerUntil = Time.time + staggerTime;
+        canStaggerAt = staggerUntil + staggerCooldown;
+
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+        if (attack != null) attack.cancelAttack();
     }
 
     void die()
@@ -86,6 +115,7 @@ public class enemyBase : MonoBehaviour
         if (knockback != null) knockback.Cancel();
         LevelingSystem.Instance.gainXP(xpDrop);
         PlayEnemySound(deathSound, 1f);
+        gameFeel.Instance.enemyDied(transform.position);
         StartCoroutine(DeathAnimation());
     }
 
@@ -135,18 +165,11 @@ public class enemyBase : MonoBehaviour
     {
         if (maxHealth <= 0) return 1f;
         float ratio = (float)dmg / maxHealth;
-        return Mathf.Clamp(ratio, 0.05f, 1.5f);
+        return Mathf.Clamp(ratio, 0.4f, 1.5f);
     }
 
     private static void PlayEnemySound(AudioClip clip, float volume)
     {
-        if (clip == null) return;
-        if (enemySounds == null)
-        {
-            // The scene owns this source so a defeated enemy's sound can finish.
-            enemySounds = new GameObject("Enemy Sounds").AddComponent<AudioSource>();
-            enemySounds.playOnAwake = false;
-        }
-        enemySounds.PlayOneShot(clip, volume);
+        gameFeel.Instance.playSound(clip, volume);
     }
 }
