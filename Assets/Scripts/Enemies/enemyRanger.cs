@@ -6,6 +6,7 @@ public class enemyRanger : enemyBase
 {
 
     public GameObject projectilePrefab;
+    [SerializeField] private float facingAngleOffset;
     public float cooldown = 5f;
     float currCooldown;
 
@@ -27,7 +28,7 @@ public class enemyRanger : enemyBase
         {
             // makes enemy face the player
             Vector2 direction = player.transform.position - transform.position;
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + facingAngleOffset;
             Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation,
@@ -39,7 +40,8 @@ public class enemyRanger : enemyBase
             if(currCooldown <= 0)
             {
                 Debug.Log("Spawn Rock");
-                Instantiate(projectilePrefab, transform.position, transform.rotation);
+                Quaternion shotRotation = transform.rotation * Quaternion.Euler(0f, 0f, -facingAngleOffset);
+                Instantiate(projectilePrefab, transform.position, shotRotation);
                 currCooldown = cooldown;
             }
 

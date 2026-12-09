@@ -170,7 +170,8 @@ public class inventory : MonoBehaviour
     {
         itemData item = getItem(group, index);
         if (item == null || pickupPrefab == null) return;
-        itemPickup pickup = Instantiate(pickupPrefab, transform.position + transform.right * dropDistance, Quaternion.identity);
+        Vector3 direction = playerScript != null ? (Vector3)playerScript.AimDirection : transform.right;
+        itemPickup pickup = Instantiate(pickupPrefab, transform.position + direction * dropDistance, Quaternion.identity);
         pickup.item = item;
         pickup.quantity = GetQuantity(group, index);
         pickup.pickupDelay = 1;

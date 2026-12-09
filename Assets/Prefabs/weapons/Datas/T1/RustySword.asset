@@ -29,6 +29,7 @@ MonoBehaviour:
   chargeRaiseCentiseconds: 5
   chargePosePercent: 20
   attackShape: 0
+  gripOffset: {x: 0.025, y: 0.041}
   meleeSwingAnimation: {fileID: 7400000, guid: b411225ad883450cb67941468f078359, type: 2}
   chargedSwingAnimation: {fileID: 7400000, guid: f07b262140734945bb8e6abe3015fbfb, type: 2}
   comboSwingAnimation: {fileID: 7400000, guid: 5eed0c79771a412e805478421a6b3ae0, type: 2}
