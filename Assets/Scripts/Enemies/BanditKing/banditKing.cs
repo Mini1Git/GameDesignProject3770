@@ -35,14 +35,14 @@ public class banditKing : enemyMelee
     [Header("Melee Weapon")]
     [Tooltip("Pivot at his hand holding the sword. It turns during the melee swing and is hidden in knife mode")]
     public Transform weaponPivot;
-    [Tooltip("Sword angle in degrees over one swing (0 = swing starts, 1 = swing ends). 0 = pointing forward, positive = flicked out across the front")]
+    [Tooltip("Sword angle in degrees over one swing (0 = swing starts, 1 = swing ends). 0 = pointing forward, negative = out to the left, positive = across to the right")]
     public AnimationCurve swingAngle = new AnimationCurve(
         new Keyframe(0f, 0f),
-        new Keyframe(0.35f, 0f),   // hold still
-        new Keyframe(0.45f, 50f),  // quick flick out (the hit lands here)
-        new Keyframe(0.65f, 36f),  // then ease back...
-        new Keyframe(0.82f, 23f),
-        new Keyframe(1f, 0f));     // ...to pointing forward again
+        new Keyframe(0.25f, -55f),  // wind up out to the left
+        new Keyframe(0.35f, -55f),  // short hold
+        new Keyframe(0.62f, 50f),   // sweep left -> right across the front (the hit lands during this)
+        new Keyframe(0.8f, 30f),    // then ease back...
+        new Keyframe(1f, 0f));      // ...to pointing forward again
 
     public bool InRangedMode => ranged;
 
