@@ -19,6 +19,7 @@ public class enemyMelee : enemyBase
 
     void FixedUpdate()
     {
+        if (HoldForMonkeyAttack()) return;
         if (!aggroed || player == null || !navAgent.isOnNavMesh) return;
         Vector2 toPlayer = player.transform.position - transform.position;
         if (toPlayer.magnitude > aggroRange)
