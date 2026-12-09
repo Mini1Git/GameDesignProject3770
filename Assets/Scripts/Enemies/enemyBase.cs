@@ -14,6 +14,7 @@ public class enemyBase : MonoBehaviour
     public int maxHealth { get; private set; }
 
     private EnemyKnockback knockback;
+    protected MonkeyBossAttack monkeyAttack;
     private AudioClip hitSound;
     private AudioClip deathSound;
     protected bool IsKnockedBack => (knockback != null && knockback.IsActive) || IsStaggered;
@@ -42,6 +43,7 @@ public class enemyBase : MonoBehaviour
     {
         maxHealth = health;
         knockback = GetComponent<EnemyKnockback>();
+        monkeyAttack = GetComponent<MonkeyBossAttack>();
         attack = GetComponentInChildren<attackEnemy>();
         agent = GetComponent<NavMeshAgent>();
         hitSound = Resources.Load<AudioClip>("Audio/SE/Hit");
@@ -53,6 +55,23 @@ public class enemyBase : MonoBehaviour
     protected void OnDisable()
     {
         if (knockback != null) knockback.Cancel();
+    }
+
+    // Variants with a telegraphed attack own movement while winding up and recovering.
+    protected bool HoldForMonkeyAttack()
+    {
+        if (monkeyAttack == null) return false;
+        if (health <= 0 || player == null) return true;
+        if (IsKnockedBack)
+        {
+            monkeyAttack.Interrupt();
+            return true;
+        }
+        if (!aggroed || !monkeyAttack.Tick(player)) return false;
+        rb.linearVelocity = Vector2.zero;
+        if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+            agent.isStopped = true;
+        return true;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -79,6 +98,7 @@ public class enemyBase : MonoBehaviour
     public bool takeDmg(int dmg)
     {
         if (dmg <= 0 || health <= 0 || !isActiveAndEnabled) return false;
+        if (monkeyAttack != null && monkeyAttack.IsInvincible) return false; // Monkey King changing phase
         health -= dmg;
         gameFeel.Instance.enemyHurt(gameObject);
         float volume = GetDamageVolume(dmg);
