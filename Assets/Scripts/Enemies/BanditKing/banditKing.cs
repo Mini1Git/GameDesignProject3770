@@ -31,6 +31,10 @@ public class banditKing : enemyMelee
     [Header("Visuals")]
     [Tooltip("Shown only while he is in knife mode (e.g. knives in his hand)")]
     public GameObject heldKnives;
+    [Tooltip("Pivot at his hand holding the melee weapon. It turns with the melee swing and is hidden in knife mode")]
+    public Transform weaponPivot;
+    [Tooltip("Swing the weapon the other way round (on = winds up to his right, slashes across the front)")]
+    public bool mirrorSwing = true;
 
     public bool InRangedMode => ranged;
 
@@ -41,6 +45,8 @@ public class banditKing : enemyMelee
     private attackEnemy meleeAttack;
     private attackAreaEnemy meleeArea;
     private Collider2D[] ownColliders;
+    private Quaternion weaponRest;
+    private SpriteRenderer[] weaponSprites;
 
     protected override void Awake()
     {
@@ -51,6 +57,28 @@ public class banditKing : enemyMelee
         ownColliders = GetComponentsInChildren<Collider2D>(true);
         phaseTimer = meleeDuration;
         if (heldKnives != null) heldKnives.SetActive(false);
+        if (weaponPivot != null)
+        {
+            weaponRest = weaponPivot.localRotation;
+            weaponSprites = weaponPivot.GetComponentsInChildren<SpriteRenderer>(true);
+        }
+    }
+
+    // the weapon copies the melee hitbox's swing (attackEnemy turns the Attack object while swinging)
+    void LateUpdate()
+    {
+        if (weaponPivot == null || meleeAttack == null) return;
+        float swing = meleeAttack.transform.localEulerAngles.z;
+        if (swing > 180f) swing -= 360f;
+        if (mirrorSwing) swing = -swing;
+        weaponPivot.localRotation = weaponRest * Quaternion.Euler(0, 0, swing);
+    }
+
+    void showWeapon(bool show)
+    {
+        if (weaponSprites == null) return;
+        foreach (SpriteRenderer r in weaponSprites)
+            if (r != null) r.enabled = show;
     }
 
     protected override void FixedUpdate()
@@ -100,6 +128,7 @@ public class banditKing : enemyMelee
         if (meleeAttack != null) meleeAttack.cancelAttack();
         if (meleeArea != null) meleeArea.enabled = false; // stops the swing from triggering
         if (heldKnives != null) heldKnives.SetActive(true);
+        showWeapon(false); // puts the sword away while throwing
         holdStill();
     }
 
@@ -109,6 +138,7 @@ public class banditKing : enemyMelee
         phaseTimer = meleeDuration;
         if (meleeArea != null) meleeArea.enabled = true;
         if (heldKnives != null) heldKnives.SetActive(false);
+        showWeapon(true);
         if (bossAgent != null && bossAgent.isActiveAndEnabled && bossAgent.isOnNavMesh) bossAgent.isStopped = false;
     }
 
