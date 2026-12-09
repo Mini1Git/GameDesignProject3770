@@ -941,7 +941,6 @@ MonoBehaviour:
   knifeLifetime: 5
   heldKnives: {fileID: 937720104381940817}
   weaponPivot: {fileID: 7695362049977297205}
-  mirrorSwing: 1
 --- !u!114 &8835024689761123901
 MonoBehaviour:
   m_ObjectHideFlags: 0
