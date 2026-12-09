@@ -62,11 +62,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4834842163431593366, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.205
+      value: 0.2025
       objectReference: {fileID: 0}
     - target: {fileID: 4834842163431593366, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.18
+      value: -0.19125
       objectReference: {fileID: 0}
     - target: {fileID: 5992820223309154074, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
       propertyPath: damage
@@ -148,6 +148,14 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 347981250348287413, guid: 52c8971e908094a4a9bb0127666bbeb6, type: 3}
+    - target: {fileID: 5992820223309154074, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
+      propertyPath: gripOffset.x
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992820223309154074, guid: 823ad3afa9f9c0a46a291105c56cefac, type: 3}
+      propertyPath: gripOffset.y
+      value: -0.025
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

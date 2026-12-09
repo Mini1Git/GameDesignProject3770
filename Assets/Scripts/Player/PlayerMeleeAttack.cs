@@ -6,6 +6,15 @@ using UnityEngine;
 public class PlayerMeleeAttack : MonoBehaviour
 {
     [SerializeField] private Animator weaponAnimator;
+    [SerializeField] private Vector2 palmPosition = new Vector2(-0.20f, -0.175f);
+    [Tooltip("How far (world units) clip motion may carry the weapon from the palm outside a strike.")]
+    [SerializeField, Min(0.001f)] private float handRange = 0.05f;
+    [Tooltip("Clip time (0-1) over which full clip motion eases in before and out after each hit window.")]
+    [SerializeField, Range(0f, 0.2f)] private float strikeEase = 0.06f;
+    private Transform heldWeapon;
+    private Vector3 restMotionPosition;
+    private float heldStrike;
+    private float blendFromStrike;
     [Header("Charge Full Cue")]
     [SerializeField, Min(1f)] private float chargeFullPulseScale = 1.2f;
     [SerializeField, Min(0.01f)] private float chargeFullPulseDuration = 0.15f;
@@ -77,6 +86,7 @@ public class PlayerMeleeAttack : MonoBehaviour
     {
         owner = GetComponent<player>();
         items = GetComponent<inventory>();
+        heldWeapon = owner.mainHand != null ? owner.mainHand.transform : null;
         if (weaponAnimator == null && owner.mainHand != null)
             weaponAnimator = owner.mainHand.GetComponent<Animator>();
         if (weaponAnimator != null)
@@ -86,6 +96,7 @@ public class PlayerMeleeAttack : MonoBehaviour
             if (defaultController != null && defaultController.animationClips.Length > 0)
                 defaultSwingClip = defaultController.animationClips[0];
             weaponScale = weaponAnimator.transform.localScale;
+            restMotionPosition = weaponAnimator.transform.localPosition;
         }
 
         chargeFullSound = Resources.Load<AudioClip>(ChargeFullSoundPath);
@@ -103,7 +114,7 @@ public class PlayerMeleeAttack : MonoBehaviour
 
     private void Start()
     {
-        swingTrail = Instantiate(gameFeel.Instance.swingTrail, weaponAnimator.transform);
+        swingTrail = Instantiate(gameFeel.Instance.swingTrail, heldWeapon);
     }
 
     private void OnEnable()
@@ -240,7 +251,8 @@ public class PlayerMeleeAttack : MonoBehaviour
 
         Transform hand = weaponAnimator.transform;
         blendFromPosition = hand.localPosition;
-        blendFromRotation = hand.localRotation;
+        blendFromRotation = heldWeapon.localRotation;
+        blendFromStrike = heldStrike;
 
         // weapons with a combo swing alternate directions and skip the wind up,
         // since the last swing already ended on that side
@@ -261,8 +273,6 @@ public class PlayerMeleeAttack : MonoBehaviour
             return true;
         }
 
-        hand.localPosition = blendFromPosition;
-        hand.localRotation = blendFromRotation;
         blendTimer = comboBlendTime;
         lastProgress = start;
         lastHitWindow = -1;
@@ -271,14 +281,55 @@ public class PlayerMeleeAttack : MonoBehaviour
         return true;
     }
 
-    // eases the weapon from where the last swing ended
-    private void SmoothIntoSwing()
+    // Clips animate the motion driver. The sprite's grip sits on the painted palm, moved by
+    // the clip's offset from rest: kept within handRange, except during a strike (strike = 1)
+    // where the full clip motion plays like the old hand did. Hit queries use this same pose.
+    private void GetHeldPose(Transform motion, weaponData weapon, float strike, out Vector3 position, out Quaternion rotation)
     {
-        blendTimer -= Time.deltaTime;
-        float t = 1f - Mathf.Clamp01(blendTimer / comboBlendTime);
-        Transform hand = weaponAnimator.transform;
-        hand.localPosition = Vector3.Lerp(blendFromPosition, hand.localPosition, t);
-        hand.localRotation = Quaternion.Slerp(blendFromRotation, hand.localRotation, t);
+        Quaternion local = motion.localRotation;
+        Vector3 offset = motion.localPosition;
+        if (blendTimer > 0f && comboBlendTime > 0f)
+        {
+            float t = 1f - Mathf.Clamp01(blendTimer / comboBlendTime);
+            local = Quaternion.Slerp(blendFromRotation, local, t);
+            offset = Vector3.Lerp(blendFromPosition, offset, t);
+            strike = Mathf.Lerp(blendFromStrike, strike, t);
+        }
+        rotation = motion.parent.rotation * local;
+        offset = motion.parent.TransformVector(offset - restMotionPosition);
+        // soft limit: small moves pass through, large ones flatten out near handRange
+        float distance = offset.magnitude;
+        if (distance > 0.0001f)
+        {
+            float held = handRange * (float)System.Math.Tanh(distance / handRange);
+            offset *= Mathf.Lerp(held, distance, Mathf.Clamp01(strike)) / distance;
+        }
+        position = transform.TransformPoint(palmPosition) + offset
+            - rotation * Vector3.Scale(weapon.gripOffset, motion.lossyScale);
+    }
+
+    // 1 inside the current attack's hit windows, easing to 0 over strikeEase around them
+    private float StrikeWeight(float progress)
+    {
+        if (!swinging || attackWeapon == null) return 0f;
+        ChargedHitWindow[] windows = attackWeapon.chargedHitWindows;
+        if (!normalAttack && windows != null && windows.Length > 0)
+        {
+            float weight = 0f;
+            foreach (ChargedHitWindow window in windows)
+                weight = Mathf.Max(weight, WindowWeight(progress, window.startPercent / 100f, window.endPercent / 100f));
+            return weight;
+        }
+        return normalAttack ? WindowWeight(progress, attackWeapon.hitStart, attackWeapon.hitEnd)
+            : WindowWeight(progress, attackWeapon.chargedHitStart, attackWeapon.chargedHitEnd);
+    }
+
+    private float WindowWeight(float progress, float start, float end)
+    {
+        if (progress >= start && progress <= end) return 1f;
+        if (strikeEase <= 0f) return 0f;
+        float gap = progress < start ? start - progress : progress - end;
+        return Mathf.SmoothStep(1f, 0f, gap / strikeEase);
     }
 
     private void Update()
@@ -359,14 +410,14 @@ public class PlayerMeleeAttack : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (blendTimer > 0f) blendTimer = Mathf.Max(0f, blendTimer - Time.deltaTime);
+        UpdateHeldWeapon();
         if (!swinging) return;
         if (!CanAct || !HasSameWeapon || attackStamina == null || !attackStamina.isActiveAndEnabled)
         {
             CancelAttack();
             return;
         }
-        if (blendTimer > 0f) SmoothIntoSwing();
-
         AnimatorStateInfo state = weaponAnimator.GetCurrentAnimatorStateInfo(0);
         // A very slow frame can advance all the way to Idle. Still resolve the crossed window.
         float progress = state.fullPathHash == SwingState ? state.normalizedTime : 1f;
@@ -395,6 +446,23 @@ public class PlayerMeleeAttack : MonoBehaviour
             swinging = false;
             return;
         }
+    }
+
+    private void UpdateHeldWeapon()
+    {
+        if (heldWeapon == null || weaponAnimator == null || heldWeapon == weaponAnimator.transform) return;
+        if (!(items.getActiveQuickItem() is weaponData weapon)) return;
+        Transform motion = weaponAnimator.transform;
+        float progress = 0f;
+        if (swinging)
+        {
+            AnimatorStateInfo state = weaponAnimator.GetCurrentAnimatorStateInfo(0);
+            progress = state.fullPathHash == SwingState ? state.normalizedTime : 1f;
+        }
+        heldStrike = StrikeWeight(progress);
+        GetHeldPose(motion, weapon, heldStrike, out Vector3 position, out Quaternion rotation);
+        heldWeapon.SetPositionAndRotation(position, rotation);
+        heldWeapon.localScale = motion.localScale;
     }
 
     private void ProcessHitWindow(int index, float progress, float start, float end)
@@ -433,7 +501,14 @@ public class PlayerMeleeAttack : MonoBehaviour
         {
             float time = Mathf.Lerp(from, to, (float)i / steps) * attackClip.length;
             attackClip.SampleAnimation(hitPoseSampler, time);
-            QueryHits(pose.position, pose.eulerAngles.z, pose.lossyScale);
+            if (heldWeapon == weaponAnimator.transform)
+                QueryHits(pose.position, pose.eulerAngles.z, pose.lossyScale);
+            else
+            {
+                // samples only fall inside the hit window, where the full motion plays
+                GetHeldPose(pose, attackWeapon, 1f, out Vector3 position, out Quaternion rotation);
+                QueryHits(position, rotation.eulerAngles.z, pose.lossyScale);
+            }
         }
     }
 
@@ -457,7 +532,7 @@ public class PlayerMeleeAttack : MonoBehaviour
             if (enemy == null || hitEnemies.Contains(enemy) || !enemy.takeDmg(strikeDamage)) continue;
             hitEnemies.Add(enemy);
             Vector2 direction = enemy.transform.position - transform.position;
-            if (direction == Vector2.zero) direction = transform.right;
+            if (direction == Vector2.zero) direction = owner.AimDirection;
             gameFeel.Instance.meleeHit(collider.ClosestPoint(centre), direction, !normalAttack);
             // only heavy hits knock back so light combo hits don't push the enemy out of reach
             if (normalAttack || enemy.health <= 0 || enemy.maxHealth <= 0 || !enemy.TryGetComponent(out EnemyKnockback knockback)) continue;
@@ -524,19 +599,20 @@ public class PlayerMeleeAttack : MonoBehaviour
         if (weaponAnimator == null) return;
         var equipped = GetComponent<inventory>().getActiveQuickItem() as weaponData;
         if (equipped == null) return;
+        Transform display = GetComponent<player>().mainHand.transform;
         Gizmos.color = Color.yellow;
         Matrix4x4 previous = Gizmos.matrix;
         if (equipped.attackShape == AttackShape.Circle)
         {
-            Vector3 scale = weaponAnimator.transform.lossyScale;
-            Gizmos.matrix = Matrix4x4.TRS(weaponAnimator.transform.TransformPoint(equipped.meleeHitboxOffset),
+            Vector3 scale = display.lossyScale;
+            Gizmos.matrix = Matrix4x4.TRS(display.TransformPoint(equipped.meleeHitboxOffset),
                 Quaternion.identity, Vector3.one);
             Gizmos.DrawWireSphere(Vector3.zero, equipped.areaRadius
                 * Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
         }
         else
         {
-            Gizmos.matrix = weaponAnimator.transform.localToWorldMatrix;
+            Gizmos.matrix = display.localToWorldMatrix;
             Gizmos.DrawWireCube(equipped.meleeHitboxOffset, equipped.meleeHitboxSize);
         }
         Gizmos.matrix = previous;

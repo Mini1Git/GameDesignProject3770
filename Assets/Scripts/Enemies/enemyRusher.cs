@@ -8,6 +8,7 @@ public class enemyRusher : enemyBase
 
     public float speed = 5f;
     public Collider2D attackArea;
+    [SerializeField] private float facingAngleOffset;
 
     // Update is called once per frame
     void Update()
@@ -22,7 +23,7 @@ public class enemyRusher : enemyBase
         {
             // makes enemy face where its going
             Vector2 direction = player.transform.position - transform.position;
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + facingAngleOffset;
             Quaternion targetRotation = Quaternion.Euler(0, 0, angle);
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation,
@@ -30,7 +31,11 @@ public class enemyRusher : enemyBase
                 180f * Time.deltaTime * turnSpeed
             );
 
-            if (!IsKnockedBack) rb.linearVelocity = (Vector2)transform.right * speed;
+            if (!IsKnockedBack)
+            {
+                Vector2 forward = Quaternion.Euler(0f, 0f, -facingAngleOffset) * transform.right;
+                rb.linearVelocity = forward * speed;
+            }
 
             if (Vector2.Distance(player.transform.position, transform.position) > aggroRange)
             {
