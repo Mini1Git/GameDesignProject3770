@@ -31,10 +31,18 @@ public class banditKing : enemyMelee
     [Header("Visuals")]
     [Tooltip("Shown only while he is in knife mode (e.g. knives in his hand)")]
     public GameObject heldKnives;
-    [Tooltip("Pivot at his hand holding the melee weapon. It turns with the melee swing and is hidden in knife mode")]
+
+    [Header("Melee Weapon")]
+    [Tooltip("Pivot at his hand holding the sword. It turns during the melee swing and is hidden in knife mode")]
     public Transform weaponPivot;
-    [Tooltip("Swing the weapon the other way round (on = winds up to his right, slashes across the front)")]
-    public bool mirrorSwing = true;
+    [Tooltip("Sword angle in degrees over one swing (0 = swing starts, 1 = swing ends). 0 = pointing forward, positive = flicked out across the front")]
+    public AnimationCurve swingAngle = new AnimationCurve(
+        new Keyframe(0f, 0f),
+        new Keyframe(0.35f, 0f),   // hold still
+        new Keyframe(0.45f, 50f),  // quick flick out (the hit lands here)
+        new Keyframe(0.65f, 36f),  // then ease back...
+        new Keyframe(0.82f, 23f),
+        new Keyframe(1f, 0f));     // ...to pointing forward again
 
     public bool InRangedMode => ranged;
 
@@ -47,6 +55,7 @@ public class banditKing : enemyMelee
     private Collider2D[] ownColliders;
     private Quaternion weaponRest;
     private SpriteRenderer[] weaponSprites;
+    private Animator swingAnimator;
 
     protected override void Awake()
     {
@@ -62,16 +71,20 @@ public class banditKing : enemyMelee
             weaponRest = weaponPivot.localRotation;
             weaponSprites = weaponPivot.GetComponentsInChildren<SpriteRenderer>(true);
         }
+        if (meleeAttack != null) swingAnimator = meleeAttack.GetComponentInChildren<Animator>();
     }
 
-    // the weapon copies the melee hitbox's swing (attackEnemy turns the Attack object while swinging)
+    // turns the sword along the swingAngle curve, timed to the melee attack's Swing animation
     void LateUpdate()
     {
-        if (weaponPivot == null || meleeAttack == null) return;
-        float swing = meleeAttack.transform.localEulerAngles.z;
-        if (swing > 180f) swing -= 360f;
-        if (mirrorSwing) swing = -swing;
-        weaponPivot.localRotation = weaponRest * Quaternion.Euler(0, 0, swing);
+        if (weaponPivot == null) return;
+        float angle = 0f;
+        if (swingAnimator != null && swingAnimator.isActiveAndEnabled)
+        {
+            AnimatorStateInfo state = swingAnimator.GetCurrentAnimatorStateInfo(0);
+            if (state.IsName("Swing")) angle = swingAngle.Evaluate(Mathf.Clamp01(state.normalizedTime));
+        }
+        weaponPivot.localRotation = weaponRest * Quaternion.Euler(0, 0, angle);
     }
 
     void showWeapon(bool show)
