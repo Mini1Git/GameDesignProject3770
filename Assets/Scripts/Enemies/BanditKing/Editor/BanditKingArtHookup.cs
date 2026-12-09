@@ -10,8 +10,8 @@ using UnityEngine;
 // Subfolders (like Hair/) are included.
 //   - any PNG with "hair" in its name       -> Hair frames on banditKing (sorted by name, so hair1, hair2, hair3)
 //   - any PNG with "hand" in its name       -> his Hand
-//   - any PNG with "knife" in its name      -> the knives he holds in knife mode
-//   - any PNG with "projectile" in its name -> the single flying knife (KnifeProjectile)
+//   - any PNG with "throwing" in its name   -> the knives he holds in knife mode (visual cue only)
+//   - the PNG named exactly "knife"         -> each flying knife in his throws (KnifeProjectile)
 // You can also run it by hand from the menu: Tools > Bandit King > Hook Up Art.
 
 public class BanditKingArtHookup : AssetPostprocessor
@@ -26,8 +26,8 @@ public class BanditKingArtHookup : AssetPostprocessor
     }
 
     static bool IsHair(string path) { return Path.GetFileNameWithoutExtension(path).ToLower().Contains("hair"); }
-    static bool IsProjectile(string path) { return Path.GetFileNameWithoutExtension(path).ToLower().Contains("projectile"); }
-    static bool IsKnife(string path) { return !IsProjectile(path) && Path.GetFileNameWithoutExtension(path).ToLower().Contains("knife"); }
+    static bool IsProjectile(string path) { return Path.GetFileNameWithoutExtension(path).ToLower() == "knife"; }
+    static bool IsKnife(string path) { return Path.GetFileNameWithoutExtension(path).ToLower().Contains("throwing"); }
     static bool IsHand(string path) { return Path.GetFileNameWithoutExtension(path).ToLower().Contains("hand"); }
     static bool IsBossArt(string path) { return IsHair(path) || IsKnife(path) || IsHand(path) || IsProjectile(path); }
 

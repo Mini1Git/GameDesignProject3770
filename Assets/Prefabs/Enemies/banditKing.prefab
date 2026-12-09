@@ -929,7 +929,7 @@ MonoBehaviour:
   staggerTime: 0.2
   staggerCooldown: 2
   facingAngleOffset: 90
-  meleeDuration: 30
+  meleeDuration: 5
   drawTime: 0.6
   timeBetweenThrows: 1
   recoverTime: 0.6
