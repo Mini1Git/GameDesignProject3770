@@ -6,7 +6,7 @@ public class enemyMelee : enemyBase
 {
 
     private UnityEngine.AI.NavMeshAgent navAgent;
-    [SerializeField] private float facingAngleOffset;
+    [SerializeField] protected float facingAngleOffset;
 
     protected override void Awake()
     {
@@ -17,7 +17,7 @@ public class enemyMelee : enemyBase
         navAgent.updateUpAxis = false;
     }
 
-    void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
         if (!aggroed || player == null || !navAgent.isOnNavMesh) return;
         Vector2 toPlayer = player.transform.position - transform.position;
