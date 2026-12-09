@@ -68,7 +68,7 @@ public class BanditKingArtHookup : AssetPostprocessor
         if ((hairFrames.Count > 0 || knife != null || hand != null) && File.Exists(BossPrefab))
         {
             GameObject root = PrefabUtility.LoadPrefabContents(BossPrefab);
-            spriteFrameAnimator hair = root.GetComponentInChildren<spriteFrameAnimator>(true);
+            banditKingHair hair = root.GetComponentInChildren<banditKingHair>(true);
             if (hair != null && hairFrames.Count > 0)
             {
                 hair.frames = hairFrames.ToArray();

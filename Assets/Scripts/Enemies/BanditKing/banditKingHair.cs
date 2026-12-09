@@ -1,11 +1,11 @@
 using UnityEngine;
 
-// Loops a SpriteRenderer through a list of sprites. Used for the Bandit King's hair,
-// but works on anything: drop the frames into the Frames list in the Inspector.
+// Bandit King hair: loops a SpriteRenderer through a list of sprites (hair1, hair2, hair3).
+// Drop the frames into the Frames list in the Inspector (the art hookup does this for you).
 // With no frames it does nothing, so it's safe to leave on before the art exists.
 
 [RequireComponent(typeof(SpriteRenderer))]
-public class spriteFrameAnimator : MonoBehaviour
+public class banditKingHair : MonoBehaviour
 {
     public Sprite[] frames;
     [Min(0f)] public float framesPerSecond = 6f;
