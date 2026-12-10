@@ -5,10 +5,14 @@ public class attackEnemy : MonoBehaviour
     public int damage = 1;
     public float cooldown = 0f;
     [SerializeField] private Animator armMotion;
+    [Tooltip("Handle position in weapon sprite units, measured from the imported pivot before flipping.")]
+    [SerializeField] private Vector2 gripOffset;
     [SerializeField, Min(0.1f)] private float swingSpeed = 1f;
     private float currCooldown = 0f;
     private Animator animator;
     private Quaternion inverseRestRotation;
+    private Quaternion restRotation;
+    private Vector3 handPosition, scaledGrip;
     private Collider2D strikeCollider;
     private bool hitThisSwing;
     private bool playerInside = false;
@@ -22,7 +26,15 @@ public class attackEnemy : MonoBehaviour
         if (armMotion == null) return;
         armMotion.speed = swingSpeed;
         inverseRestRotation = Quaternion.Inverse(armMotion.transform.localRotation);
+        restRotation = transform.localRotation;
+        var sprite = GetComponent<SpriteRenderer>();
+        Vector2 grip = gripOffset;
+        if (sprite != null && sprite.flipX) grip.x = -grip.x;
+        if (sprite != null && sprite.flipY) grip.y = -grip.y;
+        scaledGrip = Vector3.Scale(grip, transform.localScale);
+        handPosition = transform.localPosition + restRotation * scaledGrip;
         strikeCollider = GetComponent<Collider2D>();
+        strikeCollider.enabled = false;
     }
 
     void FixedUpdate()
@@ -40,8 +52,19 @@ public class attackEnemy : MonoBehaviour
             }
             return;
         }
-        transform.localRotation = armMotion.transform.localRotation * inverseRestRotation;
+        ApplyHandPose();
         strikeCollider.enabled = !hitThisSwing && striking;
+    }
+
+    void LateUpdate()
+    {
+        if (armMotion != null) ApplyHandPose();
+    }
+
+    private void ApplyHandPose()
+    {
+        Quaternion rotation = restRotation * armMotion.transform.localRotation * inverseRestRotation;
+        transform.SetLocalPositionAndRotation(handPosition - rotation * scaledGrip, rotation);
     }
 
     void Update()

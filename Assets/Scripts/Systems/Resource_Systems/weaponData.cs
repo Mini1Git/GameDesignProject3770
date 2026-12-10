@@ -56,6 +56,8 @@ public class weaponData : itemData
     [Header("Animation and Hit Shape")]
     [Tooltip("Arc and thrust follow the animated weapon's box. Circle hits around its offset.")]
     public AttackShape attackShape;
+    [Tooltip("Main-hand grip relative to the imported sprite pivot, in unscaled sprite units.")]
+    public Vector2 gripOffset;
     [Tooltip("Leave empty to use the default sword swing.")]
     public AnimationClip meleeSwingAnimation;
     [Tooltip("Optional heavy-attack animation. Leave empty to reuse the light attack.")]

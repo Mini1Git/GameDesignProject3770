@@ -12,6 +12,15 @@ public class player : MonoBehaviour
     public GameObject mainHand;
     public GameObject offHand;
 
+    [Header("Appearance")]
+    [SerializeField] private float facingAngleOffset;
+    [Tooltip("Weapons and spell aiming keep their original orientation and world size under the scaled character.")]
+    [SerializeField] private Transform combatRoot;
+
+    public Quaternion AimRotation => transform.rotation * Quaternion.Euler(0f, 0f, -facingAngleOffset);
+    public Vector2 AimDirection => AimRotation * Vector3.right;
+    Transform CombatTransform => combatRoot != null ? combatRoot : transform;
+
     Rigidbody2D rb;
     PlayerMeleeAttack meleeAttack;
     spellAim aim;
@@ -118,9 +127,21 @@ public class player : MonoBehaviour
         caster = GetComponent<SpellCasting>();
         rb = GetComponent<Rigidbody2D>();
         meleeAttack = GetComponent<PlayerMeleeAttack>();
-        aim = Instantiate(Resources.Load<spellAim>("spellAim"), transform);
+        ConfigureCombatRoot();
+        aim = Instantiate(Resources.Load<spellAim>("spellAim"), CombatTransform);
         inputFocused = Application.isFocused;
         playerInput = new PlayerInput();
+    }
+
+    void ConfigureCombatRoot()
+    {
+        if (combatRoot == null || combatRoot.parent != transform) return;
+        combatRoot.localRotation = Quaternion.Euler(0f, 0f, -facingAngleOffset);
+        Vector3 scale = transform.localScale;
+        combatRoot.localScale = new Vector3(
+            Mathf.Approximately(scale.x, 0f) ? 1f : 1f / scale.x,
+            Mathf.Approximately(scale.y, 0f) ? 1f : 1f / scale.y,
+            Mathf.Approximately(scale.z, 0f) ? 1f : 1f / scale.z);
     }
 
     /// <summary>
@@ -236,7 +257,7 @@ public class player : MonoBehaviour
 
         if (aimingSpell)
         {
-            if (activeSpell != null && canAct) aim.show(transform, activeSpell);
+            if (activeSpell != null && canAct) aim.show(CombatTransform, activeSpell);
             else aim.hide();
         }
 
@@ -305,7 +326,7 @@ public class player : MonoBehaviour
 
             if (delta.magnitude > mouseDeadzone)
             {
-                float directionAngle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
+                float directionAngle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg + facingAngleOffset;
                 float turnAmount = delta.magnitude * mouseSensitivity; // more movement = bigger turn
                 rb.MoveRotation(Mathf.MoveTowardsAngle(rb.rotation, directionAngle, turnAmount));
             }
@@ -314,7 +335,7 @@ public class player : MonoBehaviour
         {
             Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             Vector2 direction = mousePos - transform.position;
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + facingAngleOffset;
             transform.rotation = Quaternion.Euler(0, 0, angle);
         }
     }
@@ -548,7 +569,7 @@ public class player : MonoBehaviour
 
         dashDirection = moveDirection.normalized;
         if (dashDirection == Vector2.zero)
-            dashDirection = transform.right; // no input = dash forward
+            dashDirection = AimDirection; // no input = dash in the direction the player is aiming
 
         float allowedDistance = getAllowedDashDistance(dashDirection);
         if (allowedDistance <= 0.05f) return; // wall right in front of us
