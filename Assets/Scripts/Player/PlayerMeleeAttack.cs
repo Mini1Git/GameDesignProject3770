@@ -465,6 +465,8 @@ public class PlayerMeleeAttack : MonoBehaviour
         Vector3 trailPosition = swingTrail.transform.localPosition;
         trailPosition.x = attackOffset.x;
         swingTrail.transform.localPosition = trailPosition;
+    }
+    
     private void UpdateHeldWeapon()
     {
         if (heldWeapon == null || weaponAnimator == null || heldWeapon == weaponAnimator.transform) return;
