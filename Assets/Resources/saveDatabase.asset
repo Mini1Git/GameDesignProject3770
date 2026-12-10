@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: saveDatabase
   m_EditorClassIdentifier: Assembly-CSharp::saveDatabase
   items:
+  - {fileID: 11400000, guid: 99303cb207904f6f9eb03dea80667b79, type: 2}
   - {fileID: 11400000, guid: bc032b9b661593c469900714cdca22a7, type: 2}
   - {fileID: 11400000, guid: 97cabc7b6925494b8e544ce4c23a60b9, type: 2}
   - {fileID: 11400000, guid: dc98825342734c33bcae1adba25025a8, type: 2}
