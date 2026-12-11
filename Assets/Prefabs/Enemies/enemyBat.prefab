@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 2895635720021006478}
   - component: {fileID: 6500634540252213200}
   - component: {fileID: 390805579286205626}
-  - component: {fileID: 1911184646377869657}
   m_Layer: 0
   m_Name: Attack
   m_TagString: Untagged
@@ -163,22 +162,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.09, y: 0.24}
   m_EdgeRadius: 0
---- !u!114 &1911184646377869657
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2055693271293363686}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ad5b2c3b8d83ed4e8be174d7810a131, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::enemyAttack
-  damage: 3
-  cooldown: 0
-  armMotion: {fileID: 0}
-  swingSpeed: 1
 --- !u!1 &7229428138833805794
 GameObject:
   m_ObjectHideFlags: 0
@@ -397,9 +380,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7229428138833805794}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 148cb87cfbdf57f41909e9258c11f500, type: 3}
+  m_Script: {fileID: 11500000, guid: b56e59a4d9dc4c0d8ef14e04f23f05bc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::enemyRusher
+  m_EditorClassIdentifier: Assembly-CSharp::enemyBat
   rb: {fileID: 1132404722795667537}
   detection: {fileID: 0}
   health: 8
@@ -410,7 +393,28 @@ MonoBehaviour:
   deathGrowDuration: 0.08
   deathShrinkDuration: 0.25
   speed: 1
-  attackArea: {fileID: 0}
+  facingAngleOffset: 0
+  hoverDistance: 0.35
+  flutter: 0.6
+  damage: 3
+  attackRange: 0.5
+  cooldown: 1.6
+  windupTime: 0.5
+  aimLockAt: 0.6
+  gustTime: 0.3
+  recoverTime: 0.35
+  gustRange: 0.55
+  windSprite: {fileID: 2895635720021006478}
+  windFrames:
+  - {fileID: 9088468469124872562, guid: 4ecf9e333f163d6469f91de0c0f92e8a, type: 3}
+  - {fileID: -6968635429149250379, guid: 4ecf9e333f163d6469f91de0c0f92e8a, type: 3}
+  - {fileID: 212999903054189278, guid: 4ecf9e333f163d6469f91de0c0f92e8a, type: 3}
+  - {fileID: 1774861230928161855, guid: 4ecf9e333f163d6469f91de0c0f92e8a, type: 3}
+  windImpact: {fileID: 5857741385279276215, guid: a554de63298f4b40aee7f2380766fc1f, type: 3}
+  windSound: {fileID: 8300000, guid: c542243c11d740cdb313d8f12185bf7b, type: 3}
+  windColor: {r: 0.85, g: 0.95, b: 1, a: 1}
+  hitShake: 0.04
+  showHitboxes: 1
 --- !u!114 &8835024689761123901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -436,7 +440,6 @@ GameObject:
   - component: {fileID: 3890202156020958882}
   - component: {fileID: 5955016340424450972}
   - component: {fileID: 8632327514014270346}
-  - component: {fileID: 7186075671973170198}
   m_Layer: 0
   m_Name: AttackArea
   m_TagString: Untagged
@@ -565,16 +568,3 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &7186075671973170198
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8995952131469713240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04dd7790b69fe224093798a5c86f0927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::enemyAttackArea
-  attackObject: {fileID: 2055693271293363686}
