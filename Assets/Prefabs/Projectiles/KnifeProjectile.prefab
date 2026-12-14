@@ -109,6 +109,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::projectile
   speed: 3.5
   damage: 25
+  lifetime: 0
 --- !u!58 &1322826770988892793
 CircleCollider2D:
   m_ObjectHideFlags: 0
