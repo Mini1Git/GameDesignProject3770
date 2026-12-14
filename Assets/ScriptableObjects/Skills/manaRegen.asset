@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: manaRegen
   m_EditorClassIdentifier: Assembly-CSharp::skill_SO
   skillName: Faster Mana Regeneration
-  requiredStats: []
+  requiredStats:
+  - key: 3
+    value: 4

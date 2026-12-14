@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: staminaRegen
   m_EditorClassIdentifier: Assembly-CSharp::skill_SO
   skillName: Stamina Regeneration
-  requiredStats: []
+  requiredStats:
+  - key: 4
+    value: 6
