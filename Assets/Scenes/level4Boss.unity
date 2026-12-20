@@ -661,6 +661,22 @@ PrefabInstance:
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
       objectReference: {fileID: 0}
+    - target: {fileID: 7655143175361551959, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7655143175361551959, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0.16470589
+      objectReference: {fileID: 0}
+    - target: {fileID: 7655143175361551959, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0.1764706
+      objectReference: {fileID: 0}
+    - target: {fileID: 7655143175361551959, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
+      propertyPath: m_BackGroundColor.r
+      value: 0.18039216
+      objectReference: {fileID: 0}
     - target: {fileID: 7989170888850271667, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_Name
       value: Player
@@ -842,6 +858,10 @@ PrefabInstance:
       value: The one who guards the damn castle
       objectReference: {fileID: 0}
     - target: {fileID: 1181977927682009487, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
+      propertyPath: bossMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 613a7d7874e40ef428cfa21f0d94029e, type: 3}
+    - target: {fileID: 1181977927682009487, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
       propertyPath: revealTime
       value: 0.5
       objectReference: {fileID: 0}
@@ -899,7 +919,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3683770850524923152, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
       propertyPath: m_Name
-      value: caveBossArena
+      value: bossfight
       objectReference: {fileID: 0}
     - target: {fileID: 3683770850524923152, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
       propertyPath: m_IsActive
@@ -33791,6 +33811,63 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1001 &7207148737879532607
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.48114
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 18.05452
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4513016565736391478, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: m_Name
+      value: bgMusicManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -33802,3 +33879,4 @@ SceneRoots:
   - {fileID: 1809935129}
   - {fileID: 553406673}
   - {fileID: 890393753}
+  - {fileID: 7207148737879532607}
