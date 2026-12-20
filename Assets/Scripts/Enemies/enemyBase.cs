@@ -7,9 +7,9 @@ public class enemyBase : MonoBehaviour
     protected GameObject player;
     protected bool aggroed = false;
 
-    
+
     public Rigidbody2D rb;
-    public Collider2D detection; 
+    public Collider2D detection;
     public int health = 10;
     public int maxHealth { get; private set; }
 
@@ -83,12 +83,12 @@ public class enemyBase : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if(collision.gameObject.tag == "Player")
+        if (collision.gameObject.tag == "Player")
         {
             aggroed = true;
 
@@ -140,6 +140,7 @@ public class enemyBase : MonoBehaviour
     {
         if (knockback != null) knockback.Cancel();
         LevelingSystem.Instance.gainXP(xpDrop);
+        dropTable.dropLoot(transform.position);
         PlayEnemySound(deathSound, 1f);
         gameFeel.Instance.enemyDied(transform.position);
         StartCoroutine(DeathAnimation());

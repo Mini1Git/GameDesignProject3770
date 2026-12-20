@@ -1,29 +1,35 @@
 using UnityEngine;
 
-[System.Serializable]
-public class itemDrop
+public static class dropTable
 {
-    public itemData item;
-    [Range(0, 100)] public float chance = 50;
-}
+    const float spread = 0.5f;
 
-public class dropTable : MonoBehaviour
-{
-    public itemPickup pickupPrefab;
-    public itemDrop[] drops;
-    public float spread = 0.5f;
+    static readonly string[] potionNames = { "MinorHealthPotion", "MediumHealthPotion", "MajorHealthPotion" };
+    static readonly float[] potionChances = { 15f, 8f, 3f };
 
-    [ContextMenu("Drop Loot")]
-    public void dropLoot()
+    public static void dropLoot(Vector3 position)
     {
-        foreach (itemDrop drop in drops)
+        itemPickup pickupPrefab = Resources.Load<itemPickup>("Loot/HealthPotionPickup");
+        if (pickupPrefab == null)
         {
-            if (Random.Range(0f, 100f) < drop.chance)
+            Debug.LogWarning("dropTable: couldn't load Resources/Loot/HealthPotionPickup");
+            return;
+        }
+
+        for (int i = 0; i < potionNames.Length; i++)
+        {
+            if (Random.Range(0f, 100f) >= potionChances[i]) continue;
+
+            itemData item = Resources.Load<itemData>("Loot/" + potionNames[i]);
+            if (item == null)
             {
-                Vector3 offset = new Vector3(Random.Range(-spread, spread), Random.Range(-spread, spread), 0);
-                itemPickup pickup = Instantiate(pickupPrefab, transform.position + offset, Quaternion.identity);
-                pickup.item = drop.item;
+                Debug.LogWarning("dropTable: couldn't load Resources/Loot/" + potionNames[i]);
+                continue;
             }
+
+            Vector3 offset = new Vector3(Random.Range(-spread, spread), Random.Range(-spread, spread), 0);
+            itemPickup pickup = Object.Instantiate(pickupPrefab, position + offset, Quaternion.identity);
+            pickup.item = item;
         }
     }
 }
