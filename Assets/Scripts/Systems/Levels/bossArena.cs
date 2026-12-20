@@ -7,10 +7,12 @@ public class bossArena : MonoBehaviour
     // has to be different for every boss
     public string bossId = "caveMiniboss";
     public enemyBase boss;
+    public fogWall entranceFog;
+    // these can be left empty
     public SpriteRenderer darkness;
     public float revealTime = 1f;
-    public fogWall entranceFog;
     public fogWall exitFog;
+    public exitGate gate;
 
     [Header("Health Bar and Music")]
     public string bossName = "Cave Dweller";
@@ -42,20 +44,21 @@ public class bossArena : MonoBehaviour
             // boss already beaten
             foreach (GameObject enemy in arenaEnemies) Destroy(enemy);
             bossDead = true;
-            darkness.gameObject.SetActive(false);
             entranceFog.gameObject.SetActive(false);
-            exitFog.gameObject.SetActive(false);
+            if (darkness != null) darkness.gameObject.SetActive(false);
+            if (exitFog != null) exitFog.gameObject.SetActive(false);
+            if (gate != null) gate.open();
             return;
         }
 
         foreach (GameObject enemy in arenaEnemies) enemy.SetActive(false);
         entranceFog.setSolid(false);
-        exitFog.setSolid(true);
+        if (exitFog != null) exitFog.setSolid(true);
     }
 
     void Update()
     {
-        if (fightStarted && darkness.color.a > 0)
+        if (fightStarted && darkness != null && darkness.color.a > 0)
         {
             Color color = darkness.color;
             color.a = Mathf.MoveTowards(color.a, 0f, Time.deltaTime / revealTime);
@@ -83,6 +86,8 @@ public class bossArena : MonoBehaviour
     void startFight()
     {
         fightStarted = true;
+        // turn off the area so it doesn't destroy the king's knives
+        GetComponent<Collider2D>().enabled = false;
         entranceFog.setSolid(true);
         foreach (GameObject enemy in arenaEnemies)
         {
@@ -107,7 +112,8 @@ public class bossArena : MonoBehaviour
         bossDead = true;
         saveSystem.defeatedBosses.Add(bossId);
         entranceFog.clear();
-        exitFog.clear();
+        if (exitFog != null) exitFog.clear();
+        if (gate != null) gate.open();
         Debug.Log("Boss defeated :D");
         Destroy(healthBar.gameObject, 2f);
     }

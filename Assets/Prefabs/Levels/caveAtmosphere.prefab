@@ -7056,12 +7056,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07c5980c74144d87b6c74146591807f3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::caveAtmosphere
+  m_EditorClassIdentifier: Assembly-CSharp::levelAtmosphere
   lightColor: {r: 1, g: 0.8, b: 0.55, a: 1}
   lightRadius: 2
   lightInnerRadius: 0.3
   lightIntensity: 1.61
-  dust: {fileID: 647028385658793321}
+  followPlayer: {fileID: 647028385658793321}
+  caveEcho: 1
 --- !u!114 &4952854732077473651
 MonoBehaviour:
   m_ObjectHideFlags: 0
