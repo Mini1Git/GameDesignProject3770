@@ -936,7 +936,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8600949465028825094, guid: 06af8ae509e701d4abc5e8549aef5101, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.99
+      value: -0.71
       objectReference: {fileID: 0}
     - target: {fileID: 8600949465028825094, guid: 06af8ae509e701d4abc5e8549aef5101, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1035,7 +1035,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.90625, y: 1.5625}
+  m_Size: {x: 0.47, y: 0.74}
   m_EdgeRadius: 0
 --- !u!4 &1549944146 stripped
 Transform:
