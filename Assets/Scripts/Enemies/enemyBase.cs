@@ -95,6 +95,12 @@ public class enemyBase : MonoBehaviour
         }
     }
 
+    // makes the enemy chase the player straight away, used for enemies summoned mid-fight
+    public void forceAggro()
+    {
+        aggroed = true;
+    }
+
     public bool takeDmg(int dmg)
     {
         if (dmg <= 0 || health <= 0 || !isActiveAndEnabled) return false;
