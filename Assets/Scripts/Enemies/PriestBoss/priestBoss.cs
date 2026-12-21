@@ -32,7 +32,7 @@ public class priestBoss : enemyBase
     [Tooltip("Seconds the spell takes to charge. When it finishes the player's health goes to 0")]
     public float chargeTime = 10f;
     [Tooltip("Hits needed during the charge to cancel it")]
-    public int hitsToInterrupt = 5;
+    public int hitsToInterrupt = 2;
     [Tooltip("Seconds the priest stands still after its charge is cancelled before teleporting away (0 = teleports straight away)")]
     public float stunTime = 0f;
     public Color chargeColor = new Color(0.45f, 0.75f, 1f, 1f);
@@ -70,7 +70,7 @@ public class priestBoss : enemyBase
     [Tooltip("How many times it teleports between two charges")]
     public int teleportsBetweenCharges = 2;
     [Tooltip("When it's not charging, it teleports away after taking this many hits")]
-    public int hitsToTeleport = 3;
+    public int hitsToTeleport = 2;
     [Tooltip("Seconds it waits after each teleport")]
     public float timeAfterTeleport = 2f;
     [Tooltip("It won't teleport to a spot closer than this to the player")]
@@ -378,13 +378,9 @@ public class priestBoss : enemyBase
         count = Mathf.Min(count, maxAliveSkeletons - summoned.Count);
         for (int i = 0; i < count; i++)
         {
-            // spread them evenly in a ring, with a bit of randomness
+            // spread them evenly in a ring, with a bit of randomness, but never past a wall
             float angle = (360f / count) * i + Random.Range(-15f, 15f);
-            float distance = Random.Range(summonMinDistance, summonMaxDistance);
-            Vector2 offset = Quaternion.Euler(0, 0, angle) * Vector2.right * distance;
-            Vector3 spot = transform.position + (Vector3)offset;
-            if (NavMesh.SamplePosition(spot, out NavMeshHit hit, 0.5f, NavMesh.AllAreas))
-                spot = new Vector3(hit.position.x, hit.position.y, transform.position.z);
+            if (!findSummonSpot(angle, out Vector3 spot)) continue;
 
             Vector2 toPlayer = player.transform.position - spot;
             float facing = Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg;
@@ -392,6 +388,52 @@ public class priestBoss : enemyBase
             skeleton.forceAggro();
             summoned.Add(skeleton);
         }
+    }
+
+    // picks a spot around the priest that is inside the room: no wall between it and the priest,
+    // not inside a wall, and on the navmesh. Tries a few angles/distances before giving up.
+    bool findSummonSpot(float angle, out Vector3 spot)
+    {
+        Vector3 from = transform.position;
+        for (int attempt = 0; attempt < 12; attempt++)
+        {
+            float a = attempt == 0 ? angle : angle + Random.Range(-180f, 180f);
+            float distance = Random.Range(summonMinDistance, summonMaxDistance);
+            if (attempt >= 6) distance *= 0.5f; // try closer to the priest if the room is tight here
+            Vector3 candidate = from + Quaternion.Euler(0, 0, a) * Vector3.right * distance;
+
+            if (wallBetween(from, candidate)) continue;
+            if (insideWall(candidate)) continue;
+            if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, 0.25f, NavMesh.AllAreas))
+            {
+                Vector3 onMesh = new Vector3(hit.position.x, hit.position.y, from.z);
+                if (wallBetween(from, onMesh)) continue;
+                candidate = onMesh;
+            }
+            spot = new Vector3(candidate.x, candidate.y, from.z);
+            return true;
+        }
+        spot = from;
+        return false;
+    }
+
+    bool wallBetween(Vector3 a, Vector3 b)
+    {
+        foreach (RaycastHit2D hit in Physics2D.LinecastAll(a, b))
+            if (isWall(hit.collider)) return true;
+        return false;
+    }
+
+    static bool insideWall(Vector3 point)
+    {
+        foreach (Collider2D col in Physics2D.OverlapCircleAll(point, 0.08f))
+            if (isWall(col)) return true;
+        return false;
+    }
+
+    static bool isWall(Collider2D col)
+    {
+        return col != null && !col.isTrigger && col.GetComponentInParent<UnityEngine.Tilemaps.Tilemap>() != null;
     }
 
     IEnumerator teleport()

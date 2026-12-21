@@ -199,7 +199,7 @@ MonoBehaviour:
   - {fileID: 48927051724014613}
   startDelay: 1.5
   chargeTime: 10
-  hitsToInterrupt: 5
+  hitsToInterrupt: 2
   stunTime: 0
   chargeColor: {r: 0.45, g: 0.75, b: 1, a: 1}
   pulseSpeedStart: 1.5
@@ -218,6 +218,7 @@ MonoBehaviour:
   maxAliveSkeletons: 16
   teleportPoints: []
   teleportsBetweenCharges: 2
+  hitsToTeleport: 2
   timeAfterTeleport: 2
   minDistanceFromPlayer: 1
   fadeTime: 0.3
