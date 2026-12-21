@@ -64,7 +64,7 @@ public sealed class RelayEyeBoss : enemyBase
         else if (phase == Phase.Laser && health == Half)
         {
             phase = Phase.Shield;
-            arena.PlayMusic(arena.phaseTwoMusic);
+            arena.PlayMusicAfterVoice(arena.phaseTwoMusic);
             StopAllCoroutines();
             HideAttacks();
             voice.Progress(health, maxHealth, voice.phaseTwo);
@@ -153,7 +153,7 @@ public sealed class RelayEyeBoss : enemyBase
         shield.SetActive(false);
         body.sprite = online;
         phase = Phase.Grid;
-        arena.PlayMusic(arena.phaseThreeMusic);
+        arena.PlayMusicAfterVoice(arena.phaseThreeMusic);
         voice.Progress(health, maxHealth, voice.phaseThree);
         yield return GridPhase();
 

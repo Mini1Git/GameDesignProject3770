@@ -25,6 +25,7 @@ public class bossArena : MonoBehaviour
     List<GameObject> arenaEnemies = new List<GameObject>();
     bool fightStarted;
     bool bossDead;
+    bool silenced;
     bossHealthBar healthBar;
     AudioSource music;
     AudioClip nextMusic;
@@ -77,17 +78,21 @@ public class bossArena : MonoBehaviour
 
         if (music != null && music.clip != null)
         {
-            bool fadingOut = bossDead || nextMusic != null;
+            bool fadingOut = bossDead || silenced || nextMusic != null;
             float duration = bossDead ? 2f : .2f;
             musicGain = Mathf.MoveTowards(musicGain, fadingOut ? 0f : 1f, Time.deltaTime / duration);
             music.volume = musicVolume * musicGain;
             if (fadingOut && musicGain == 0f)
             {
                 music.Stop();
-                music.clip = bossDead ? null : nextMusic;
-                nextMusic = null;
-                if (music.clip != null) music.Play();
+                if (!silenced || bossDead)
+                {
+                    music.clip = bossDead ? null : nextMusic;
+                    nextMusic = null;
+                    if (music.clip != null) music.Play();
+                }
             }
+            else if (!fadingOut && !music.isPlaying) music.Play(); // resume same clip after silence
         }
     }
 
@@ -96,12 +101,14 @@ public class bossArena : MonoBehaviour
         if (fightStarted || bossDead || !collision.TryGetComponent(out player entrant)) return;
         GetComponent<Collider2D>().enabled = false;
         entranceFog.setSolid(true);
+        if (BackgroundMusic.Instance != null) BackgroundMusic.Instance.Suspend();
         EnterArena(entrant);
     }
 
     protected virtual void EnterArena(player entrant) => startFight();
 
-    protected void startFight()
+    /// <summary>Starts the fight. Pass false to skip the boss music so a subclass can start it later.</summary>
+    protected void startFight(bool playMusic = true)
     {
         fightStarted = true;
         foreach (GameObject enemy in arenaEnemies)
@@ -112,12 +119,21 @@ public class bossArena : MonoBehaviour
         healthBar = Instantiate(healthBarPrefab);
         healthBar.show(boss, bossName);
 
-        PlayMusic(bossMusic);
+        if (playMusic) PlayMusic(bossMusic);
+    }
+
+    /// <summary>Instantly silences the boss music and keeps it silent until PlayMusic is called again.</summary>
+    internal void StopMusic()
+    {
+        silenced = true;
+        musicGain = 0f;
+        if (music != null) music.Stop();
     }
 
     internal void PlayMusic(AudioClip clip)
     {
         if (clip == null || bossDead) return;
+        silenced = false;
         if (music == null)
         {
             music = gameObject.AddComponent<AudioSource>();
@@ -139,7 +155,14 @@ public class bossArena : MonoBehaviour
         if (gate != null) gate.open();
         Debug.Log("Boss defeated :D");
         Destroy(healthBar.gameObject, 2f);
+        Invoke(nameof(ResumeBackgroundMusic), 2f); // wait for the boss music's 2s fade
         OnVictory(false);
+    }
+
+    /// <summary>Brings the background music back once the boss music has faded out.</summary>
+    void ResumeBackgroundMusic()
+    {
+        if (BackgroundMusic.Instance != null) BackgroundMusic.Instance.Resume();
     }
 
     protected virtual void OnVictory(bool restored) { }

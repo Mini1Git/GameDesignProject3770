@@ -34,6 +34,14 @@ public sealed class RelayEyeEncounter : bossArena
     float originalSize;
     player lockedPlayer;
     dialogueBox dialogue;
+    AudioClip wantedMusic;
+    Coroutine musicWatch;
+
+    /// <summary>Subscribes to the voice event so music can be cut when a line starts.</summary>
+    void OnEnable()
+    {
+        if (voice != null) voice.Started += OnVoiceStarted;
+    }
 
     protected override void EnterArena(player entrant)
     {
@@ -76,8 +84,34 @@ public sealed class RelayEyeEncounter : bossArena
 
         ReleaseInput();
         remains.enabled = false;
-        startFight();
+        startFight(false);
+        PlayMusicAfterVoice(bossMusic);
         ((RelayEyeBoss)boss).Begin(entrant, this);
+    }
+
+    /// <summary>Cuts the music as soon as a voice line starts, then restores it once the line ends.</summary>
+    void OnVoiceStarted()
+    {
+        Debug.Log("voice started, cutting music"); // temporary, remove once it works
+        StopMusic();
+        if (musicWatch != null) StopCoroutine(musicWatch);
+        musicWatch = StartCoroutine(ResumeAfterVoice());
+    }
+
+    /// <summary>Waits for the voice to finish, then plays whichever music is currently wanted.</summary>
+    IEnumerator ResumeAfterVoice()
+    {
+        yield return null; // let the voice source start this frame
+        while (voice.IsPlaying) yield return null;
+        musicWatch = null;
+        PlayMusic(wantedMusic);
+    }
+
+    /// <summary>Sets the music for the current phase. Plays now, or after the voice line if one is playing.</summary>
+    public void PlayMusicAfterVoice(AudioClip clip)
+    {
+        if (clip != null) wantedMusic = clip;
+        if (musicWatch == null) PlayMusic(wantedMusic);
     }
 
     IEnumerator Speak(DialogueLine[] lines, bool skippable)
@@ -87,7 +121,11 @@ public sealed class RelayEyeEncounter : bossArena
         foreach (var line in lines)
         {
             dialogue.showLine(line.speakerName, line.text);
-            voice.Play(line.voiceClip);
+            if (line.voiceClip != null)
+            {
+                voice.Play(line.voiceClip);
+            }
+
             while (held < .6f)
             {
                 yield return null;
@@ -100,7 +138,7 @@ public sealed class RelayEyeEncounter : bossArena
             }
             if (held >= .6f) break;
         }
-        voice.Play(null);
+        //voice.Play(null);
         dialogue.hide();
     }
 
@@ -222,6 +260,7 @@ public sealed class RelayEyeEncounter : bossArena
 
     void OnDisable()
     {
+        if (voice != null) voice.Started -= OnVoiceStarted;
         ReleaseInput();
         RestoreView();
     }
