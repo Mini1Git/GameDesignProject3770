@@ -50,6 +50,9 @@ public class priestBoss : enemyBase
     public Color countdownColor = new Color(0.6f, 0.85f, 1f, 1f);
     [Tooltip("How big a new number pops in before shrinking to normal size")]
     public float countdownPop = 1.5f;
+    [Tooltip("Shown above the number")]
+    public string countdownLabel = "Instant death in:";
+    public float countdownLabelSize = 64f;
 
     [Header("Summon")]
     public enemyBase skeletonPrefab;
@@ -72,7 +75,17 @@ public class priestBoss : enemyBase
     public float timeAfterTeleport = 2f;
     [Tooltip("It won't teleport to a spot closer than this to the player")]
     public float minDistanceFromPlayer = 1f;
-    public float fadeTime = 0.3f;
+    [Tooltip("Seconds the priest takes to fly from its old spot to the new one")]
+    public float dashTime = 0.35f;
+    [Tooltip("How see-through the priest is while it flies (0 = invisible, 1 = solid)")]
+    [Range(0f, 1f)] public float dashAlpha = 0.35f;
+
+    [Header("Teleport After Images")]
+    [Tooltip("Seconds between each after image left behind while it flies")]
+    public float afterImageInterval = 0.03f;
+    [Tooltip("Seconds an after image takes to fade away")]
+    public float afterImageLifetime = 0.5f;
+    public Color afterImageColor = new Color(0.6f, 0.85f, 1f, 0.6f);
 
     public bool IsCharging => charging;
 
@@ -316,6 +329,21 @@ public class priestBoss : enemyBase
         countdownText.outlineColor = Color.black;
         countdownText.raycastTarget = false;
 
+        var labelObject = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+        labelObject.transform.SetParent(canvasObject.transform, false);
+        var labelRect = labelObject.GetComponent<RectTransform>();
+        labelRect.anchorMin = labelRect.anchorMax = new Vector2(0.5f, 0.86f);
+        labelRect.sizeDelta = new Vector2(1000, 100);
+        var label = labelObject.GetComponent<TextMeshProUGUI>();
+        label.text = countdownLabel;
+        label.fontSize = countdownLabelSize;
+        label.fontStyle = FontStyles.Bold;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = countdownColor;
+        label.outlineWidth = 0.2f;
+        label.outlineColor = Color.black;
+        label.raycastTarget = false;
+
         gongSource = gameObject.AddComponent<AudioSource>();
         gongSource.playOnAwake = false;
         gongSource.spatialBlend = 0f; // same volume wherever the camera is
@@ -372,12 +400,62 @@ public class priestBoss : enemyBase
         Transform target = pickTeleportPoint();
         if (target == null) yield break;
 
+        // flies quickly from the old spot to the new one, leaving fading after images behind
+        // so the player can follow where it went
         setCollidersEnabled(false);
-        yield return fade(1f, 0f);
-        transform.position = new Vector3(target.position.x, target.position.y, transform.position.z);
-        if (rb != null) rb.position = transform.position;
-        yield return fade(0f, 1f);
+        setAlpha(dashAlpha);
+        Vector3 from = transform.position;
+        Vector3 to = new Vector3(target.position.x, target.position.y, transform.position.z);
+        float nextImage = 0f;
+        for (float t = 0f; t < dashTime; t += Time.deltaTime)
+        {
+            transform.position = Vector3.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / dashTime));
+            if (t >= nextImage)
+            {
+                spawnAfterImage();
+                nextImage += afterImageInterval;
+            }
+            yield return null;
+        }
+        transform.position = to;
+        if (rb != null) rb.position = to;
+        spawnAfterImage();
+        setAlpha(1f);
         setCollidersEnabled(true);
+    }
+
+    // a see-through copy of the priest (and its staff) at its current spot that fades out
+    void spawnAfterImage()
+    {
+        foreach (SpriteRenderer source in allSprites())
+        {
+            if (source.sprite == null) continue;
+            var image = new GameObject("PriestAfterImage");
+            image.transform.SetPositionAndRotation(source.transform.position, source.transform.rotation);
+            image.transform.localScale = source.transform.lossyScale;
+            var r = image.AddComponent<SpriteRenderer>();
+            r.sprite = source.sprite;
+            r.flipX = source.flipX;
+            r.flipY = source.flipY;
+            r.sharedMaterial = source.sharedMaterial;
+            r.sortingLayerID = source.sortingLayerID;
+            r.sortingOrder = source.sortingOrder - 2;
+            r.color = afterImageColor;
+            StartCoroutine(fadeAfterImage(r));
+            Destroy(image, afterImageLifetime + 0.1f); // in case the fade gets stopped
+        }
+    }
+
+    IEnumerator fadeAfterImage(SpriteRenderer r)
+    {
+        for (float t = 0f; t < afterImageLifetime; t += Time.deltaTime)
+        {
+            if (r == null) yield break;
+            Color c = afterImageColor;
+            c.a *= 1f - t / afterImageLifetime;
+            r.color = c;
+            yield return null;
+        }
     }
 
     Transform pickTeleportPoint()
@@ -395,15 +473,6 @@ public class priestBoss : enemyBase
         return options[Random.Range(0, options.Count)];
     }
 
-    IEnumerator fade(float from, float to)
-    {
-        for (float t = 0f; t < fadeTime; t += Time.deltaTime)
-        {
-            setAlpha(Mathf.Lerp(from, to, t / fadeTime));
-            yield return null;
-        }
-        setAlpha(to);
-    }
 
     void facePlayer()
     {

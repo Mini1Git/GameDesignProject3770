@@ -1075,6 +1075,10 @@ PrefabInstance:
       value: priestBoss
       objectReference: {fileID: 0}
     - target: {fileID: 6659881746155723826, guid: 3cf0e532b09124b40a8674fa683071cc, type: 3}
+      propertyPath: health
+      value: 400
+      objectReference: {fileID: 0}
+    - target: {fileID: 6659881746155723826, guid: 3cf0e532b09124b40a8674fa683071cc, type: 3}
       propertyPath: teleportPoints.Array.size
       value: 6
       objectReference: {fileID: 0}
