@@ -2,20 +2,18 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
-using UnityEngine.UI;
-using TMPro;
 
 /// <summary>
 /// Esc toggles pause in gameplay levels. Pausing freezes the game (Time.timeScale = 0),
 /// shows the pause menu over a semi-transparent background so the level is still visible,
 /// frees the cursor, and blocks player input until the game is resumed.
-/// If pauseMenuUI is left empty, a default pause menu is built at runtime.
+/// The menu (Resume, Save, Load, Quit) is built from code at runtime, so every level gets the same one.
 /// </summary>
 public class pauseMenu : MonoBehaviour
 {
     public static bool GameIsPaused = false;
 
-    [Tooltip("Pause menu root. Leave empty to build a default menu at runtime.")]
+    [Tooltip("Old hand-made pause menu. If one is set it gets hidden, because the menu is now built from code (it has the Save and Load buttons).")]
     public GameObject pauseMenuUI;
 
     [Tooltip("Background tint behind the default menu. Keep alpha low so gameplay stays visible.")]
@@ -26,13 +24,17 @@ public class pauseMenu : MonoBehaviour
 
     CursorLockMode savedLockState;
     bool savedCursorVisible;
+    saveSlotMenu slotMenu;
+    GameObject buttonColumn; // PAUSED title + Resume/Save/Load/Quit
 
     void Awake()
     {
         GameIsPaused = false;
         Time.timeScale = 1f;
 
-        if (pauseMenuUI == null) pauseMenuUI = BuildDefaultMenu();
+        // an old hand-made menu has no Save/Load buttons, so hide it and use the built one instead
+        if (pauseMenuUI != null) pauseMenuUI.SetActive(false);
+        pauseMenuUI = BuildDefaultMenu();
         EnsureEventSystem();
     }
 
@@ -57,7 +59,9 @@ public class pauseMenu : MonoBehaviour
 
         if (GameIsPaused)
         {
-            Resume();
+            // Esc on the save/load screen goes back to the pause menu first
+            if (slotMenu != null && slotMenu.gameObject.activeSelf) slotMenu.Back();
+            else Resume();
             return;
         }
 
@@ -76,6 +80,7 @@ public class pauseMenu : MonoBehaviour
     {
         if (!GameIsPaused) return;
 
+        slotMenu.Close();
         pauseMenuUI.SetActive(false);
         Time.timeScale = 1f;
         GameIsPaused = false;
@@ -97,9 +102,20 @@ public class pauseMenu : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
+        slotMenu.Close();
         pauseMenuUI.SetActive(true);
         Time.timeScale = 0f;
         GameIsPaused = true;
+    }
+
+    public void OpenSaveMenu()
+    {
+        slotMenu.OpenSave();
+    }
+
+    public void OpenLoadMenu()
+    {
+        slotMenu.OpenLoad();
     }
 
     public void QuitGame()
@@ -123,82 +139,25 @@ public class pauseMenu : MonoBehaviour
     GameObject BuildDefaultMenu()
     {
         // canvas lives on its own child so it stays around while the menu is hidden
-        GameObject canvasGO = new GameObject("PauseMenuCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-        canvasGO.transform.SetParent(transform, false);
-        Canvas canvas = canvasGO.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = canvasSortingOrder;
-        CanvasScaler scaler = canvasGO.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920, 1080);
-        scaler.matchWidthOrHeight = 0.5f;
+        Canvas canvas = menuUI.MakeCanvas(transform, "PauseMenuCanvas", canvasSortingOrder);
 
         // full-screen semi-transparent background (gameplay stays visible behind it)
-        GameObject root = new GameObject("PauseMenu", typeof(RectTransform), typeof(Image));
-        root.transform.SetParent(canvasGO.transform, false);
-        Stretch(root.GetComponent<RectTransform>());
-        root.GetComponent<Image>().color = backgroundColor;
+        GameObject root = menuUI.MakePanel(canvas.transform, "PauseMenu", backgroundColor);
 
         // centered column
-        GameObject column = new GameObject("Column", typeof(RectTransform), typeof(VerticalLayoutGroup));
-        column.transform.SetParent(root.transform, false);
-        RectTransform colRT = column.GetComponent<RectTransform>();
-        colRT.anchorMin = colRT.anchorMax = new Vector2(0.5f, 0.5f);
-        colRT.sizeDelta = new Vector2(420, 360);
-        VerticalLayoutGroup layout = column.GetComponent<VerticalLayoutGroup>();
-        layout.spacing = 24;
-        layout.childAlignment = TextAnchor.MiddleCenter;
-        layout.childControlWidth = layout.childControlHeight = true;
-        layout.childForceExpandWidth = true;
-        layout.childForceExpandHeight = false;
+        Transform column = menuUI.MakeColumn(root.transform, "Column", 420, 540);
+        buttonColumn = column.gameObject;
+        menuUI.MakeTitle(column, "PAUSED");
+        menuUI.MakeButton(column, "ResumeButton", "Resume", Resume);
+        menuUI.MakeButton(column, "SaveButton", "Save", OpenSaveMenu);
+        menuUI.MakeButton(column, "LoadButton", "Load", OpenLoadMenu);
+        menuUI.MakeButton(column, "QuitButton", "Quit", QuitGame);
 
-        TextMeshProUGUI title = MakeText(column.transform, "Title", "PAUSED", 72);
-        title.gameObject.AddComponent<LayoutElement>().preferredHeight = 110;
-
-        MakeButton(column.transform, "ResumeButton", "Resume", Resume);
-        MakeButton(column.transform, "QuitButton", "Quit", QuitGame);
+        // save/load slot screen sits on top of the buttons when opened
+        slotMenu = saveSlotMenu.Create(root.transform);
+        slotMenu.onOpened = () => buttonColumn.SetActive(false);
+        slotMenu.onClosed = () => buttonColumn.SetActive(true);
 
         return root;
-    }
-
-    static void Stretch(RectTransform rt)
-    {
-        rt.anchorMin = Vector2.zero;
-        rt.anchorMax = Vector2.one;
-        rt.offsetMin = rt.offsetMax = Vector2.zero;
-    }
-
-    static TextMeshProUGUI MakeText(Transform parent, string name, string text, float size)
-    {
-        GameObject go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
-        go.transform.SetParent(parent, false);
-        TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
-        tmp.text = text;
-        tmp.fontSize = size;
-        tmp.alignment = TextAlignmentOptions.Center;
-        tmp.color = Color.white;
-        tmp.raycastTarget = false;
-        return tmp;
-    }
-
-    static void MakeButton(Transform parent, string name, string label, UnityEngine.Events.UnityAction onClick)
-    {
-        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-        go.transform.SetParent(parent, false);
-        go.GetComponent<LayoutElement>().preferredHeight = 80;
-        go.GetComponent<Image>().color = Color.white; // tint comes from the button's color block
-
-        Button button = go.GetComponent<Button>();
-        ColorBlock colors = button.colors;
-        colors.normalColor = new Color(0.12f, 0.12f, 0.14f, 0.9f);
-        colors.selectedColor = colors.normalColor;
-        colors.highlightedColor = new Color(0.32f, 0.32f, 0.36f, 0.95f);
-        colors.pressedColor = new Color(0.06f, 0.06f, 0.07f, 1f);
-        colors.fadeDuration = 0.08f;
-        button.colors = colors;
-        button.onClick.AddListener(onClick);
-
-        TextMeshProUGUI tmp = MakeText(go.transform, "Text (TMP)", label, 40);
-        Stretch(tmp.rectTransform);
     }
 }

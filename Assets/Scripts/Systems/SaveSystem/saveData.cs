@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-// everything that gets written into save.json
+// everything that gets written into a save file (save.json and the slot_1/2/3.json files)
 [Serializable]
 public class saveData
 {
@@ -29,6 +29,12 @@ public class saveData
     public List<string> defeatedBosses = new List<string>();
     public bool relayIntroSeen;
     public List<string> collectedPickups = new List<string>();
+
+    // only used by the save slots: where the player was standing when they saved
+    public string sceneName = "";
+    public float playerX;
+    public float playerY;
+    public string saveTime = ""; // shown on the slot button, e.g. "21 Dec 2026 16:40"
 }
 
 [Serializable]
