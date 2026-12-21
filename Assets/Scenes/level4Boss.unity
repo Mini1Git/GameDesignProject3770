@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db728161516e86a48b1470a4c6e0af29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::fogWall
-  band: {fileID: 1119021160}
+  band: {fileID: 1549944147}
   puffs: {fileID: 233446528}
   blocker: {fileID: 1549944145}
   fadeTime: 1
@@ -797,11 +797,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 553406673}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &1119021160 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 3661299678124350149, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
-  m_PrefabInstance: {fileID: 1318608146}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1144395464
 GameObject:
   m_ObjectHideFlags: 0
@@ -928,7 +923,8 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 936748748778870102, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
     - {fileID: 6037391560015513233, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7750901946629450231, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3664705268995827573, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
       insertIndex: -1
@@ -1060,6 +1056,11 @@ BoxCollider2D:
 --- !u!4 &1549944146 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8600949465028825094, guid: 06af8ae509e701d4abc5e8549aef5101, type: 3}
+  m_PrefabInstance: {fileID: 1549944143}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &1549944147 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1272052157627502288, guid: 06af8ae509e701d4abc5e8549aef5101, type: 3}
   m_PrefabInstance: {fileID: 1549944143}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1809935129
