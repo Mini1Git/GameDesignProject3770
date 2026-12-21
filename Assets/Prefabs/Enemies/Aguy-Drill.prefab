@@ -42,7 +42,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 517092934202075266, guid: e2f14285b4248d940b0808a6cc0cadd9, type: 3}
       propertyPath: xpDrop
-      value: 160
+      value: 2400
       objectReference: {fileID: 0}
     - target: {fileID: 517092934202075266, guid: e2f14285b4248d940b0808a6cc0cadd9, type: 3}
       propertyPath: detection

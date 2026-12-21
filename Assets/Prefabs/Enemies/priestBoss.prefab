@@ -186,7 +186,7 @@ MonoBehaviour:
   health: 150
   aggroRange: 12
   turnSpeed: 1
-  xpDrop: 300
+  xpDrop: 5000
   deathGrowScale: 1.15
   deathGrowDuration: 0.08
   deathShrinkDuration: 0.25
@@ -197,6 +197,7 @@ MonoBehaviour:
   chargingSprite: {fileID: 1423076568806779699, guid: a78ddb85d670cbb44873d93c6a411151, type: 3}
   extraSprites:
   - {fileID: 48927051724014613}
+  screenEdgeMargin: 0.05
   startDelay: 1.5
   chargeTime: 10
   hitsToInterrupt: 5
@@ -210,6 +211,8 @@ MonoBehaviour:
   countdownTextSize: 180
   countdownColor: {r: 0.6, g: 0.85, b: 1, a: 1}
   countdownPop: 1.5
+  countdownLabel: 'Instant death in:'
+  countdownLabelSize: 64
   skeletonPrefab: {fileID: 1410639073385638716, guid: 5f2b8c41d7e94a3e9b6c0a1d2e3f4a51, type: 3}
   minSkeletons: 5
   maxSkeletons: 8
@@ -218,9 +221,14 @@ MonoBehaviour:
   maxAliveSkeletons: 16
   teleportPoints: []
   teleportsBetweenCharges: 2
+  hitsToTeleport: 3
   timeAfterTeleport: 2
   minDistanceFromPlayer: 1
-  fadeTime: 0.3
+  dashTime: 0.35
+  dashAlpha: 0.35
+  afterImageInterval: 0.03
+  afterImageLifetime: 0.5
+  afterImageColor: {r: 0.6, g: 0.85, b: 1, a: 0.6}
 --- !u!1 &2523718122917105876
 GameObject:
   m_ObjectHideFlags: 0
