@@ -86,6 +86,22 @@ public static class menuUI
         return button;
     }
 
+    // plain 0 to 1 slider
+    public static Slider MakeSlider(Transform parent, string name, float value, UnityEngine.Events.UnityAction<float> onChange)
+    {
+        GameObject go = DefaultControls.CreateSlider(new DefaultControls.Resources());
+        go.name = name;
+        go.transform.SetParent(parent, false);
+        go.AddComponent<LayoutElement>().preferredHeight = 30;
+        go.transform.Find("Background").GetComponent<Image>().color = buttonColor;
+        go.transform.Find("Fill Area/Fill").GetComponent<Image>().color = new Color(0.6f, 0.6f, 0.65f);
+
+        Slider slider = go.GetComponent<Slider>();
+        slider.value = value;
+        slider.onValueChanged.AddListener(onChange);
+        return slider;
+    }
+
     // a canvas that draws over everything else
     public static Canvas MakeCanvas(Transform parent, string name, int sortingOrder)
     {

@@ -15,9 +15,9 @@ MonoBehaviour:
   sprite: {fileID: 1944174350954468962, guid: ee192920fa3226c4cb65e056dac1fa05, type: 3}
   gripOffset: {x: 0, y: -0.42}
   strike:
-    damage: 18
-    reach: 0.448
-    arc: 110
-    windup: 0.5
-    swing: 0.22
-    recovery: 0.75
+    damage: 12
+    reach: 0.3
+    arc: 93.7
+    windup: 0.8
+    swing: 0.4
+    recovery: 1.5
