@@ -841,6 +841,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1809935130}
     - target: {fileID: 1181977927682009487, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
+      propertyPath: gate
+      value: 
+      objectReference: {fileID: 2217587457680297800}
+    - target: {fileID: 1181977927682009487, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
       propertyPath: bossId
       value: castleBoss
       objectReference: {fileID: 0}
@@ -33816,6 +33820,82 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1001 &2217587457680297799
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 14.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 17.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2591878157400035132, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3339726510447884434, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_Name
+      value: LabEntrance
+      objectReference: {fileID: 0}
+    - target: {fileID: 4902854903669536753, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 4902854903669536753, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.12
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+--- !u!114 &2217587457680297800 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5687800244311242376, guid: bcaab435af637f54f881b5adeeaf0ab6, type: 3}
+  m_PrefabInstance: {fileID: 2217587457680297799}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8514619e71c34e889fce2d19b6dd9192, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::exitGate
 --- !u!1001 &7207148737879532607
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33885,3 +33965,4 @@ SceneRoots:
   - {fileID: 553406673}
   - {fileID: 890393753}
   - {fileID: 7207148737879532607}
+  - {fileID: 2217587457680297799}

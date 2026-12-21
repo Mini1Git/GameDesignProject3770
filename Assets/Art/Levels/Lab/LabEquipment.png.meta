@@ -1,0 +1,821 @@
+fileFormatVersion: 2
+guid: d927e827add60c940b72d4982bcf8579
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 942858058129728702
+    second: LabEquipment_0
+  - first:
+      213: 7385613044255818964
+    second: LabEquipment_1
+  - first:
+      213: -3495621136995772570
+    second: LabEquipment_2
+  - first:
+      213: -1413108734590344138
+    second: LabEquipment_3
+  - first:
+      213: 449331189550313186
+    second: LabEquipment_4
+  - first:
+      213: -8242944070618520206
+    second: LabEquipment_5
+  - first:
+      213: 4774724468315014846
+    second: LabEquipment_6
+  - first:
+      213: -4318968832050923299
+    second: LabEquipment_7
+  - first:
+      213: 4302011762470965816
+    second: LabEquipment_8
+  - first:
+      213: -5999673518781999580
+    second: LabEquipment_9
+  - first:
+      213: 3863576173914245510
+    second: LabEquipment_10
+  - first:
+      213: 1879436482700231059
+    second: LabEquipment_11
+  - first:
+      213: -1089265982180886137
+    second: LabEquipment_12
+  - first:
+      213: 2235462108755942157
+    second: LabEquipment_13
+  - first:
+      213: -7482338066048683096
+    second: LabEquipment_14
+  - first:
+      213: -1298621862496700523
+    second: LabEquipment_15
+  - first:
+      213: -2894673724415935107
+    second: LabEquipment_16
+  - first:
+      213: 808201928018459904
+    second: LabEquipment_17
+  - first:
+      213: 1292948733261391531
+    second: LabEquipment_18
+  - first:
+      213: 559168771984280147
+    second: LabEquipment_19
+  - first:
+      213: 5532075931544714134
+    second: LabEquipment_20
+  - first:
+      213: -7139936388118119724
+    second: LabEquipment_21
+  - first:
+      213: 1924306373496158470
+    second: LabEquipment_22
+  - first:
+      213: 5934819528922727768
+    second: LabEquipment_23
+  - first:
+      213: -4425366480962699795
+    second: LabEquipment_24
+  - first:
+      213: -5317227001507635044
+    second: LabEquipment_25
+  - first:
+      213: -2763623228944778299
+    second: LabEquipment_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LabEquipment_0
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 1815
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4ef6c8864b51d00800000000000000
+      internalID: 942858058129728702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_1
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 1815
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d40c5fdee7fe7660800000000000000
+      internalID: 7385613044255818964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_2
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 1587
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6671504b81f0d7fc0800000000000000
+      internalID: -3495621136995772570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_3
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 1587
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634adb5c711a36ce0800000000000000
+      internalID: -1413108734590344138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_4
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 1531
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee66a316585c3600800000000000000
+      internalID: 449331189550313186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_5
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 1111
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 275ee5f6a0e2b9d80800000000000000
+      internalID: -8242944070618520206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_6
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 1111
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb6484a3b9a334240800000000000000
+      internalID: 4774724468315014846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_7
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 831
+        width: 62
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8fe99eab0ff04c0800000000000000
+      internalID: -4318968832050923299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_8
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 831
+        width: 62
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83252a9a7e0d3bb30800000000000000
+      internalID: 4302011762470965816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_9
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 763
+        width: 90
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4265ea8e8b0ecbca0800000000000000
+      internalID: -5999673518781999580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_10
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 763
+        width: 90
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68942d06f0e2e9530800000000000000
+      internalID: 3863576173914245510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_11
+      rect:
+        serializedVersion: 2
+        x: 1649
+        y: 831
+        width: 62
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391c149f589151a10800000000000000
+      internalID: 1879436482700231059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_12
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 831
+        width: 62
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789f0324c5622e0f0800000000000000
+      internalID: -1089265982180886137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_13
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 599
+        width: 62
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b5e35a1f4f50f10800000000000000
+      internalID: 2235462108755942157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_14
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 599
+        width: 62
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3f8cb0c25692890800000000000000
+      internalID: -7482338066048683096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_15
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 637
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 597f354eb4e5afde0800000000000000
+      internalID: -1298621862496700523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_16
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 637
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7df783959d04d7d0800000000000000
+      internalID: -2894673724415935107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_17
+      rect:
+        serializedVersion: 2
+        x: 1649
+        y: 599
+        width: 62
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d735a1f5f473b00800000000000000
+      internalID: 808201928018459904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_18
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 599
+        width: 62
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba626d6c50a71f110800000000000000
+      internalID: 1292948733261391531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_19
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 319
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a4d97190192c700800000000000000
+      internalID: 559168771984280147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_20
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 319
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69bf532efb1e5cc40800000000000000
+      internalID: 5532075931544714134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_21
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 323
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da755b1fa9d9ec90800000000000000
+      internalID: -7139936388118119724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_22
+      rect:
+        serializedVersion: 2
+        x: 1681
+        y: 323
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6093247837284ba10800000000000000
+      internalID: 1924306373496158470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_23
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 127
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8558d73eae6bc5250800000000000000
+      internalID: 5934819528922727768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_24
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 127
+        width: 66
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded3c45d1a0f592c0800000000000000
+      internalID: -4425366480962699795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_25
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 87
+        width: 90
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c90a509c63a6536b0800000000000000
+      internalID: -5317227001507635044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LabEquipment_26
+      rect:
+        serializedVersion: 2
+        x: 1763
+        y: 87
+        width: 90
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb7ab9c053a5a9d0800000000000000
+      internalID: -2763623228944778299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LabEquipment_0: 942858058129728702
+      LabEquipment_1: 7385613044255818964
+      LabEquipment_10: 3863576173914245510
+      LabEquipment_11: 1879436482700231059
+      LabEquipment_12: -1089265982180886137
+      LabEquipment_13: 2235462108755942157
+      LabEquipment_14: -7482338066048683096
+      LabEquipment_15: -1298621862496700523
+      LabEquipment_16: -2894673724415935107
+      LabEquipment_17: 808201928018459904
+      LabEquipment_18: 1292948733261391531
+      LabEquipment_19: 559168771984280147
+      LabEquipment_2: -3495621136995772570
+      LabEquipment_20: 5532075931544714134
+      LabEquipment_21: -7139936388118119724
+      LabEquipment_22: 1924306373496158470
+      LabEquipment_23: 5934819528922727768
+      LabEquipment_24: -4425366480962699795
+      LabEquipment_25: -5317227001507635044
+      LabEquipment_26: -2763623228944778299
+      LabEquipment_3: -1413108734590344138
+      LabEquipment_4: 449331189550313186
+      LabEquipment_5: -8242944070618520206
+      LabEquipment_6: 4774724468315014846
+      LabEquipment_7: -4318968832050923299
+      LabEquipment_8: 4302011762470965816
+      LabEquipment_9: -5999673518781999580
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

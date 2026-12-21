@@ -27,6 +27,8 @@ public class saveData
     public string checkpointScene = "";
     public List<int> eatenCheckpoints = new List<int>();
     public List<string> defeatedBosses = new List<string>();
+    public bool relayIntroSeen;
+    public List<string> collectedPickups = new List<string>();
 }
 
 [Serializable]

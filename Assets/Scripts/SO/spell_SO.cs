@@ -9,6 +9,8 @@ public class spell_SO : itemData
 {
     
     public GameObject spellPrefab;
+    [Tooltip("Point on the inventory icon held in the palm, from bottom left (0,0) to top right (1,1).")]
+    public Vector2 gripPoint = new Vector2(0.25f, 0.5f);
     [TextArea(2,10)]
     public string spellDescription;
 

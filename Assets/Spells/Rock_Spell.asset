@@ -15,6 +15,7 @@ MonoBehaviour:
   itemName: Rock
   type: 2
   icon: {fileID: -2182124076254010665, guid: 0bd94a2f74fb4224ea2aecddf1904bdd, type: 3}
+  gripPoint: {x: 0.25, y: 0.5}
   spellPrefab: {fileID: 1517219750532181703, guid: 2c22e1f5baddddc47b31f76a4d41aa6d, type: 3}
   spellDescription: A sad little rock
   positionType: 0

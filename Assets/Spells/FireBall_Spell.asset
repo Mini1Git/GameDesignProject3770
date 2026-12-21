@@ -16,6 +16,7 @@ MonoBehaviour:
   type: 2
   icon: {fileID: 5408131837688444020, guid: ac8061ad91284e989ca8892c04f50926, type: 3}
   description: 
+  gripPoint: {x: 0.3, y: 0.5}
   spellPrefab: {fileID: 8387602701576749524, guid: c4a13d4f0d830df4ba52fa8b681133c4, type: 3}
   spellDescription: Simple fireball as a test spell.
   positionType: 0

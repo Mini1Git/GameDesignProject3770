@@ -134,7 +134,7 @@ public class inventoryUI : MonoBehaviour
     }
     void onToggleInventory(InputAction.CallbackContext ctx)
     {
-        if (!pauseMenu.GameIsPaused && Time.timeScale > 0) setOpen(!isOpen);
+        if (!pauseMenu.GameIsPaused && Time.timeScale > 0 && (isOpen || playerController.canAct)) setOpen(!isOpen);
     }
     public void setOpen(bool open)
     {

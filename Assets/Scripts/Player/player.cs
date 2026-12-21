@@ -11,6 +11,26 @@ public class player : MonoBehaviour
     public spell_SO activeSpell; // scriptable object with all the data of the currently active spell
     public GameObject mainHand;
     public GameObject offHand;
+    const float OffHandIconSize = 0.10f;
+    Vector3 offHandAnchor;
+
+    public void SetActiveSpell(spell_SO spell)
+    {
+        activeSpell = spell;
+        if (offHand == null || !offHand.TryGetComponent(out SpriteRenderer hand)) return;
+
+        Sprite icon = spell != null ? spell.icon : null;
+        hand.sprite = icon;
+        hand.enabled = icon != null;
+        if (icon == null) return;
+
+        // Keep the chosen grip pixel on the palm regardless of the sprite pivot or resolution.
+        Vector2 size = icon.rect.size;
+        float unitsPerPixel = OffHandIconSize / Mathf.Max(size.x, size.y);
+        Vector2 grip = Vector2.Scale(spell.gripPoint, size) - icon.pivot;
+        hand.transform.localScale = Vector3.one * (unitsPerPixel * icon.pixelsPerUnit);
+        hand.transform.localPosition = offHandAnchor - hand.transform.localRotation * (Vector3)(grip * unitsPerPixel);
+    }
 
     [Header("Appearance")]
     [SerializeField] private float facingAngleOffset;
@@ -128,6 +148,7 @@ public class player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         meleeAttack = GetComponent<PlayerMeleeAttack>();
         ConfigureCombatRoot();
+        if (offHand != null) offHandAnchor = offHand.transform.localPosition;
         aim = Instantiate(Resources.Load<spellAim>("spellAim"), CombatTransform);
         inputFocused = Application.isFocused;
         playerInput = new PlayerInput();
@@ -247,7 +268,7 @@ public class player : MonoBehaviour
 
         moveDirection = canAct ? move.ReadValue<Vector2>() : Vector2.zero;
 
-        if (newCamControls && Mouse.current != null)
+        if (canAct && newCamControls && Mouse.current != null)
         {
             // accumulate every frame so no movement is lost between physics steps
             accumulatedMouseDelta += Mouse.current.delta.ReadValue();

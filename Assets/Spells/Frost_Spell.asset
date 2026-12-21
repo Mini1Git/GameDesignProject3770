@@ -16,6 +16,7 @@ MonoBehaviour:
   type: 2
   icon: {fileID: 468726089508834835, guid: 76616b0198ed4ea89355dac44e7d3caa, type: 3}
   description: 
+  gripPoint: {x: 0.3, y: 0.5}
   spellPrefab: {fileID: 1517219750532181703, guid: 402091a9a55d5ad4684935923e2aa199, type: 3}
   spellDescription: 
   positionType: 0

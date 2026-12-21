@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7d403a1257b4c968e5b27d6b5064f31, type: 3}
+  m_Name: TechSword
+  m_EditorClassIdentifier: Assembly-CSharp::weaponData
+  itemName: Tech Sword
+  type: 0
+  icon: {fileID: -1414433827669712060, guid: 7d3394e9f17493c41b114d803418a9b4, type: 3}
+  description: A lab-forged sword with a cyan edge. Its heavy blade rewards a fully charged swing.
+  tier: 5
+  baseDamage: 22
+  attackSpeedPercent: 150
+  statScaling:
+  - stat: 0
+    damagePerEightStatPoints: 10
+  staminaCost: 7
+  lightStaminaCost: 3
+  chargedDamagePercent: 100
+  fullChargeDamageMultiplier: 2
+  chargeThresholdCentiseconds: 20
+  fullChargeCentiseconds: 70
+  chargeRaiseCentiseconds: 5
+  chargePosePercent: 20
+  attackShape: 0
+  gripOffset: {x: 0.02, y: -0.39}
+  meleeSwingAnimation: {fileID: 7400000, guid: b411225ad883450cb67941468f078359, type: 2}
+  chargedSwingAnimation: {fileID: 7400000, guid: f07b262140734945bb8e6abe3015fbfb, type: 2}
+  comboSwingAnimation: {fileID: 7400000, guid: 5eed0c79771a412e805478421a6b3ae0, type: 2}
+  hitboxOffsetXCentimeters: 2
+  hitboxOffsetYCentimeters: 12
+  hitboxWidthCentimeters: 28
+  hitboxHeightCentimeters: 82
+  areaRadiusCentimeters: 65
+  hitStartPercent: 16
+  hitEndPercent: 44
+  chargedHitStartPercent: 22
+  chargedHitEndPercent: 56
+  chargedHitWindows: []
+  trailColor: {r: 0.24, g: 0.95, b: 1, a: 0.78}
+  trailWidth: 0.085
+  hitEffect: {fileID: 0}
+  flipOnBackswing: 0

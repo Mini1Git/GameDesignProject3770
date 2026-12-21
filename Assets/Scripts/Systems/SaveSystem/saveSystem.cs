@@ -10,6 +10,8 @@ public static class saveSystem
     public static string checkpointScene = "";
     public static List<int> eatenCheckpoints = new List<int>();
     public static List<string> defeatedBosses = new List<string>();
+    public static bool relayIntroSeen;
+    public static readonly HashSet<string> collectedPickups = new HashSet<string>();
 
     static string getSavePath()
     {
@@ -38,6 +40,8 @@ public static class saveSystem
 
     public static void deleteSave()
     {
+        relayIntroSeen = false;
+        collectedPickups.Clear();
         if (File.Exists(getSavePath())) File.Delete(getSavePath());
     }
 
@@ -80,6 +84,8 @@ public static class saveSystem
         data.checkpointScene = checkpointScene;
         data.eatenCheckpoints = eatenCheckpoints;
         data.defeatedBosses = defeatedBosses;
+        data.relayIntroSeen = relayIntroSeen;
+        data.collectedPickups.AddRange(collectedPickups);
 
         File.WriteAllText(getSavePath(), JsonUtility.ToJson(data, true));
         Debug.Log("saved game to " + getSavePath());
@@ -131,6 +137,9 @@ public static class saveSystem
         checkpointScene = data.checkpointScene;
         eatenCheckpoints = data.eatenCheckpoints;
         defeatedBosses = data.defeatedBosses;
+        relayIntroSeen = data.relayIntroSeen;
+        collectedPickups.Clear();
+        if (data.collectedPickups != null) collectedPickups.UnionWith(data.collectedPickups);
 
         // so the skill buttons show the loaded skills as unlocked
         foreach (skillButton button in Object.FindObjectsByType<skillButton>(FindObjectsInactive.Include))

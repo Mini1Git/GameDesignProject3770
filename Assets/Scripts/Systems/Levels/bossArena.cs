@@ -13,11 +13,12 @@ public class bossArena : MonoBehaviour
     public float revealTime = 1f;
     public fogWall exitFog;
     public exitGate gate;
+    public itemPickup bossReward;
 
     [Header("Health Bar and Music")]
     public string bossName = "Cave Dweller";
     public bossHealthBar healthBarPrefab;
-    // leave empty for no music
+    [Tooltip("Looped battle music starting after the intro. Leave empty to start in silence.")]
     public AudioClip bossMusic;
     public float musicVolume = 0.5f;
 
@@ -26,6 +27,8 @@ public class bossArena : MonoBehaviour
     bool bossDead;
     bossHealthBar healthBar;
     AudioSource music;
+    AudioClip nextMusic;
+    float musicGain = 1f;
 
     void Start()
     {
@@ -42,12 +45,14 @@ public class bossArena : MonoBehaviour
         if (saveSystem.defeatedBosses.Contains(bossId))
         {
             // boss already beaten
+            DropReward();
             foreach (GameObject enemy in arenaEnemies) Destroy(enemy);
             bossDead = true;
             entranceFog.gameObject.SetActive(false);
             if (darkness != null) darkness.gameObject.SetActive(false);
             if (exitFog != null) exitFog.gameObject.SetActive(false);
             if (gate != null) gate.open();
+            OnVictory(true);
             return;
         }
 
@@ -70,25 +75,35 @@ public class bossArena : MonoBehaviour
             bossDefeated();
         }
 
-        if (bossDead && music != null)
+        if (music != null && music.clip != null)
         {
-            music.volume = Mathf.MoveTowards(music.volume, 0f, musicVolume / 2f * Time.deltaTime);
+            bool fadingOut = bossDead || nextMusic != null;
+            float duration = bossDead ? 2f : .2f;
+            musicGain = Mathf.MoveTowards(musicGain, fadingOut ? 0f : 1f, Time.deltaTime / duration);
+            music.volume = musicVolume * musicGain;
+            if (fadingOut && musicGain == 0f)
+            {
+                music.Stop();
+                music.clip = bossDead ? null : nextMusic;
+                nextMusic = null;
+                if (music.clip != null) music.Play();
+            }
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (fightStarted || bossDead || collision.GetComponent<player>() == null) return;
-
-        startFight();
-    }
-
-    void startFight()
-    {
-        fightStarted = true;
-        // turn off the area so it doesn't destroy the king's knives
+        if (fightStarted || bossDead || !collision.TryGetComponent(out player entrant)) return;
         GetComponent<Collider2D>().enabled = false;
         entranceFog.setSolid(true);
+        EnterArena(entrant);
+    }
+
+    protected virtual void EnterArena(player entrant) => startFight();
+
+    protected void startFight()
+    {
+        fightStarted = true;
         foreach (GameObject enemy in arenaEnemies)
         {
             if (enemy != null) enemy.SetActive(true);
@@ -97,24 +112,43 @@ public class bossArena : MonoBehaviour
         healthBar = Instantiate(healthBarPrefab);
         healthBar.show(boss, bossName);
 
-        if (bossMusic != null)
+        PlayMusic(bossMusic);
+    }
+
+    internal void PlayMusic(AudioClip clip)
+    {
+        if (clip == null || bossDead) return;
+        if (music == null)
         {
             music = gameObject.AddComponent<AudioSource>();
-            music.clip = bossMusic;
+            music.clip = clip;
             music.volume = musicVolume;
             music.loop = true;
             music.Play();
         }
+        else nextMusic = music.clip == clip ? null : clip;
     }
 
     void bossDefeated()
     {
         bossDead = true;
         saveSystem.defeatedBosses.Add(bossId);
+        DropReward();
         entranceFog.clear();
         if (exitFog != null) exitFog.clear();
         if (gate != null) gate.open();
         Debug.Log("Boss defeated :D");
         Destroy(healthBar.gameObject, 2f);
+        OnVictory(false);
+    }
+
+    protected virtual void OnVictory(bool restored) { }
+
+    void DropReward()
+    {
+        if (bossReward == null) return;
+        Vector3 position = boss != null ? boss.transform.position : transform.position;
+        itemPickup pickup = Instantiate(bossReward, position, Quaternion.identity);
+        pickup.SetBossRewardId(bossId);
     }
 }

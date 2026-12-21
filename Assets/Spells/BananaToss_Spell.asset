@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 367b7bb3b6ab98549a9410b19d9f8e1f, type: 3}
+  m_Name: BananaToss_Spell
+  m_EditorClassIdentifier: Assembly-CSharp::spell_SO
+  itemName: Banana Toss
+  type: 2
+  icon: {fileID: -6347277302973459706, guid: 5d8065318b126664a882de7c2c52febe, type: 3}
+  description: Throw a spinning mutated banana that knocks a single enemy back.
+  gripPoint: {x: 0.2, y: 0.36}
+  spellPrefab: {fileID: 4517031120764117029, guid: d94e976814a71a24995636f5040d692a, type: 3}
+  spellDescription: Throw a spinning mutated banana that knocks a single enemy back.
+  positionType: 0
+  elementType: 0
+  slowMultiplier: 0.5
+  tickEffect: 0
+  damage: 12
+  manaCost: 1
+  knockbackMultiplier: 3
+  knockbackMaxDistance: 0.75
+  debuffDamagePerTick: 0
+  debuffTint: {r: 0, g: 0, b: 0, a: 0}
+  debuffEffectPrefab: {fileID: 0}
+  debuffDuration: 0
+  tickInterval: 1

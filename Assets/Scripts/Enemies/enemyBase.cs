@@ -22,6 +22,7 @@ public class enemyBase : MonoBehaviour
     public float turnSpeed = 1f;
 
     public int xpDrop = 0;
+    [System.NonSerialized] public bool suppressRewards;
 
     [Header("Death Animation")]
     [SerializeField, Min(1f)] private float deathGrowScale = 1.15f;
@@ -101,7 +102,7 @@ public class enemyBase : MonoBehaviour
         aggroed = true;
     }
 
-    public bool takeDmg(int dmg)
+    public virtual bool takeDmg(int dmg)
     {
         if (dmg <= 0 || health <= 0 || !isActiveAndEnabled) return false;
         if (monkeyAttack != null && monkeyAttack.IsInvincible) return false; // Monkey King changing phase
@@ -139,8 +140,11 @@ public class enemyBase : MonoBehaviour
     void die()
     {
         if (knockback != null) knockback.Cancel();
-        LevelingSystem.Instance.gainXP(xpDrop);
-        dropTable.dropLoot(transform.position);
+        if (!suppressRewards)
+        {
+            LevelingSystem.Instance.gainXP(xpDrop);
+            dropTable.dropLoot(transform.position);
+        }
         PlayEnemySound(deathSound, 1f);
         gameFeel.Instance.enemyDied(transform.position);
         StartCoroutine(DeathAnimation());

@@ -48,6 +48,9 @@ public class SpellSystem : MonoBehaviour
     [Header("Movement Settings")]
 	public AttackType attack_Type;
     public float speedIfProjectile = 1f;
+    [Tooltip("Assign for physics-driven projectiles. Leave empty for transform movement.")]
+    public Rigidbody2D projectileBody;
+    public float spinDegreesPerSecond;
     
     [Header("Limit Settings")]
     [Tooltip("If the limit type is range, then modify the range variable, else modify the timer.")]
@@ -70,8 +73,6 @@ public class SpellSystem : MonoBehaviour
     public spell_SO spellData;
     private float actualSpeed => attack_Type == AttackType.Projectile ? speedIfProjectile : 0f;
     
-    private player player;
-
     private Coroutine limitCoroutine;
     private Vector2 startPos;
     bool hasEnded = false;
@@ -79,9 +80,12 @@ public class SpellSystem : MonoBehaviour
     
     public void Start()
     {
-        player = GameObject.FindGameObjectWithTag("Player").GetComponent<player>();
-        spellData = player.activeSpell; // get the SO data of the spell.
         startPos = transform.position;
+        if (projectileBody != null && attack_Type == AttackType.Projectile)
+        {
+            projectileBody.linearVelocity = transform.right * actualSpeed;
+            projectileBody.angularVelocity = spinDegreesPerSecond;
+        }
         
         limitCoroutine = StartCoroutine(limitFunction());
         
@@ -109,7 +113,7 @@ public class SpellSystem : MonoBehaviour
     }
     public void Update()
     {
-        if (actualSpeed != 0)
+        if (projectileBody == null && actualSpeed != 0)
         {
             transform.position += transform.right * actualSpeed * Time.deltaTime;
         }
@@ -270,7 +274,8 @@ public class SpellSystem : MonoBehaviour
 
             Quaternion rotation = Quaternion.Euler(0, 0, angle);
 
-            Instantiate(splitPrefab,transform.position, transform.rotation * rotation);
+            GameObject child = Instantiate(splitPrefab, transform.position, transform.rotation * rotation);
+            if (child.TryGetComponent(out SpellSystem fragment)) fragment.spellData = spellData;
         }
 
         Destroy(gameObject);

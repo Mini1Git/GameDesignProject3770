@@ -172,7 +172,7 @@ public class inventory : MonoBehaviour
         if (item == null || pickupPrefab == null) return;
         Vector3 direction = playerScript != null ? (Vector3)playerScript.AimDirection : transform.right;
         itemPickup pickup = Instantiate(pickupPrefab, transform.position + direction * dropDistance, Quaternion.identity);
-        pickup.item = item;
+        pickup.InitializeDrop(item);
         pickup.quantity = GetQuantity(group, index);
         pickup.pickupDelay = 1;
         getSlots(group)[index] = null;
@@ -211,7 +211,7 @@ public class inventory : MonoBehaviour
             if (item != null) mainHandRenderer.sprite = item.icon;
         }
         if (getActiveSpell() == null) activeSpellSlot = nextFilledSlot(spellSlots, activeSpellSlot, 1);
-        if (playerScript != null) playerScript.activeSpell = getActiveSpell() as spell_SO;
+        if (playerScript != null) playerScript.SetActiveSpell(getActiveSpell() as spell_SO);
         onChanged?.Invoke();
     }
     public void cycleQuickSlots(int direction) { activeQuickSlot = nextFilledSlot(quickSlots, activeQuickSlot, direction); NotifyChanged(); }

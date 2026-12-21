@@ -29,7 +29,7 @@ public static class dropTable
 
             Vector3 offset = new Vector3(Random.Range(-spread, spread), Random.Range(-spread, spread), 0);
             itemPickup pickup = Object.Instantiate(pickupPrefab, position + offset, Quaternion.identity);
-            pickup.item = item;
+            pickup.InitializeDrop(item);
         }
     }
 }

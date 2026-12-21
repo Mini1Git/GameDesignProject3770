@@ -16,6 +16,7 @@ MonoBehaviour:
   type: 2
   icon: {fileID: -2983090718515566234, guid: 9f948086ffc41954ab28eced16460737, type: 3}
   description: 
+  gripPoint: {x: 0.27, y: 0.56}
   spellPrefab: {fileID: 8387602701576749524, guid: 0f8dc4caa4df4ad581438375cc2fd5e8, type: 3}
   spellDescription: Fast lightning bolt that splits into smaller bolts when it hits.
   positionType: 0
