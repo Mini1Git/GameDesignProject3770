@@ -507,8 +507,8 @@ public class PlayerMeleeAttack : MonoBehaviour
         if (hitPoseSampler == null)
         {
             // Transform-only probe: sample the real animation without moving the visible weapon.
-            hitPoseSampler = new GameObject("Weapon Hit Pose") { hideFlags = HideFlags.HideAndDontSave };
-            hitPoseSampler.SetActive(false);
+            // builds can only sample the swing onto an active object with an Animator
+            hitPoseSampler = new GameObject("Weapon Hit Pose", typeof(Animator)) { hideFlags = HideFlags.HideAndDontSave };
         }
         Transform pose = hitPoseSampler.transform;
         pose.SetParent(weaponAnimator.transform.parent, false);

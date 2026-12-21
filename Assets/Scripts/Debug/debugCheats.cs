@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// testing cheat, press F1 in the editor to get every item and skill and max out all stats
+// testing cheat, press F1 (in the editor or a build) to get every item and skill and max out all stats
 public class debugCheats : MonoBehaviour
 {
     public int maxLevel = 99;
@@ -9,7 +9,7 @@ public class debugCheats : MonoBehaviour
 
     void Update()
     {
-        if (Application.isEditor && Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
         {
             maxOut();
         }
