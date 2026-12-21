@@ -242,7 +242,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9050987283492415190, guid: e9480536ef104aa5b689cfd7f553c24e, type: 3}
       propertyPath: xpDrop
-      value: 140
+      value: 2500
       objectReference: {fileID: 0}
     - target: {fileID: 9050987283492415190, guid: e9480536ef104aa5b689cfd7f553c24e, type: 3}
       propertyPath: aggroRange
