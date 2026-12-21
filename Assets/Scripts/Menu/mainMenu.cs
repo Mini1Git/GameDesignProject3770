@@ -3,39 +3,30 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
-// Main menu. Play opens a small screen with New Game / Load Game / Back (built from code,
-// so the scene only needs the Play and Quit buttons).
+// Main menu. Play opens the New Game / Load Game / Back screen and Credits opens the credits.
+// Both screens are in the scene so they can be changed in the editor, this only shows and hides them.
 public class mainMenu : MonoBehaviour
 {
     [Tooltip("Scene that New Game starts in. The tutorial's exit then leads on to caveLevel1.")]
     [SerializeField] private string newGameScene = "tutorial";
 
-    [Tooltip("Tint behind the New Game / Load Game buttons, so the menu background still shows through.")]
-    public Color backgroundColor = new Color(0f, 0f, 0f, 0.7f);
+    [Header("Screens")]
+    public GameObject playOptions;  // New Game / Load Game / Back
+    public GameObject playButtons;  // the buttons inside playOptions, hidden while the save slots are open
+    public GameObject credits;
 
-    GameObject playOptions;
     saveSlotMenu slotMenu;
-    Button[] sceneButtons; // the Play and Quit buttons already in the scene
+    Button[] sceneButtons; // the main buttons (Play, Credits, Quit)
 
     void Awake()
     {
-        // remember the scene's own buttons (Play, Quit) before adding ours
+        // the screens start hidden, so this only finds the main buttons
+        playOptions.SetActive(false);
+        credits.SetActive(false);
         sceneButtons = FindObjectsByType<Button>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
 
-        Canvas canvas = menuUI.MakeCanvas(transform, "PlayOptionsCanvas", 50);
-
-        // New Game / Load Game / Back
-        playOptions = menuUI.MakePanel(canvas.transform, "PlayOptions", backgroundColor);
-        Transform column = menuUI.MakeColumn(playOptions.transform, "Column", 420, 420);
-        GameObject playButtons = column.gameObject;
-        menuUI.MakeTitle(column, "PLAY");
-        menuUI.MakeButton(column, "NewGameButton", "New Game", NewGame);
-        menuUI.MakeButton(column, "LoadGameButton", "Load Game", LoadGame);
-        menuUI.MakeButton(column, "BackButton", "Back", Back);
-        playOptions.SetActive(false);
-
         // the 3 save slots, shown on top when Load Game is pressed
-        slotMenu = saveSlotMenu.Create(canvas.transform);
+        slotMenu = saveSlotMenu.Create(playOptions.transform.parent);
         slotMenu.onOpened = () => playButtons.SetActive(false);
         slotMenu.onClosed = () => playButtons.SetActive(true);
     }
@@ -45,7 +36,7 @@ public class mainMenu : MonoBehaviour
         // Esc works like the Back buttons
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
         if (slotMenu.gameObject.activeSelf) slotMenu.Back();
-        else if (playOptions.activeSelf) Back();
+        else if (playOptions.activeSelf || credits.activeSelf) Back();
     }
 
     void showSceneButtons(bool show)
@@ -63,6 +54,13 @@ public class mainMenu : MonoBehaviour
         playOptions.SetActive(true);
     }
 
+    // Credits button in the scene
+    public void ShowCredits()
+    {
+        showSceneButtons(false);
+        credits.SetActive(true);
+    }
+
     // starts a fresh game in the tutorial with nothing saved
     public void NewGame()
     {
@@ -75,11 +73,12 @@ public class mainMenu : MonoBehaviour
         slotMenu.OpenLoad();
     }
 
-    // Back on New Game / Load Game goes back to Play / Quit
+    // Back on New Game / Load Game or the credits goes back to the main buttons
     public void Back()
     {
         slotMenu.Close();
         playOptions.SetActive(false);
+        credits.SetActive(false);
         showSceneButtons(true);
     }
 
