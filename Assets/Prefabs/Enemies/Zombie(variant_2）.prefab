@@ -360,7 +360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ad5b2c3b8d83ed4e8be174d7810a131, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemyAttack
-  damage: 12
+  damage: 8
   cooldown: 0
   armMotion: {fileID: 8968704213446988171}
   gripOffset: {x: 0.012, y: -0.03}
@@ -596,6 +596,8 @@ MonoBehaviour:
   deathGrowScale: 1.15
   deathGrowDuration: 0.08
   deathShrinkDuration: 0.25
+  staggerTime: 0.35
+  staggerCooldown: 1
   facingAngleOffset: 90
 --- !u!114 &8835024689761123901
 MonoBehaviour:
