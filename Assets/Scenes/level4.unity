@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4657215924946316183, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: startingMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: c215e4e4b543ec348845f0fad6704168, type: 3}
     - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
       propertyPath: m_LocalPosition.x
       value: 12.48114
