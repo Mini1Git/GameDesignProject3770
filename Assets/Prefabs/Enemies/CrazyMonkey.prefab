@@ -8,9 +8,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1950923576898109802, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
-      propertyPath: m_Name
-      value: CrazyMonkey
+    - target: {fileID: 795900148043653498, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
+      propertyPath: m_Size.y
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 795900148043653498, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.56
+      objectReference: {fileID: 0}
+    - target: {fileID: 795900148043653498, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21,24 +37,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1147245157370038468, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.5
+    - target: {fileID: 1950923576898109802, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
+      propertyPath: m_Name
+      value: CrazyMonkey
       objectReference: {fileID: 0}
     - target: {fileID: 7517019413277189157, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: m_Sprite
@@ -50,19 +62,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8211090211942030252, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: xpDrop
-      value: 60
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 8211090211942030252, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: aggroRange
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 8211090211942030252, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
+      propertyPath: projectilePrefab
+      value: 
+      objectReference: {fileID: 113277854544025868, guid: 1f1337e4d6e841eb83e941dab8af4d70, type: 3}
     - target: {fileID: 8814894461392284814, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: m_Size.x
-      value: 16.0
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 8814894461392284814, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: m_Size.y
-      value: 16.0
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 8814894461392284814, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
       propertyPath: m_Offset.x
@@ -72,14 +88,6 @@ PrefabInstance:
       propertyPath: m_Offset.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 795900148043653498, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
-      propertyPath: m_Size.y
-      value: 0.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 8211090211942030252, guid: 2bdc6ccea39f96d4ab5b3bf2017a5f67, type: 3}
-      propertyPath: projectilePrefab
-      value: 
-      objectReference: {fileID: 113277854544025868, guid: 1f1337e4d6e841eb83e941dab8af4d70, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

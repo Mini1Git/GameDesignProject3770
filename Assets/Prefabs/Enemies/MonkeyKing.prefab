@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1410639073385638716, guid: 1041aef9856929c428c180381ad47ef7, type: 3}
       propertyPath: xpDrop
-      value: 180
+      value: 2000
       objectReference: {fileID: 0}
     - target: {fileID: 1410639073385638716, guid: 1041aef9856929c428c180381ad47ef7, type: 3}
       propertyPath: aggroRange
@@ -160,9 +160,16 @@ MonoBehaviour:
   weapon: {fileID: 11400000, guid: 62825e52c411487bb0d530dbbaedfb40, type: 2}
   heldWeapon: {fileID: 9203790941589554939}
   handPosition: {x: 0.22, y: -0.26}
+  phaseTwoHealth: 0.5
+  phaseOneWindup: 0.6
+  phaseChangeTime: 2
   phaseTwoSprite: {fileID: 141990912051709397, guid: 6046dfc063b314440979c4d4f1f3884f, type: 3}
+  phaseTwoHandPosition: {x: 0.2, y: -0.34}
+  ramRange: 0.15
+  ramDistance: 0.3
   dashTriggerRange: 1.5
   dashDistance: 2.2
+  restTime: 2
 --- !u!212 &9203790941589554939 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 9203790941541904127, guid: 1041aef9856929c428c180381ad47ef7, type: 3}
