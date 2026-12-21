@@ -7,7 +7,8 @@ using UnityEngine.InputSystem;
 // so the scene only needs the Play and Quit buttons).
 public class mainMenu : MonoBehaviour
 {
-    [SerializeField] private string firstLevelScene = "caveLevel1";
+    [Tooltip("Scene that New Game starts in. The tutorial's exit then leads on to caveLevel1.")]
+    [SerializeField] private string newGameScene = "tutorial";
 
     [Tooltip("Tint behind the New Game / Load Game buttons, so the menu background still shows through.")]
     public Color backgroundColor = new Color(0f, 0f, 0f, 0.7f);
@@ -62,10 +63,10 @@ public class mainMenu : MonoBehaviour
         playOptions.SetActive(true);
     }
 
-    // starts from the beginning of level 1 with nothing saved
+    // starts a fresh game in the tutorial with nothing saved
     public void NewGame()
     {
-        saveSystem.newGame(firstLevelScene);
+        saveSystem.newGame(newGameScene);
     }
 
     // shows the save slots, picking one loads where the player last saved
