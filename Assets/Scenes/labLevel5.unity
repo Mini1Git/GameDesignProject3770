@@ -11367,12 +11367,36 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
+      propertyPath: intro.Array.data[0].text
+      value: So you've made it to me. Welcome back. You might have a lot of questions, who are you? Where did you come from? What's happening?
+      objectReference: {fileID: 0}
+    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
+      propertyPath: intro.Array.data[1].text
+      value: I could answer you, but where's the fun in that? You have already come so far, what's a few more steps?
+      objectReference: {fileID: 0}
+    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
+      propertyPath: intro.Array.data[2].text
+      value: Now then. Hope you survive what's to come.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
       propertyPath: ending.Array.data[0].text
-      value: ohhahaha u defeated me
+      value: You have defeated me, congratulations. It was indeed a fun game... Doctor.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
+      propertyPath: ending.Array.data[1].text
+      value: I hope this simulation I've made for you was to your liking and satisfy your boredom. My task have now been completed.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
+      propertyPath: ending.Array.data[2].text
+      value: Goodbye creator.
+      objectReference: {fileID: 0}
+    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
+      propertyPath: intro.Array.data[0].speakerName
+      value: Relay Eye
       objectReference: {fileID: 0}
     - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
       propertyPath: ending.Array.data[0].speakerName
-      value: chatgpt
+      value: Relay Eye
       objectReference: {fileID: 0}
     - target: {fileID: 6294423680991039965, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
       propertyPath: m_LocalPosition.x
