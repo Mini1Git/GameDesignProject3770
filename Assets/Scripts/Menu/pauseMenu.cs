@@ -145,12 +145,14 @@ public class pauseMenu : MonoBehaviour
         GameObject root = menuUI.MakePanel(canvas.transform, "PauseMenu", backgroundColor);
 
         // centered column
-        Transform column = menuUI.MakeColumn(root.transform, "Column", 420, 540);
+        Transform column = menuUI.MakeColumn(root.transform, "Column", 420, 680);
         buttonColumn = column.gameObject;
         menuUI.MakeTitle(column, "PAUSED");
         menuUI.MakeButton(column, "ResumeButton", "Resume", Resume);
         menuUI.MakeButton(column, "SaveButton", "Save", OpenSaveMenu);
         menuUI.MakeButton(column, "LoadButton", "Load", OpenLoadMenu);
+        menuUI.MakeText(column, "MusicLabel", "Music Volume", 32);
+        menuUI.MakeSlider(column, "MusicSlider", musicVolume.get(), musicVolume.set);
         menuUI.MakeButton(column, "QuitButton", "Quit", QuitGame);
 
         // save/load slot screen sits on top of the buttons when opened

@@ -13,6 +13,7 @@ public class levelAtmosphere : MonoBehaviour
     [Header("Effects")]
     public Transform followPlayer;
     public bool caveEcho;
+    public AudioReverbPreset echoType = AudioReverbPreset.Cave;
 
     Transform playerTransform;
 
@@ -21,16 +22,19 @@ public class levelAtmosphere : MonoBehaviour
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
         playerTransform = playerObject.transform;
         Light2D playerLight = playerObject.GetComponentInChildren<Light2D>();
-        playerLight.color = lightColor;
-        playerLight.pointLightOuterRadius = lightRadius;
-        playerLight.pointLightInnerRadius = lightInnerRadius;
-        playerLight.intensity = lightIntensity;
+        if (playerLight != null)
+        {
+            playerLight.color = lightColor;
+            playerLight.pointLightOuterRadius = lightRadius;
+            playerLight.pointLightInnerRadius = lightInnerRadius;
+            playerLight.intensity = lightIntensity;
+        }
 
         if (caveEcho)
         {
             // echo on every sound
             AudioReverbZone echo = gameObject.AddComponent<AudioReverbZone>();
-            echo.reverbPreset = AudioReverbPreset.Cave;
+            echo.reverbPreset = echoType;
             echo.minDistance = 200f;
             echo.maxDistance = 250f;
         }
