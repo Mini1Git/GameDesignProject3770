@@ -56,22 +56,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ZombieGiantMonkey
       objectReference: {fileID: 0}
-    - target: {fileID: 8207412626006552956, guid: 1041aef9856929c428c180381ad47ef7, type: 3}
-      propertyPath: m_Size.x
-      value: 12.307693
-      objectReference: {fileID: 0}
-    - target: {fileID: 8207412626006552956, guid: 1041aef9856929c428c180381ad47ef7, type: 3}
-      propertyPath: m_Size.y
-      value: 12.307693
-      objectReference: {fileID: 0}
-    - target: {fileID: 8207412626006552956, guid: 1041aef9856929c428c180381ad47ef7, type: 3}
-      propertyPath: m_Offset.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8207412626006552956, guid: 1041aef9856929c428c180381ad47ef7, type: 3}
-      propertyPath: m_Offset.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8952277074525040392, guid: 1041aef9856929c428c180381ad47ef7, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.65
