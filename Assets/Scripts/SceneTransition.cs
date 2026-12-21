@@ -24,7 +24,7 @@ public class SceneTransition : MonoBehaviour
         {
             Debug.Log("Go to next scene: " + nextScene);
             saveSystem.save(); // save progress so the next scene can load it
-            SceneManager.LoadScene(nextScene);
+            levelTransition.loadScene(nextScene); // fades out first
         }
     }
 }
