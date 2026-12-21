@@ -5458,11 +5458,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1046643520147639957, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.98
+      value: -7.93
       objectReference: {fileID: 0}
     - target: {fileID: 1046643520147639957, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.96
+      value: -3.78
       objectReference: {fileID: 0}
     - target: {fileID: 1046643520147639957, guid: 0ea1838fdf31281448fc1e29329fb492, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11366,30 +11366,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 926881132631545338, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
-      propertyPath: phaseTwo
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 926881132631545338, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
-      propertyPath: voiceLines.Array.data[0].voiceClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 945e8d5e5a91dfe4681affcf09f99825, type: 3}
-    - target: {fileID: 926881132631545338, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
-      propertyPath: voiceLines.Array.data[0].healthPercent
-      value: 50
+    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
+      propertyPath: ending.Array.data[0].text
+      value: ohhahaha u defeated me
       objectReference: {fileID: 0}
     - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
-      propertyPath: bossMusic
-      value: 
-      objectReference: {fileID: 8300000, guid: 44d4429041af5e44a8a651d6e38fd47f, type: 3}
-    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
-      propertyPath: phaseTwoMusic
-      value: 
-      objectReference: {fileID: 8300000, guid: 41c19896717791a4a8623c50e5bc54a3, type: 3}
-    - target: {fileID: 1216627233564964868, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
-      propertyPath: intro.Array.data[0].voiceClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 6e7649a34d4a78f4fb385bc23e1e4f00, type: 3}
+      propertyPath: ending.Array.data[0].speakerName
+      value: chatgpt
+      objectReference: {fileID: 0}
     - target: {fileID: 6294423680991039965, guid: 8efc916849a31b84f9bd6ed52cf69fb4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.24
