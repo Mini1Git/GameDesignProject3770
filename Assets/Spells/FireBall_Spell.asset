@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::spell_SO
   itemName: Fireball
   type: 2
-  icon: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+  icon: {fileID: 5408131837688444020, guid: ac8061ad91284e989ca8892c04f50926, type: 3}
+  description: 
   spellPrefab: {fileID: 8387602701576749524, guid: c4a13d4f0d830df4ba52fa8b681133c4, type: 3}
   spellDescription: Simple fireball as a test spell.
   positionType: 0

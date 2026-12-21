@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::spell_SO
   itemName: Wind
   type: 2
-  icon: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+  icon: {fileID: 9088468469124872562, guid: 4ecf9e333f163d6469f91de0c0f92e8a, type: 3}
+  description: 
   spellPrefab: {fileID: 8387602701576749524, guid: 357dd79c0029490c9f9ab84e76108a3b, type: 3}
   spellDescription: Big gust of wind that barely hurts but blasts enemies back.
   positionType: 0
