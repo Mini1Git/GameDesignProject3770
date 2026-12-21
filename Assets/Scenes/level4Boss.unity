@@ -859,7 +859,7 @@ PrefabInstance:
     - target: {fileID: 1181977927682009487, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
       propertyPath: bossMusic
       value: 
-      objectReference: {fileID: 8300000, guid: 613a7d7874e40ef428cfa21f0d94029e, type: 3}
+      objectReference: {fileID: 8300000, guid: 3b394adf112ecf340a034a0b07ff47cc, type: 3}
     - target: {fileID: 1181977927682009487, guid: a2a26d6b71c346bdbe2317163df93e46, type: 3}
       propertyPath: revealTime
       value: 0.5
@@ -33904,6 +33904,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4657215924946316183, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
+      propertyPath: startingMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: c215e4e4b543ec348845f0fad6704168, type: 3}
     - target: {fileID: 1229753949796200370, guid: d0a7e3a64ae6db0449d56c73d64b4b06, type: 3}
       propertyPath: m_LocalPosition.x
       value: 12.48114
